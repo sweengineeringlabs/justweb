@@ -1,13 +1,14 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ES2022",
+    "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
-    "types": ["node"],
-    "baseUrl": ".",
+    "types": [],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "paths": { "@browser/*": ["./src/shared/browser-sdk/*"] }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "dist-cli", "tooling", "src/shared/browser-sdk", "**/*_test.gen.ts", "**/*_test.ts", "**/*.test.ts", "**/*.spec.ts"]
 }

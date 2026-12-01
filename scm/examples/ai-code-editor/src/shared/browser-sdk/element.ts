@@ -1,8 +1,8 @@
 // Element — DOM element wrapper. Ported from Rust element.rs.
-// Node-only (uses CdpClient).
+// Bun host (uses CdpClient).
 
 import { CdpClient, escapeForJs } from "./cdp_client";
-import { spawnSync } from "child_process";
+import { runCommand, sleep } from "./host";
 import { BoundingBox } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -363,7 +363,7 @@ export class Element {
       '{"type":"touchStart","touchPoints":[{"x":' + x + ',"y":' + y + '}]}');
     // Wait for duration
     try {
-      spawnSync("sleep", [String(durationMs / 1000)], { timeout: durationMs + 1000, stdio: "ignore" });
+      sleep(durationMs);
     } catch (_e) { /* ignore */ }
     this.cdp.sendJson("Input.dispatchTouchEvent",
       '{"type":"touchEnd","touchPoints":[]}');

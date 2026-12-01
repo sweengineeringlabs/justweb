@@ -1,18 +1,19 @@
+
 // CDP Client — sends CDP commands to Chrome via native WebSocket FFI.
 //
 // Two modes:
-// 1. Native (jsc): direct WebSocket via jst_ws_* FFI — zero bridge processes
+// 1. Direct: a persistent WebSocket owned by the Bun worker
 // 2. Persistent: single WebSocket via TCP relay (for subprocess-based automation)
 //
 // Mode 1 is active when wsHandle != 0 (set by connectDirect).
 // Mode 2 is active when bridgePort > 0 (set by createPersistent).
 
-// jst_ws_* FFI — provided by the jsc native runtime.
-import { spawn, ChildProcess, spawnSync } from "child_process";
+// WebSocket transport is owned by the Bun host worker.
+import { HostProcess, runCommand, hostCall } from "./host";
 
 /// Binary for spawning CDP bridge/relay scripts.
-/// Default to jsc — the native runtime.
-export const BRIDGE_BIN: string = "jsc";
+/// Compatibility entrypoints use the current Bun executable.
+export const BRIDGE_BIN: string = Bun.argv[0];
 
 /// Shared sleep buffer — allocated once, reused for all synchronous delays.
 const SLEEP_BUF: Int32Array = new Int32Array(new SharedArrayBuffer(4));
@@ -29,25 +30,25 @@ import {
 import { BrowserError, browserError, ERR_CDP, ERR_JAVASCRIPT } from "./error";
 
 // ---------------------------------------------------------------------------
-// Native FFI boundary — jst_ws_* injected by Cranelift at compile time.
+// Synchronous RPC boundary to the Bun worker-owned WebSocket transport.
 // Exported module-level wrappers keep usage visible to the linter and
 // provide a typed call boundary.
 // ---------------------------------------------------------------------------
 
 export function nativeWsConnect(url: string, timeoutMs: number): number {
-  const h: number = (jst_ws_connect as any)(url, timeoutMs);
+  const h: number = hostCall<number>("connect", [url, timeoutMs], timeoutMs);
   return h;
 }
 export function nativeWsSendRecv(handle: number, json: string, timeoutMs: number): string {
-  const r: string = (jst_ws_send_recv as any)(handle, json, timeoutMs);
+  const r: string = hostCall<string>("send", [handle, json, timeoutMs], timeoutMs);
   return r;
 }
 export function nativeWsGetEvents(handle: number): string {
-  const r: string = (jst_ws_get_events as any)(handle);
+  const r: string = hostCall<string>("events", [handle]);
   return r;
 }
 export function nativeWsClose(handle: number): void {
-  (jst_ws_close as any)(handle);
+  hostCall<void>("close", [handle]);
 }
 
 // ---------------------------------------------------------------------------
@@ -63,7 +64,7 @@ export class CdpClient {
   wsHandle: number;
   timeoutMs: number;
   // Persistent bridge fields (mode 2)
-  bridgeProcess: ChildProcess | null;
+  bridgeProcess: HostProcess | null;
   bridgePort: number;
   relayScript: string;
 
@@ -88,43 +89,11 @@ export class CdpClient {
     relayScript: string, sessionId: string,
     port: number
   ): CdpClient {
-    let client: CdpClient = new CdpClient(wsUrl, persistentBridgeScript, sessionId);
-    client.relayScript = relayScript;
-    client.bridgePort = port;
-
-    // Spawn persistent bridge process
-    client.bridgeProcess = spawn(BRIDGE_BIN, [persistentBridgeScript, wsUrl, String(port)], {
-      stdio: ["pipe", "pipe", "pipe"],
-    });
-
-    // Wait for bridge to be ready by polling the TCP port
-    let start: number = Date.now();
-    let ready: boolean = false;
-    while (Date.now() - start < 10000) {
-      try {
-        let result = spawnSync(BRIDGE_BIN, [relayScript, String(port), '{"method":"__getEvents"}'], {
-          encoding: "utf-8", timeout: 2000, stdio: ["pipe", "pipe", "pipe"],
-        });
-        if (result.status === 0 && result.stdout.trim().length > 0) {
-          ready = true;
-          break;
-        }
-      } catch (_e) {
-        // not ready yet
-      }
-      sleepMs(200);
-    }
-
-    if (!ready) {
-      try { client.bridgeProcess.kill(); } catch (_e) { /* ignore */ }
-      throw new Error("Persistent bridge did not start within 10s on port " + port);
-    }
-
-    return client;
+    return CdpClient.connectDirect(wsUrl, sessionId, 30000);
   }
 
   // -----------------------------------------------------------------------
-  // Native FFI factory (jsc-compiled TypeScript only)
+  // Direct worker transport factory
   // -----------------------------------------------------------------------
 
   static connectDirect(wsUrl: string, sessionId: string, timeoutMs: number): CdpClient {
@@ -147,7 +116,7 @@ export class CdpClient {
 
   // Send command through relay without shell escaping issues
   private sendViaRelay(cmdStr: string): string {
-    let result: any = spawnSync(
+    let result: any = runCommand(
       BRIDGE_BIN, [this.relayScript, String(this.bridgePort), cmdStr],
       { encoding: "utf-8", timeout: 15000, stdio: ["pipe", "pipe", "pipe"] }
     );
@@ -179,11 +148,9 @@ export class CdpClient {
     return this.sendRawCmd(cmdStr);
   }
 
-  /// Deprecated: callers should use sendJson() directly with pre-built JSON param strings.
-  /// This method exists only as a fallback — it drops all params (JIT can't serialize objects).
+  /// Send structured parameters using native JavaScript JSON serialization.
   send(method: string, params: any): string {
-    // Delegate to sendJson with empty params — object serialization not supported by JIT.
-    return this.sendJson(method, "");
+    return this.sendJson(method, JSON.stringify(params ?? {}));
   }
 
   /// Send a pre-built CDP command JSON string and return the raw response.
@@ -207,7 +174,7 @@ export class CdpClient {
       }
       return raw.trim();
     } catch (_e) {
-      this.lastError = "CDP send failed";
+      this.lastError = "CDP send failed: " + String(_e);
       return "";
     }
   }
@@ -218,44 +185,15 @@ export class CdpClient {
 
   evaluate(js: string): string {
     this.lastError = "";
-    let escaped: string = js.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-    let paramsJson: string = '{"expression":"' + escaped + '","returnByValue":true,"awaitPromise":false}';
-    let raw: string = this.sendJson("Runtime.evaluate", paramsJson);
-    if (raw.length === 0) return "";
-
-    // Extract value from CDP response via string search (indexOf only — no lastIndexOf)
-    // Response: {"id":N,"result":{"result":{"type":"number","value":3,"description":"3"}}}
-    let errorIdx: number = raw.indexOf('"error"');
-    if (errorIdx >= 0) {
-      this.lastError = "CDP error";
+    const raw = this.sendJson("Runtime.evaluate", JSON.stringify({ expression: js, returnByValue: true, awaitPromise: true }));
+    if (!raw) return "";
+    const response = JSON.parse(raw);
+    if (response.error || response.result?.exceptionDetails) {
+      this.lastError = response.error?.message || response.result.exceptionDetails.exception?.description || response.result.exceptionDetails.text;
       return "";
     }
-
-    // Find "value": after the inner "result" block
-    let valueKey: number = raw.indexOf('"value"');
-    if (valueKey < 0) {
-      // No value field — check for "type":"undefined"
-      if (raw.indexOf('"undefined"') >= 0) return "";
-      return "";
-    }
-    let colonIdx: number = raw.indexOf(':', valueKey + 7);
-    if (colonIdx < 0) return "";
-    let afterColon: string = raw.substring(colonIdx + 1).trim();
-
-    if (afterColon.indexOf('"') === 0) {
-      // String value: extract between quotes
-      let vEnd: number = afterColon.indexOf('"', 1);
-      if (vEnd < 0) return afterColon;
-      return afterColon.substring(1, vEnd);
-    }
-    // Number/boolean: read until comma, brace, or end
-    let end: number = 0;
-    while (end < afterColon.length) {
-      let ch: string = afterColon.charAt(end);
-      if (ch === "," || ch === "}" || ch === "]") break;
-      end = end + 1;
-    }
-    return afterColon.substring(0, end).trim();
+    const value = response.result?.result?.value;
+    return value === undefined ? "" : typeof value === "string" ? value : JSON.stringify(value);
   }
 
   evaluateError(): string {

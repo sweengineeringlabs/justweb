@@ -1,9 +1,9 @@
 // Browser manager — ported from Rust manager.rs.
-// Uses native jsc runtime (child_process, fs shims). Handles Chrome discovery and launch.
+// Bun host APIs handle Chrome discovery and launch.
 
-import { existsSync } from "fs";
-import { join, resolve } from "path";
-import { ChildProcess, spawn, spawnSync } from "child_process";
+import { exists, runtime, makeDirectory, deferDirectoryCleanup, stopProcess, hostCall } from "./host";
+import { joinPath, resolvePath } from "./host";
+import { HostProcess, startProcess, runCommand, fetchText } from "./host";
 import { Viewport, viewportDefault } from "./types";
 import { currentPlatform, OS_WINDOWS, OS_MACOS } from "./platform";
 import { sleepMs } from "./cdp_client";
@@ -47,19 +47,28 @@ export function defaultLaunchConfig(): LaunchConfig {
 // ---------------------------------------------------------------------------
 
 export class BrowserProcess {
-  process: ChildProcess;
+  process: HostProcess;
   port: number;
+  profile: string;
 
-  constructor(process: ChildProcess, port: number) {
+  constructor(process: HostProcess, port: number, profile = "") {
     this.process = process;
     this.port = port;
+    this.profile = profile;
   }
 
   kill(): void {
+    let actualPid = this.process.pid;
+    try { actualPid = hostCall<number>('browserPid', [this.port, this.profile]); }
+    catch { /* The browser may already have exited. */ }
     try {
-      this.process.kill();
+      stopProcess(this.process, actualPid);
     } catch (_e) {
       // ignore
+    }
+    if (this.profile) {
+      deferDirectoryCleanup(this.profile);
+      this.profile = "";
     }
   }
 }
@@ -70,8 +79,9 @@ export class BrowserProcess {
 
 export function findChromeBinary(): string {
   // Check CHROME_PATH env var first
-  let envPath: string = process.env["CHROME_PATH"] || "";
-  if (envPath !== "" && existsSync(envPath)) {
+  let envPath: string = runtime.env["CHROME_PATH"] || "";
+  if (envPath !== "") {
+    if (!exists(envPath)) throw new Error("CHROME_PATH does not name an existing browser: " + envPath);
     return envPath;
   }
 
@@ -83,9 +93,9 @@ export function findChromeBinary(): string {
       "C:/Program Files/Google/Chrome/Application/chrome.exe",
       "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
     ];
-    let localAppData: string = process.env["LOCALAPPDATA"] || "";
+    let localAppData: string = runtime.env["LOCALAPPDATA"] || "";
     if (localAppData !== "") {
-      candidates.push(join(localAppData, "Google", "Chrome", "Application", "chrome.exe"));
+      candidates.push(joinPath(localAppData, "Google", "Chrome", "Application", "chrome.exe"));
     }
   } else if (platform.os === OS_MACOS) {
     candidates = [
@@ -103,12 +113,12 @@ export function findChromeBinary(): string {
 
   let i: number = 0;
   while (i < candidates.length) {
-    if (existsSync(candidates[i])) {
+    if (exists(candidates[i])) {
       return candidates[i];
     }
     if (platform.os !== OS_WINDOWS) {
       try {
-        let result = spawnSync("which", [candidates[i]], { encoding: "utf-8", timeout: 3000 });
+        let result = runCommand("which", [candidates[i]], { encoding: "utf-8", timeout: 3000 });
         if (result.status === 0 && result.stdout.trim() !== "") {
           return candidates[i];
         }
@@ -119,25 +129,6 @@ export function findChromeBinary(): string {
     i = i + 1;
   }
 
-  // Fallback: try auto-download if enabled
-  let autoDownload: string = process.env["BROWSER_AUTO_DOWNLOAD"] || "";
-  if (autoDownload === "1" || autoDownload === "true") {
-    let downloadScript: string = findScriptByName("cdp_download.ts");
-    if (downloadScript !== "") {
-      try {
-        let result = spawnSync("jsc", ["run", downloadScript], { encoding: "utf-8", timeout: 180000, stdio: ["pipe", "pipe", "pipe"] });
-        if (result.status === 0 && result.stdout.trim() !== "") {
-          let downloaded: string = result.stdout.trim();
-          if (existsSync(downloaded)) {
-            return downloaded;
-          }
-        }
-      } catch (_e) {
-        // ignore download failure
-      }
-    }
-  }
-
   return "";
 }
 
@@ -146,13 +137,13 @@ export function findChromeBinary(): string {
 // ---------------------------------------------------------------------------
 
 export function findBridgeScript(): string {
-  let envPath: string = process.env["BROWSER_BRIDGE_PATH"] || "";
-  if (envPath !== "" && existsSync(envPath)) {
+  let envPath: string = runtime.env["BROWSER_BRIDGE_PATH"] || "";
+  if (envPath !== "" && exists(envPath)) {
     return envPath;
   }
 
-  let searchRoots: string[] = [process.cwd()];
-  try { if (typeof __dirname !== "undefined") searchRoots.unshift(resolve(__dirname)); } catch (_e) {}
+  let searchRoots: string[] = [runtime.cwd()];
+  searchRoots.unshift(resolvePath(import.meta.dir));
 
   let relativePaths: string[] = [
     "scripts/cdp_bridge_native.ts",
@@ -164,8 +155,8 @@ export function findBridgeScript(): string {
   while (ri < searchRoots.length) {
     let rpi: number = 0;
     while (rpi < relativePaths.length) {
-      let candidate: string = join(searchRoots[ri], relativePaths[rpi]);
-      if (existsSync(candidate)) {
+      let candidate: string = joinPath(searchRoots[ri], relativePaths[rpi]);
+      if (exists(candidate)) {
         return candidate;
       }
       rpi = rpi + 1;
@@ -173,13 +164,13 @@ export function findBridgeScript(): string {
     let dir: string = searchRoots[ri];
     let level: number = 0;
     while (level < 5) {
-      let parent: string = resolve(dir, "..");
+      let parent: string = resolvePath(dir, "..");
       if (parent === dir) break;
       dir = parent;
       let rpi2: number = 0;
       while (rpi2 < relativePaths.length) {
-        let candidate: string = join(dir, relativePaths[rpi2]);
-        if (existsSync(candidate)) {
+        let candidate: string = joinPath(dir, relativePaths[rpi2]);
+        if (exists(candidate)) {
           return candidate;
         }
         rpi2 = rpi2 + 1;
@@ -205,9 +196,9 @@ export function findRelayScript(): string {
 }
 
 function findScriptByName(scriptName: string): string {
-  let searchRoots: string[] = [process.cwd()];
-  // __dirname may not be available in ESM bundles
-  try { if (typeof __dirname !== "undefined") searchRoots.unshift(resolve(__dirname)); } catch (_e) {}
+  let searchRoots: string[] = [runtime.cwd()];
+  // Resolve the installed SDK relative to this module.
+  searchRoots.unshift(resolvePath(import.meta.dir));
 
   let relativePaths: string[] = [
     "cdpclient/features/node/" + scriptName,
@@ -221,8 +212,8 @@ function findScriptByName(scriptName: string): string {
   while (ri < searchRoots.length) {
     let rpi: number = 0;
     while (rpi < relativePaths.length) {
-      let candidate: string = join(searchRoots[ri], relativePaths[rpi]);
-      if (existsSync(candidate)) {
+      let candidate: string = joinPath(searchRoots[ri], relativePaths[rpi]);
+      if (exists(candidate)) {
         return candidate;
       }
       rpi = rpi + 1;
@@ -230,13 +221,13 @@ function findScriptByName(scriptName: string): string {
     let dir: string = searchRoots[ri];
     let level: number = 0;
     while (level < 5) {
-      let parent: string = resolve(dir, "..");
+      let parent: string = resolvePath(dir, "..");
       if (parent === dir) break;
       dir = parent;
       let rpi2: number = 0;
       while (rpi2 < relativePaths.length) {
-        let candidate: string = join(dir, relativePaths[rpi2]);
-        if (existsSync(candidate)) {
+        let candidate: string = joinPath(dir, relativePaths[rpi2]);
+        if (exists(candidate)) {
           return candidate;
         }
         rpi2 = rpi2 + 1;
@@ -255,12 +246,7 @@ function findScriptByName(scriptName: string): string {
 export function getWsUrl(port: number): string {
   let url: string = "http://localhost:" + port + "/json";
   try {
-    let result = spawnSync("curl", ["-s", "--max-time", "2", url], {
-      encoding: "utf-8",
-      timeout: 5000,
-    });
-    if (result.status !== 0) return "";
-    let body: string = result.stdout;
+    let body: string = fetchText(url);
     // Extract webSocketDebuggerUrl via string search (avoids JSON.parse
     // which requires dynamic object property access not yet supported in JIT).
     let key: string = "webSocketDebuggerUrl";
@@ -312,6 +298,8 @@ export function launchBrowserProcess(config: LaunchConfig): BrowserProcess {
   }
 
   let port: number = getNextPort();
+  let profile = joinPath(runtime.env.TEMP || runtime.env.TMPDIR || "/tmp", "mweb-browser-" + crypto.randomUUID());
+  makeDirectory(profile);
 
   // Extract viewport dimensions before building args (avoids nested property access in string concat)
   let vp = config.viewport;
@@ -323,12 +311,16 @@ export function launchBrowserProcess(config: LaunchConfig): BrowserProcess {
   let args: string[] = [
     "--headless=new",
     "--remote-debugging-port=" + port,
+    "--user-data-dir=" + profile,
     "--no-first-run",
+    "--enable-automation",
     "--no-default-browser-check",
     "--disable-gpu",
     "--disable-extensions",
     "--disable-translate",
     "--disable-background-networking",
+    // Keep Chrome diagnostics off the disposable Windows profile logfile.
+    "--enable-logging=stderr",
     "--mute-audio",
     "--window-size=" + vpWidth + "," + vpHeight,
     "about:blank",
@@ -344,9 +336,9 @@ export function launchBrowserProcess(config: LaunchConfig): BrowserProcess {
     i = i + 1;
   }
 
-  let chromeProcess: ChildProcess = spawn(chrome, args, {
+  let chromeProcess: HostProcess = startProcess(chrome, args, {
     stdio: ["ignore", "ignore", "pipe"],
   });
 
-  return new BrowserProcess(chromeProcess, port);
+  return new BrowserProcess(chromeProcess, port, profile);
 }

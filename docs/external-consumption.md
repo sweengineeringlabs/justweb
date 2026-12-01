@@ -96,6 +96,16 @@ from somewhere in your own project (see
 `sweengineeringlabs/js-runtime`'s `scm/app/vendor/VENDOR.md` for the
 convention this repo itself uses to do that).
 
+## Booting `@justjs/application` in a fresh `justjs new` project
+
+For a new project created with `justjs new <app>`:
+
+1. Extract `justweb-<tag>-vendor.tar.gz` (or run `scm/vendor-external.sh ./vendor @justjs/application @justjs/aop-analytics @justjs/aop-flags @justjs/aop-i18n @justjs/aop-observability @justjs/aop-security @justjs/aop-theming`) beside the project's `package.json`, merge `vendor/package-fragment.json` (`dependencies` and `overrides`) into `package.json`, and enable `"resolveJsonModule": true` plus `"src/*.ts"` in `tsconfig.json`.
+2. Author component YAML files under `src/features/<feature>/*_component.yaml`, `routes.yaml`, and `[mounts.<name>]` entries in `machineweb.toml`.
+3. Run `bun install`, `justjs toolchain install`, and `justjs generate` (pinned to `mweb 0.10.2` at `58142a595393f3975a54f096f85a0812ca8ebb42`).
+4. In `src/saf/index.ts`, call `stampMounts()` from `../mounts.gen`, pass `JUSTWEB_MANIFEST` (`../justweb-manifest.gen`), `COMPONENT_REGISTRY` (`../component-registry.gen`), and `../../public/dom-address-map.json` into `justjs.boot(...)` alongside `SUPPORTED_JUSTWEB_GENERATOR_VERSION`, `SUPPORTED_JUSTWEB_GENERATOR_REVISION`, and `SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA`, then navigate via `justjs.router.navigate(...)`. Do not import the generator's standalone `../app` router when `@justjs/application` owns routing and mounting.
+5. Verify with `justjs check`, `justjs typecheck`, `justjs build`, and `justjs dev`.
+
 ## Verifying this yourself
 
 `scm/vendor-external.sh` is exercised by a real integration test

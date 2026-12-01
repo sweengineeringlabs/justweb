@@ -1,8 +1,8 @@
 // Screenshot comparison — ported from Rust screenshot.rs.
-// Pixel diffing math is WASM-safe; file I/O parts are Node-only.
+// Pixel diffing math is WASM-safe; file I/O parts are Bun host.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
-import { join } from "path";
+import { readBytes, writeBytes, exists, makeDirectory } from "./host";
+import { joinPath } from "./host";
 import { COMPARE_MATCH, COMPARE_MISMATCH, COMPARE_NEW_BASELINE, CompareResult } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -33,31 +33,31 @@ export class ScreenshotDiffer {
   }
 
   compare(name: string, actualData: Uint8Array): CompareResult {
-    let baselinePath: string = join(this.baselineDir, name + ".png");
+    let baselinePath: string = joinPath(this.baselineDir, name + ".png");
 
-    if (!existsSync(baselinePath)) {
+    if (!exists(baselinePath)) {
       return new CompareResult(COMPARE_NEW_BASELINE, 0, new Uint8Array(0));
     }
 
-    let baselineData: Uint8Array = new Uint8Array(readFileSync(baselinePath));
+    let baselineData: Uint8Array = new Uint8Array(readBytes(baselinePath));
     let result = comparePixels(baselineData, actualData, this.threshold);
     return result;
   }
 
   updateBaseline(name: string, screenshotData: Uint8Array): void {
-    if (!existsSync(this.baselineDir)) {
-      mkdirSync(this.baselineDir, { recursive: true });
+    if (!exists(this.baselineDir)) {
+      makeDirectory(this.baselineDir, { recursive: true });
     }
-    let path: string = join(this.baselineDir, name + ".png");
-    writeFileSync(path, screenshotData);
+    let path: string = joinPath(this.baselineDir, name + ".png");
+    writeBytes(path, screenshotData);
   }
 
   saveDiff(name: string, actualData: Uint8Array): void {
-    if (!existsSync(this.diffDir)) {
-      mkdirSync(this.diffDir, { recursive: true });
+    if (!exists(this.diffDir)) {
+      makeDirectory(this.diffDir, { recursive: true });
     }
-    let actualPath: string = join(this.diffDir, name + "-actual.png");
-    writeFileSync(actualPath, actualData);
+    let actualPath: string = joinPath(this.diffDir, name + "-actual.png");
+    writeBytes(actualPath, actualData);
   }
 }
 

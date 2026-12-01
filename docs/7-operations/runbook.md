@@ -111,7 +111,7 @@ bun run typecheck    # both packages must pass
 The `justjs` CLI installs and runs the exact `mweb` (and optionally `csslense` and `browsectl`)
 a project pins in `justjs.config.toml`; see "Pinned toolchain" in the
 [architecture](../3-design/architecture.md#pinned-toolchain). Each entry gives the symptom,
-the cause, the fix and how to check it. The messages are those the published `justjs` 0.1.4
+the cause, the fix and how to check it. The messages are those the published `justjs` 0.1.5
 prints, except where an entry says it was not reproduced.
 
 ### `could not find justjs.config.toml`
@@ -132,15 +132,15 @@ parent.
 **Symptom.** `error: invalid justjs.config.toml: [justweb] generator_version must be pinned: use
 an exact semver version and full 40-character hex commit revision`.
 
-**Cause.** `generator_version` is not an exact version (`0.1`, `^0.5.0`, `latest`) or
+**Cause.** `generator_version` is not an exact version (`0.1`, `^0.10.2`, `latest`) or
 `generator_revision` is not the full 40-character commit hash (an abbreviated hash is rejected).
 
 **Fix.** Pin both exactly. The revision is the one in the tool release's
 `toolchain-manifest.json`:
 
 ```sh
-gh release download v0.5.0 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O -
-justjs toolchain pin mweb 0.5.0 9035afa17bca513bcfd3e3081ae0fcba26df902e
+gh release download v0.10.2 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O -
+justjs toolchain pin mweb 0.10.2 58142a595393f3975a54f096f85a0812ca8ebb42
 ```
 
 (`pin` rewrites the whole file and drops its comments; in a commented config, edit the two
@@ -148,13 +148,13 @@ lines by hand instead.)
 
 **Check.** `justjs toolchain list` no longer reports a config error.
 
-### `mweb 0.5.0 is not installed`
+### `mweb 0.10.2 is not installed`
 
 **Symptom.** `justjs generate` or `check` fails with `error: pinned mweb unavailable or
-invalid; run `justjs toolchain install`: mweb 0.5.0 is not installed …`. `justjs toolchain list`
-shows `mweb 0.5.0 (9035afa1)  missing or invalid`.
+invalid; run `justjs toolchain install`: mweb 0.10.2 is not installed …`. `justjs toolchain list`
+shows `mweb 0.10.2 (58142a59)  missing or invalid`.
 
-**Cause.** The pinned binary is not in the cache (`~/.justjs/toolchains/mweb/0.5.0/`, or
+**Cause.** The pinned binary is not in the cache (`~/.justjs/toolchains/mweb/0.10.2/`, or
 `$JUSTJS_TOOLCHAIN_HOME`), or it failed verification.
 
 **Fix.** `justjs toolchain install`. It is idempotent: a valid cached tool is left alone and
@@ -174,7 +174,7 @@ rebuilt.
 **Fix.** Read the revision the release actually carries and pin that, never the reverse:
 
 ```sh
-gh release download v0.5.0 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O - | grep revision
+gh release download v0.10.2 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O - | grep revision
 ```
 
 **Check.** `justjs toolchain install` prints `toolchain install: ok`.
@@ -205,7 +205,7 @@ justjs toolchain install
 
 ### `digest mismatch`
 
-**Symptom.** `error: pinned mweb unavailable or invalid; …: digest mismatch for mweb 0.5.0:
+**Symptom.** `error: pinned mweb unavailable or invalid; …: digest mismatch for mweb 0.10.2:
 expected <sha256>, got <sha256> — re-run `justjs toolchain install` to re-download`, and
 `toolchain list` shows `missing or invalid`.
 

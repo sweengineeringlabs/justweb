@@ -1,5 +1,6 @@
+import { encodeBase64 } from "./host";
 // Route — network request interception. Ported from Rust route.rs.
-// Node-only (uses CdpClient).
+// Bun host (uses CdpClient).
 
 import { CdpClient } from "./cdp_client";
 import { HeaderEntry } from "./types";
@@ -117,7 +118,7 @@ export class Route {
     // Base64-encode body for CDP
     let bodyB64: string = "";
     if (options.body !== "") {
-      bodyB64 = Buffer.from(options.body, "utf-8").toString("base64");
+      bodyB64 = encodeBase64(new TextEncoder().encode(options.body));
     }
     this.cdp.fetchFulfillRequest(this.requestId, options.status, headersJson, bodyB64);
     this.handled = true;

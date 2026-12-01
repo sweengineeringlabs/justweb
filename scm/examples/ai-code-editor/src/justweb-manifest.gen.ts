@@ -29,7 +29,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/cartoon/cartoon_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "9a778461dada4cb0f3a00e30322bd87ee82395b740264c8b7c6810deeaef002c"
+      "sha256": "7817354e9772b179b20815e57878735183977dc064e989f8b67afa8e7945c3e1"
     },
     {
       "kind": "component-markup",
@@ -47,13 +47,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/cartoon/cartoon_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "2f8b6567ad2e8faf85daebfcaab6a16f68b81b6f30206ec016edfe216bcd60ed"
+      "sha256": "28177192c55a9092b4a7631264d78934c06d65a0c8ddabbd8bbf347a4699e20c"
     },
     {
       "kind": "component-test",
       "path": "src/features/cartoon/cartoon_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "59dc4541fb94d85d23e25599819aa037926fd28a11445a382c40f8b04fa6fe3f"
+      "sha256": "b00adb9faefb8d0a38cfa5b9eb8616a79d516569615801a31fbb542145257b55"
     },
     {
       "kind": "component-mock",
@@ -65,7 +65,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/chat/chat_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "c42619a7bc0a1d4c7c3e57bca52fa682c842589e7e7704a4d0caf8a219d4f3f5"
+      "sha256": "b8851dd4df29c93fc5a434f6004ce23573eed0f941a9155c171a4dff2253c846"
     },
     {
       "kind": "component-markup",
@@ -83,13 +83,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/chat/chat_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "9166e4efc147d1c003e7542d4407f222b4b17497cdf94ca1108afc0300b4bc85"
+      "sha256": "b1d0be324fc58033cacb8efb5b026ed618717da279e73a568374e6646c7b20b4"
     },
     {
       "kind": "component-test",
       "path": "src/features/chat/chat_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "b026d1ec707ed46bba0a6864dd1fddfb5c589a2f16c91a5f0a4b4aec50407136"
+      "sha256": "8337b30d0a152d219c9195c88a6bf1cea77509ccd7d1e6699ba21e673f578231"
     },
     {
       "kind": "component-mock",
@@ -101,7 +101,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/communication/communication_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "be6c52406bf9b452b530d47ae87b458e854deb08873ad1ef6903e65485a1356b"
+      "sha256": "aa430b74af740a8359a15c1abf7c6b937b1887bec0713ca1cf2d56e1b23e22e5"
     },
     {
       "kind": "component-markup",
@@ -119,13 +119,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/communication/communication_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "df31eecfc5638ed5724929bb0c76b116214c269e9e6b93acb9ef555edbc36c86"
+      "sha256": "bd0047c5b67918779f40242458105b3426405ac184f5ff06809b93d8709dc0c1"
     },
     {
       "kind": "component-test",
       "path": "src/features/communication/communication_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "31447fb04d3d09f43fb57d4078b0da91c12c80f85bc19962f14fdcb97a0109fb"
+      "sha256": "db630ccc9879a0465ebb99b8b3909b4e0b2a4201611562201c12270a693370be"
     },
     {
       "kind": "component-mock",
@@ -137,7 +137,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/connect/connect_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "f7946a18208b0e8b2fc17b6f34014528d46b255819d395889d91d1c2763284e0"
+      "sha256": "9c776708dc97a69452be52792afd60aa58b00f3102ed7e255a0bf45d732fa6c8"
     },
     {
       "kind": "component-markup",
@@ -155,13 +155,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/connect/connect_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "fb5f3ad5ddaffdd00a8a7a5b6293f2cf4e62dd85a2bd76b7dbec01fed09864c4"
+      "sha256": "7cf634f488ff694bfffae909b26503b5f0b7de4ff904c412a71aa7e20292f1ef"
     },
     {
       "kind": "component-test",
       "path": "src/features/connect/connect_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "b310d72810237606e4c5ce603c73f7a09840a60a0b2308487f73feae0a0692c6"
+      "sha256": "347d4782f4a03daf6bf02a02663f7c9af43d5b77b06ecf4a3407850e2ab0d630"
     },
     {
       "kind": "component-mock",
@@ -173,7 +173,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/editor/editor_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "c06b29cb8fc13b4294232a59858dd2b2c985e60a60c5b40eafb1469290216ef7"
+      "sha256": "295d786ba81bfb021b161fd6b46d572eb0f1fdcd75888d317de33dba32da0106"
     },
     {
       "kind": "component-markup",
@@ -191,13 +191,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/editor/editor_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "d0a91885d34451e649a14f79d059b43745b4259389c71a7b86e16bc0148b52de"
+      "sha256": "55ab7e7d6badd70502effe20a3e8bde37ae5a7abe7d646ed105c76d8473d0c48"
     },
     {
       "kind": "component-test",
       "path": "src/features/editor/editor_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "c8cfeef12ebd4acec148f215b184258572e4845d42a948e3df04997b058d7d6a"
+      "sha256": "43970de1115495e41cfdcd45ed7e220ae84c121be44fb8b004681cb36f1c758c"
     },
     {
       "kind": "component-mock",
@@ -209,7 +209,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/home/home_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "2e420e92603c3fe3b3cd014827c7c8c6012f38d0098e9bfd6264dcd0d2e3485b"
+      "sha256": "639ed86b363925fd1688aac664b7855b0afec5b8e53633efe4afd69011c82dc4"
     },
     {
       "kind": "component-markup",
@@ -227,13 +227,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/home/home_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "eb351f2fa98f7ad95545768a88eb3d2aa33da156deca88826f1835c988d88ec8"
+      "sha256": "36fc4fbb40694f3a4f20d4aff02449878d0e28ecc36e4d42539d3658cab7413a"
     },
     {
       "kind": "component-test",
       "path": "src/features/home/home_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "ca7aae9c128cd29d3d62613751020cb74c3067511894e7389aacfea799586075"
+      "sha256": "761300f117a9a3846644c260755b167f8cbcb5611f535cf2aab1e6066ece1bd7"
     },
     {
       "kind": "component-mock",
@@ -245,7 +245,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/review/review_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "fae140c597ba4253443330fbe32810bde7f6e65bf57ab54e2bc95cbd4d952e0a"
+      "sha256": "11912a6e4d0fd5345a6f77bae90a23723209eb39788083ac182b65c824f94c5e"
     },
     {
       "kind": "component-markup",
@@ -263,13 +263,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/review/review_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "c980844e4a7a23de02ea796718fc29cd7f4625c0b8eef6e9a7bb4f60e4a610e3"
+      "sha256": "84f31218cf5d7df1c8e0d75adedb6bf6fb19eaaaef64f65040c802396d0c002f"
     },
     {
       "kind": "component-test",
       "path": "src/features/review/review_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "dfd8f3583cd5b58ad13a590944e69e19101f889cc265b15892fb2b47f92f1ebf"
+      "sha256": "30cc8f73b9778395141c361ec29519965d2406a3b6a46c0c7d3a30dc4d4f06ab"
     },
     {
       "kind": "component-mock",
@@ -281,7 +281,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/scaffold/scaffold_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "126f05bc298d7c62e765269cac11d94e72211ce89c8c864823c6fdfd17df4b2d"
+      "sha256": "099c63dc2efee03eec38950e70e0b1ec06e3e60d6182aa92a74a7a1705e8bbf7"
     },
     {
       "kind": "component-markup",
@@ -299,13 +299,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/scaffold/scaffold_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "fc855685460606981be22aab695f84495c6ce8b5475e352bc10562979c778035"
+      "sha256": "69e924ebce92f9926da6173a4ed708d083a6dff78b1ef417ac383a183ef0fbad"
     },
     {
       "kind": "component-test",
       "path": "src/features/scaffold/scaffold_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "b9f00e7bde233c83caf59b17a5606322bfd742a2f6f89b6f860c42e5204815fb"
+      "sha256": "28d22e25b13480bd10024ca71f05f6aaddbbc67d19106c26758df8d4e016954a"
     },
     {
       "kind": "component-mock",
@@ -317,7 +317,7 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/socials/socials_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "5d0864a06783748c214b7e85ce8bf920d69cdee02b7caaa75373c074670192c3"
+      "sha256": "2028c44ef0dd1808478ad505c311e80d6c9b02c0ceabcc0ef6fccc52898d111e"
     },
     {
       "kind": "component-markup",
@@ -335,13 +335,13 @@ export const JUSTWEB_MANIFEST = {
       "kind": "component-test",
       "path": "src/features/socials/socials_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "baff8711d1ce0c85a1ddde6516c8fe7e3ba97ade30c89aa258bffda702a63dcb"
+      "sha256": "828cf14b665bfef56cac4cd4bd624c2bfc5da4060fa91f8d8d1f2f035aa15ed2"
     },
     {
       "kind": "component-test",
       "path": "src/features/socials/socials_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "3f4ae46cef3c7c4736eee287f266e47eb44cbd8faabdc3bd5441aae3eeef941a"
+      "sha256": "0994250be699c4526487d5d9bc81d95aa9609abaada6ef2cb4ae827093aa0ed8"
     },
     {
       "kind": "component-mock",
@@ -394,9 +394,9 @@ export const JUSTWEB_MANIFEST = {
       "service-worker": "justweb.service-worker/1"
     },
     "name": "mweb",
-    "revision": "9035afa17bca513bcfd3e3081ae0fcba26df902e",
+    "revision": "58142a595393f3975a54f096f85a0812ca8ebb42",
     "sourceDirty": false,
-    "version": "0.5.0"
+    "version": "0.10.2"
   },
   "provenance": {
     "authenticated": false,

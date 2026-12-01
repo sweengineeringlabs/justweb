@@ -1,8 +1,8 @@
 // Server utilities — ported from Rust server.rs.
-// Node-only (uses node:net).
+// Port checks use Bun.serve through the host worker.
 
-import { createConnection } from "net";
-import { spawnSync } from "child_process";
+import { portAvailable } from "./host";
+import { runCommand, sleep } from "./host";
 
 // ---------------------------------------------------------------------------
 // Port checking
@@ -13,24 +13,7 @@ export function isPortAvailable(port: number): boolean {
 }
 
 export function isServerRunning(port: number): boolean {
-  let hosts: string[] = ["127.0.0.1", "localhost"];
-  let i: number = 0;
-  while (i < hosts.length) {
-    try {
-      let result = spawnSync(
-        process.platform === "win32" ? "powershell" : "bash",
-        process.platform === "win32"
-          ? ["-Command", "(New-Object Net.Sockets.TcpClient).Connect('" + hosts[i] + "'," + port + ")"]
-          : ["-c", "echo > /dev/tcp/" + hosts[i] + "/" + port],
-        { timeout: 500, stdio: "pipe" }
-      );
-      if (result.status === 0) return true;
-    } catch (_e) {
-      // ignore
-    }
-    i = i + 1;
-  }
-  return false;
+  return !portAvailable(port);
 }
 
 // ---------------------------------------------------------------------------

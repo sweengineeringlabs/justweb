@@ -1,3 +1,4 @@
+import { runtime } from "./host";
 // Platform detection — ported from Rust platform.rs.
 // WASM-safe TS: no enums, no optional chaining.
 
@@ -45,12 +46,12 @@ export function currentPlatform(): Platform {
   let os: string = OS_LINUX;
   let arch: string = ARCH_X64;
 
-  if (typeof process !== "undefined") {
-    if (process.platform === "win32") os = OS_WINDOWS;
-    else if (process.platform === "darwin") os = OS_MACOS;
+  if (typeof Bun !== "undefined") {
+    if (runtime.platform === "win32") os = OS_WINDOWS;
+    else if (runtime.platform === "darwin") os = OS_MACOS;
     else os = OS_LINUX;
 
-    if (process.arch === "arm64") arch = ARCH_ARM64;
+    if (runtime.arch === "arm64") arch = ARCH_ARM64;
     else arch = ARCH_X64;
   }
 

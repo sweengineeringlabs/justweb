@@ -1,6 +1,6 @@
 // Browser — top-level browser automation API. Ported from Rust browser.rs.
 
-import { spawnSync } from "child_process";
+import { fetchText, sleep } from "./host";
 import { CdpClient } from "./cdp_client";
 import { Page } from "./page";
 import {
@@ -16,18 +16,9 @@ import { Viewport, viewportDefault } from "./types";
 // ---------------------------------------------------------------------------
 
 let activeBrowsers: Browser[] = [];
-let exitHandlerRegistered: boolean = false;
 
-function registerExitHandler(): void {
-  if (exitHandlerRegistered) return;
-  exitHandlerRegistered = true;
-  process.on("exit", () => {
-    let i: number = 0;
-    while (i < activeBrowsers.length) {
-      try { activeBrowsers[i].process.kill(); } catch (_e) { /* ignore */ }
-      i = i + 1;
-    }
-  });
+export function closeAllBrowsers(): void {
+  for (const browser of [...activeBrowsers]) browser.close();
 }
 
 // ---------------------------------------------------------------------------
@@ -59,10 +50,11 @@ export class Browser {
       throw new Error("Chrome debugger did not respond within " + config.timeout + "ms on port " + bp.port);
     }
 
-    // Native (jsc): direct WebSocket to Chrome — zero bridge processes
-    let cdp: CdpClient = CdpClient.connectDirect(wsUrl, "", config.timeout);
+    // The Bun worker owns a persistent WebSocket to Chrome.
+    let cdp: CdpClient;
+    try { cdp = CdpClient.connectDirect(wsUrl, "", config.timeout); }
+    catch (error) { bp.kill(); throw error; }
     let browser: Browser = new Browser(cdp, bp, config);
-    registerExitHandler();
     activeBrowsers.push(browser);
     return browser;
   }
@@ -76,8 +68,7 @@ export class Browser {
   // -----------------------------------------------------------------------
 
   newPage(): Page {
-    // The bridge creates a new WebSocket connection per command, so sessions
-    // don't persist. Instead, use the page's direct WebSocket URL (sessionless).
+    // Use a persistent connection to each page's direct WebSocket endpoint.
     // The initial Chrome launch already has a page at about:blank — reuse it
     // for the first page, or create a new target for subsequent pages.
     let pageCdp: CdpClient;
@@ -128,12 +119,7 @@ export class Browser {
   private findNewPageWsUrl(): string {
     let url: string = "http://localhost:" + this.process.port + "/json";
     try {
-      let result = spawnSync("curl", ["-s", "--max-time", "2", url], {
-        encoding: "utf-8",
-        timeout: 5000,
-      });
-      if (result.status !== 0) return "";
-      let targets = JSON.parse(result.stdout);
+      let targets = JSON.parse(fetchText(url));
       // Return the last page target (newest)
       let i: number = targets.length - 1;
       while (i >= 0) {
@@ -147,13 +133,7 @@ export class Browser {
   }
 
   private sleepMs(ms: number): void {
-    try {
-      spawnSync("sleep", [String(ms / 1000)], { timeout: ms + 1000, stdio: "ignore" });
-    } catch (_e) {
-      try {
-        spawnSync("ping", ["-n", "1", "127.0.0.1"], { timeout: ms + 1000, stdio: "ignore" });
-      } catch (_e2) { /* ignore */ }
-    }
+    sleep(ms);
   }
 
   // -----------------------------------------------------------------------
@@ -245,16 +225,7 @@ export class BrowserContext {
   }
 }
 
-// Standalone launch function — jsc does not emit static methods
+// Standalone entrypoint shares the same lifecycle tracking as the class API.
 export function launchBrowser(config: LaunchConfig): Browser {
-  let bp: BrowserProcess = launchBrowserProcess(config);
-  let wsUrl: string = waitForDebugger(bp.port, config.timeout);
-  if (wsUrl === "") {
-    bp.kill();
-    throw new Error("Chrome debugger did not respond within " + config.timeout + "ms on port " + bp.port);
-  }
-
-  // Native (jsc): direct WebSocket to Chrome — zero bridge processes
-  let cdp: CdpClient = CdpClient.connectDirect(wsUrl, "", config.timeout);
-  return new Browser(cdp, bp, config);
+  return Browser.launch(config);
 }

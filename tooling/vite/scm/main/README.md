@@ -6,7 +6,7 @@ Reads `justjs.config.toml` and generates `src/core/app.gen.ts` with strategy imp
 
 ## Usage
 
-The project must pin `mweb` 0.5.0 and provide its clean generated manifest.
+The project must pin `mweb` 0.10.2 and provide its clean generated manifest.
 Install and generate the artifacts before Vite code generation:
 
 ```bash
@@ -28,8 +28,8 @@ component tags, so there's no single `on`/`except` key:
 ```toml
 # justjs.config.toml
 [justweb]
-generator_version = "0.5.0"
-generator_revision = "9035afa17bca513bcfd3e3081ae0fcba26df902e"
+generator_version = "0.10.2"
+generator_revision = "58142a595393f3975a54f096f85a0812ca8ebb42"
 artifact_schema = 1
 artifact_manifest = "public/justweb-artifacts.gen.json"
 

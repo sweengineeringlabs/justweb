@@ -1,8 +1,8 @@
 import type { DomAddressMap } from "./dom-address.js"
 
 /** Exact file digests produced by `mweb generate app`. */
-export const SUPPORTED_JUSTWEB_GENERATOR_VERSION = "0.5.0" as const
-export const SUPPORTED_JUSTWEB_GENERATOR_REVISION = "9035afa17bca513bcfd3e3081ae0fcba26df902e" as const
+export const SUPPORTED_JUSTWEB_GENERATOR_VERSION = "0.10.2" as const
+export const SUPPORTED_JUSTWEB_GENERATOR_REVISION = "58142a595393f3975a54f096f85a0812ca8ebb42" as const
 export const SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA = 1 as const
 
 export interface JustWebArtifactDigest {
@@ -11,7 +11,7 @@ export interface JustWebArtifactDigest {
 }
 
 export interface JustWebContractPin {
-  readonly generatorVersion: "0.5.0"
+  readonly generatorVersion: "0.10.2"
   readonly generatorRevision: string
   readonly artifactSchema: 1
 }

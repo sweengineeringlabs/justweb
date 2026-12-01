@@ -58,4 +58,4 @@ assert(el_status !== null, 'status must have DOM address [[data-addr="status"]]'
 browser.close();
 if (__err !== "") { throw new Error(__err); }
 console.log('\n' + _passed + ' passed, ' + _failed + ' failed');
-if (_failed > 0) { process.exit(1); }
+if (_failed > 0) { throw new Error('Generated test failed'); }

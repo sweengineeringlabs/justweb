@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.36.0 — 2026-12-01
+
+- Updated framework generator contracts (`SUPPORTED_JUSTWEB_GENERATOR_VERSION` and
+  `SUPPORTED_JUSTWEB_GENERATOR_REVISION`), CI pins, documentation, and all four example
+  projects (`hello-justjs`, `cross-target-demo`, `agentic-memory-demo`, `ai-code-editor`)
+  to `mweb` `0.10.2` (`58142a595393f3975a54f096f85a0812ca8ebb42`) and `justjs` `0.1.5`
+  (`ae31e7638a735039c3aa2a184fe06198b5ad94ea`).
+- Migrated all four example workspaces to TypeScript `^7.0.2` and regenerated checked-in
+  `mweb` `0.10.2` artifacts, including `src/shared/browser-sdk` host helpers and example
+  `tooling` TypeScript configs.
+- Documented and verified the fresh `justjs new` starter-to-`justjs.boot(...)` path
+  using vendored framework tarballs and real `mweb` `0.10.2` artifact manifests (#174).
+
 ## v0.35.0 — 2026-11-09
 
 - Merged the API naming refactor into the current framework: application API files

@@ -39,4 +39,4 @@ test('counter_tag_name_is_a_valid_custom_element_name', () => {
 });
 
 console.log('\n' + _passed + ' passed, ' + _failed + ' failed');
-if (_failed > 0) { process.exit(1); }
+if (_failed > 0) { throw new Error('Generated test failed'); }

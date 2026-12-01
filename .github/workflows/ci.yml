@@ -60,7 +60,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: sweengineeringlabs/machineweb
-          ref: 9035afa17bca513bcfd3e3081ae0fcba26df902e
+          ref: 58142a595393f3975a54f096f85a0812ca8ebb42
           path: tools/justweb
           token: ${{ secrets.JUSTWEB_READ_TOKEN }}
           submodules: recursive
@@ -130,7 +130,7 @@ jobs:
         run: bun run check:docs
 
   cli-windows:
-    # The pinned mweb release currently publishes a Windows binary only.
+    # Exercises the released CLI + pinned mweb release across all four examples.
     # Linux above continues validating regeneration from pinned source.
     runs-on: windows-latest
     steps:
@@ -144,7 +144,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: sweengineeringlabs/justweb-dev
-          ref: 0445fffadd71f69504d35a909d178994b08685dc
+          ref: ae31e7638a735039c3aa2a184fe06198b5ad94ea
           path: tools/justweb-dev
           token: ${{ secrets.JUSTWEB_READ_TOKEN }}
           persist-credentials: false

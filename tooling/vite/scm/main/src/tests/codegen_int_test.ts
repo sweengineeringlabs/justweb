@@ -16,12 +16,12 @@ const mockStrategies = new Map([
 const justwebManifest = {
   format: "justweb-artifact-manifest" as const,
   formatVersion: 1 as const,
-  generator: { name: "mweb", version: "0.5.0", revision: "9035afa17bca513bcfd3e3081ae0fcba26df902e", sourceDirty: false },
+  generator: { name: "mweb", version: "0.10.2", revision: "58142a595393f3975a54f096f85a0812ca8ebb42", sourceDirty: false },
   artifacts: [],
 }
 const justweb = {
-  generator_version: "0.5.0",
-  generator_revision: "9035afa17bca513bcfd3e3081ae0fcba26df902e",
+  generator_version: "0.10.2",
+  generator_revision: "58142a595393f3975a54f096f85a0812ca8ebb42",
   artifact_schema: 1,
   artifact_manifest: "public/justweb-artifacts.gen.json",
 }

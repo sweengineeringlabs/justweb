@@ -42,4 +42,4 @@ assert(el_page_header !== null, 'page-header must have DOM address [[data-addr="
 browser.close();
 if (__err !== "") { throw new Error(__err); }
 console.log('\n' + _passed + ' passed, ' + _failed + ' failed');
-if (_failed > 0) { process.exit(1); }
+if (_failed > 0) { throw new Error('Generated test failed'); }

@@ -28,7 +28,7 @@
       "kind": "component-test",
       "path": "src/features/chat/chat_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "264e01226291ff7e7a5b3ee8248c83c20d069ccb5a2d9363f3c3c92c9b14f487"
+      "sha256": "7f30c256c2be3102f92b6d1f5cadfd4a2ce8c9e06f33152aacfcd595d139d741"
     },
     {
       "kind": "component-markup",
@@ -46,13 +46,13 @@
       "kind": "component-test",
       "path": "src/features/chat/chat_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "fdce9d2e2eea853d0d7503f60d4f639c788abc84a72c3b3b2f43f75cbff26ad6"
+      "sha256": "570a62a0cb4ea9b5fcc3d0cdc943ea36d5333779f4d1bb234e96927ac19f5051"
     },
     {
       "kind": "component-test",
       "path": "src/features/chat/chat_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "b026d1ec707ed46bba0a6864dd1fddfb5c589a2f16c91a5f0a4b4aec50407136"
+      "sha256": "8337b30d0a152d219c9195c88a6bf1cea77509ccd7d1e6699ba21e673f578231"
     },
     {
       "kind": "component-mock",
@@ -64,7 +64,7 @@
       "kind": "component-test",
       "path": "src/features/curation/curation_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "4149a5f3806e7d5fcfdd9ee8a348fd9dfb3bbfd83d71bab9fcd64535313e5c37"
+      "sha256": "f74bfae3559c8dcdc0ecd1983203b5900508606a1d03d38d747f7357399d96c8"
     },
     {
       "kind": "component-markup",
@@ -82,13 +82,13 @@
       "kind": "component-test",
       "path": "src/features/curation/curation_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "69b6a2307e7bf4c109686c600982b22eb846ab05fb00433fa77fe32711ec5994"
+      "sha256": "d038f9e365c170feb5a633699287a3a8bb35e48ee4f59a83062ea4e8e269fb09"
     },
     {
       "kind": "component-test",
       "path": "src/features/curation/curation_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "25f281b87ab58bb4bb8e27339152c7dca9951a4c0701fc050c2ca985536ec0ca"
+      "sha256": "258e59c7e24e307821f8fbeca40748d652571d072fc7b9de03131b11707544fc"
     },
     {
       "kind": "component-mock",
@@ -100,7 +100,7 @@
       "kind": "component-test",
       "path": "src/features/dashboard/dashboard_browser_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "ecb9b153493d203e38f40ac8e9d2921df3c81b87c628e1280ee833cfa4498249"
+      "sha256": "93908d2d04ff2f6bbc700110e103da999f4f6bc53dd37851b865ea54810d9c7f"
     },
     {
       "kind": "component-markup",
@@ -118,13 +118,13 @@
       "kind": "component-test",
       "path": "src/features/dashboard/dashboard_e2e_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "74914e4dc947c40f4d6310dfc582d6498a76978ec5a45211aac4adcb02cb95c4"
+      "sha256": "9051cd20a8020d849a76c90f58b281141f563d5ad77954ce486d5f36c72cdf2f"
     },
     {
       "kind": "component-test",
       "path": "src/features/dashboard/dashboard_int_test.gen.ts",
       "schema": "justweb.component-test/1",
-      "sha256": "af1e430770a47af7409503830c205e25f4812bb35fe75e554732fc248f102868"
+      "sha256": "1957c583be33bddc0a41f79dde0fdec0f79765427f13f021570cbfe31f62aa9f"
     },
     {
       "kind": "component-mock",
@@ -177,9 +177,9 @@
       "service-worker": "justweb.service-worker/1"
     },
     "name": "mweb",
-    "revision": "9035afa17bca513bcfd3e3081ae0fcba26df902e",
+    "revision": "58142a595393f3975a54f096f85a0812ca8ebb42",
     "sourceDirty": false,
-    "version": "0.5.0"
+    "version": "0.10.2"
   },
   "provenance": {
     "authenticated": false,

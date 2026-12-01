@@ -1,9 +1,9 @@
 // Page — page interaction API. Ported from Rust page.rs.
-// Node-only (uses CdpClient).
+// Bun host (uses CdpClient).
 
-import { execSync, spawnSync } from "child_process";
-import { writeFileSync, mkdirSync, existsSync } from "fs";
-import { join } from "path";
+import { fetchText, sleep, decodeBase64 } from "./host";
+import { writeBytes, makeDirectory, exists } from "./host";
+import { joinPath } from "./host";
 import { CdpClient, escapeForJs } from "./cdp_client";
 import { Element } from "./element";
 import {
@@ -59,12 +59,7 @@ export class Page {
   private refetchWsUrl(): string {
     let url: string = "http://localhost:" + this.port + "/json";
     try {
-      let result = spawnSync("curl", ["-s", "--max-time", "2", url], {
-        encoding: "utf-8",
-        timeout: 5000,
-      });
-      if (result.status !== 0) return "";
-      let targets = JSON.parse(result.stdout);
+      let targets = JSON.parse(fetchText(url));
       let i: number = 0;
       while (i < targets.length) {
         if (targets[i].type === "page" && targets[i].webSocketDebuggerUrl) {
@@ -82,7 +77,7 @@ export class Page {
 
   goto(url: string): string {
     // Use Page.navigate CDP command — works reliably with sessionless bridge
-    let result: string = this.cdp.sendJson("Page.navigate", '{"url":"' + url + '"}');
+    let result: string = this.cdp.sendJson("Page.navigate", JSON.stringify({ url }));
     if (result === "") return this.cdp.lastError || "navigation failed";
     if (result.indexOf('"errorText"') >= 0) {
       return this.cdp.extractStringField(result, "errorText");
@@ -172,7 +167,7 @@ export class Page {
   }
 
   waitForTimeout(ms: number): void {
-    this.sleepMs(ms);
+    sleep(ms);
   }
 
   waitForFunction(expression: string): string {
@@ -306,7 +301,7 @@ export class Page {
   screenshotAsBuffer(): Uint8Array {
     let b64: string = this.screenshot();
     if (b64 === "") return new Uint8Array(0);
-    return Uint8Array.from(Buffer.from(b64, "base64"));
+    return decodeBase64(b64);
   }
 
   screenshotElement(selector: string): string {
@@ -628,7 +623,7 @@ export class Page {
     this.cdp.sendJson("Tracing.end", "");
     this.sleepMs(1000);
     // Write placeholder — full trace streaming requires persistent WebSocket
-    writeFileSync(outputPath, JSON.stringify({ traceEvents: [] }));
+    writeBytes(outputPath, JSON.stringify({ traceEvents: [] }));
     return outputPath;
   }
 
@@ -651,11 +646,11 @@ export class Page {
 
     // Save individual frames to disk if path is set
     if (options.path !== "") {
-      if (!existsSync(options.path)) mkdirSync(options.path, { recursive: true });
+      if (!exists(options.path)) makeDirectory(options.path, { recursive: true });
       let fi: number = 0;
       while (fi < frames.length) {
-        let framePath: string = join(options.path, "frame-" + String(fi).padStart(4, "0") + "." + options.format);
-        writeFileSync(framePath, Buffer.from(frames[fi], "base64"));
+        let framePath: string = joinPath(options.path, "frame-" + String(fi).padStart(4, "0") + "." + options.format);
+        writeBytes(framePath, decodeBase64(frames[fi]));
         fi = fi + 1;
       }
     }
@@ -678,7 +673,7 @@ export class Page {
     while (elapsed < durationMs) {
       let b64: string = this.cdp.pageScreenshot("jpeg", quality);
       if (b64 !== "") {
-        let frame: Uint8Array = Uint8Array.from(Buffer.from(b64, "base64"));
+        let frame: Uint8Array = decodeBase64(b64);
 
         if (writer === null) {
           // First frame — read dimensions and create stream writer
@@ -856,15 +851,7 @@ export class Page {
   // -----------------------------------------------------------------------
 
   private sleepMs(ms: number): void {
-    try {
-      spawnSync("sleep", [String(ms / 1000)], { timeout: ms + 1000, stdio: "ignore" });
-    } catch (_e) {
-      try {
-        execSync("ping -n 1 127.0.0.1 > nul", { timeout: ms + 1000, stdio: "ignore" });
-      } catch (_e2) {
-        // ignore
-      }
-    }
+    sleep(ms);
   }
 }
 

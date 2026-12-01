@@ -5,9 +5,8 @@
 // Player, QuickTime, browser <video> tags) and consists of JPEG frames wrapped
 // in a RIFF/AVI container with minimal header overhead.
 
-import { writeFileSync, openSync, writeSync, closeSync } from "fs";
+import { writeBytes, openOutput, writeOutput, closeOutput } from "./host";
 
-// just_fs_write_base64 is a native FFI function — available globally in jsc runtime.
 
 // ---------------------------------------------------------------------------
 // Public API
@@ -185,23 +184,7 @@ export function encodeAviMjpeg(
     ii = ii + 1;
   }
 
-  // Write to disk — encode as base64 for native binary file writing
-  let bytes: Uint8Array = new Uint8Array(buf);
-  let b64Str: string = "";
-  let chars: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  let bi: number = 0;
-  while (bi < bytes.length) {
-    let a: number = bytes[bi];
-    let b: number = bi + 1 < bytes.length ? bytes[bi + 1] : 0;
-    let c: number = bi + 2 < bytes.length ? bytes[bi + 2] : 0;
-    b64Str = b64Str + chars.charAt(a >> 2);
-    b64Str = b64Str + chars.charAt(((a & 3) << 4) | (b >> 4));
-    b64Str = b64Str + (bi + 1 < bytes.length ? chars.charAt(((b & 15) << 2) | (c >> 6)) : "=");
-    b64Str = b64Str + (bi + 2 < bytes.length ? chars.charAt(c & 63) : "=");
-    bi = bi + 3;
-  }
-  // @ts-ignore — native FFI function, available at jsc runtime
-  just_fs_write_base64(outputPath, b64Str);
+  writeBytes(outputPath, buf);
 
   let durationMs: number = Math.round((totalFrames / fps) * 1000);
   return new VideoResult(outputPath, width, height, totalFrames, fps, durationMs, buf.length);
@@ -250,9 +233,9 @@ export class AviStreamWriter {
     this.index = [];
 
     // Open file and write placeholder header (will be rewritten in finish())
-    this.fd = openSync(outputPath, "w");
+    this.fd = openOutput(outputPath, "w");
     let header: Uint8Array = this.buildHeader(0, 0);
-    writeSync(this.fd, header, 0, header.length, 0);
+    writeOutput(this.fd, header, 0, header.length, null);
 
     // Write movi LIST header (placeholder size)
     let moviHead: Uint8Array = new Uint8Array(12);
@@ -260,7 +243,7 @@ export class AviStreamWriter {
     writeStrBuf(moviHead, 0, "LIST");
     mv.setUint32(4, 0, true); // placeholder — rewritten in finish()
     writeStrBuf(moviHead, 8, "movi");
-    writeSync(this.fd, moviHead, 0, 12, null);
+    writeOutput(this.fd, moviHead, 0, 12, null);
     this.moviStart = header.length + 12;
   }
 
@@ -275,15 +258,15 @@ export class AviStreamWriter {
     let cv: DataView = new DataView(chunkHead.buffer);
     writeStrBuf(chunkHead, 0, "00dc");
     cv.setUint32(4, frameSize, true);
-    writeSync(this.fd, chunkHead, 0, 8, null);
+    writeOutput(this.fd, chunkHead, 0, 8, null);
 
     // Write frame data
-    writeSync(this.fd, jpegData, 0, frameSize, null);
+    writeOutput(this.fd, jpegData, 0, frameSize, null);
 
     // Pad to 2-byte boundary
     if (frameSize % 2 !== 0) {
       let pad: Uint8Array = new Uint8Array(1);
-      writeSync(this.fd, pad, 0, 1, null);
+      writeOutput(this.fd, pad, 0, 1, null);
     }
 
     // Record index entry: offset relative to movi data start (after "movi" fourcc)
@@ -300,7 +283,7 @@ export class AviStreamWriter {
 
   finish(): VideoResult {
     if (this.frameCount === 0) {
-      closeSync(this.fd);
+      closeOutput(this.fd);
       return new VideoResult(this.outputPath, this.width, this.height, 0, this.fps, 0, 0);
     }
 
@@ -319,7 +302,7 @@ export class AviStreamWriter {
     let ihv: DataView = new DataView(idx1Head.buffer);
     writeStrBuf(idx1Head, 0, "idx1");
     ihv.setUint32(4, idx1Size, true);
-    writeSync(this.fd, idx1Head, 0, 8, null);
+    writeOutput(this.fd, idx1Head, 0, 8, null);
 
     let offset: number = 4; // relative to movi start (after "movi" fourcc)
     let ii: number = 0;
@@ -330,22 +313,23 @@ export class AviStreamWriter {
       ev.setUint32(4, 0x10, true); // KEYFRAME
       ev.setUint32(8, offset, true);
       ev.setUint32(12, this.index[ii][1] - (this.index[ii][1] % 2 === 0 ? 0 : 0), true);
-      writeSync(this.fd, entry, 0, 16, null);
+      writeOutput(this.fd, entry, 0, 16, null);
       offset = offset + 8 + this.index[ii][1];
       ii = ii + 1;
     }
 
     // Rewrite header at position 0 with correct sizes
-    let header: Uint8Array = this.buildHeader(this.frameCount, moviListSize + 8 + idx1Size);
-    writeSync(this.fd, header, 0, header.length, 0);
+    // Include both the movi LIST header and the idx1 chunk header.
+    let header: Uint8Array = this.buildHeader(this.frameCount, moviListSize + 16 + idx1Size);
+    writeOutput(this.fd, header, 0, header.length, 0);
 
     // Rewrite movi LIST size
     let moviSizeBuf: Uint8Array = new Uint8Array(4);
     let msv: DataView = new DataView(moviSizeBuf.buffer);
     msv.setUint32(0, moviListSize, true);
-    writeSync(this.fd, moviSizeBuf, 0, 4, header.length + 4); // offset past "LIST"
+    writeOutput(this.fd, moviSizeBuf, 0, 4, header.length + 4); // offset past "LIST"
 
-    closeSync(this.fd);
+    closeOutput(this.fd);
 
     let durationMs: number = Math.round((this.frameCount / this.fps) * 1000);
     // Compute file size from header

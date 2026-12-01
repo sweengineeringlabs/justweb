@@ -45,7 +45,7 @@ export {
   BrowserCapabilities,
 } from "./types";
 
-// Video encoder (Node-only)
+// Video encoder (Bun host)
 export {
   VideoResult, encodeAviMjpeg, readJpegDimensions, AviStreamWriter,
 } from "./video_encoder";
@@ -69,10 +69,10 @@ export {
   ARCH_X64, ARCH_ARM64,
 } from "./platform";
 
-// CDP client (Node-only)
+// CDP client (Bun host)
 export { CdpClient } from "./cdp_client";
 
-// Manager (Node-only)
+// Manager (Bun host)
 export {
   LaunchConfig, defaultLaunchConfig, BrowserProcess,
   BROWSER_CHROME,
@@ -82,22 +82,22 @@ export {
   getWsUrl, waitForDebugger,
 } from "./manager";
 
-// Server utilities (Node-only)
+// Server utilities (Bun host)
 export {
   isPortAvailable, isServerRunning,
   findAvailablePort, extractPortFromUrl,
 } from "./server";
 
-// Element (Node-only)
+// Element (Bun host)
 export { Element } from "./element";
 
-// Page (Node-only)
+// Page (Bun host)
 export { Page } from "./page";
 
-// Browser (Node-only)
+// Browser (Bun host)
 export { Browser, BrowserContext } from "./browser";
 
-// Locator (Node-only)
+// Locator (Bun host)
 export {
   Locator, LocatorFilter,
   FILTER_HAS_TEXT, FILTER_HAS_TEXT_EXACT, FILTER_HAS_ATTRIBUTE,
@@ -110,12 +110,12 @@ export {
   ROLE_TREE, ROLE_TREEITEM,
 } from "./locator";
 
-// Route (Node-only)
+// Route (Bun host)
 export {
   Route, RouteRequest, ContinueOptions, FulfillOptions,
 } from "./route";
 
-// Screenshot comparison (Node-only for file I/O, WASM-safe math)
+// Screenshot comparison (Bun host for file I/O, WASM-safe math)
 export {
   ScreenshotDiffer, pixelsDiffer,
 } from "./screenshot";

@@ -1,5 +1,6 @@
+import { sleep } from "./host";
 // Locator — reliable element selection with auto-wait. Ported from Rust locator.rs.
-// Node-only (uses CdpClient).
+// Bun host (uses CdpClient).
 
 import { CdpClient, escapeForJs } from "./cdp_client";
 import { Element } from "./element";
@@ -164,7 +165,7 @@ export class Locator {
       }
       // Brief wait
       try {
-        require("child_process").spawnSync("sleep", ["0.1"], { timeout: 500, stdio: "ignore" });
+        sleep(100);
       } catch (_e) { /* ignore */ }
     }
     this.cdp.lastError = "locator timeout: " + this.selector;

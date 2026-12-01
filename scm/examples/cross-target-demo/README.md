@@ -2,9 +2,9 @@
 
 ## Pinned generator and CLI
 
-This example uses MachineWeb (`mweb`) 0.5.0 at
-`9035afa17bca513bcfd3e3081ae0fcba26df902e`, pinned in `justjs.config.toml`.
-Use `justjs` v0.1.4 from `sweengineeringlabs/justweb-dev` to install and run it:
+This example uses MachineWeb (`mweb`) 0.10.2 at
+`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justjs.config.toml`.
+Use `justjs` v0.1.5 from `sweengineeringlabs/justweb-dev` to install and run it:
 
 ```sh
 justjs toolchain install

@@ -98,4 +98,4 @@ assert(el_prompt !== null, 'prompt must have DOM address [[data-addr="prompt"]]'
 browser.close();
 if (__err !== "") { throw new Error(__err); }
 console.log('\n' + _passed + ' passed, ' + _failed + ' failed');
-if (_failed > 0) { process.exit(1); }
+if (_failed > 0) { throw new Error('Generated test failed'); }

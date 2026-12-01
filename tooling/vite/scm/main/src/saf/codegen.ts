@@ -78,7 +78,7 @@ export function readJustWebManifest(): JustWebArtifactManifest {
       manifest.generator?.name !== "mweb" || manifest.generator.version !== SUPPORTED_JUSTWEB_GENERATOR_VERSION ||
       !/^[a-f0-9]{40}$/.test(manifest.generator.revision) || manifest.generator.sourceDirty !== false ||
       !Array.isArray(manifest.artifacts)) {
-    throw new CodegenError("Unsupported or malformed JustWeb manifest; JustJS requires the justweb-artifact-manifest format 1 from mweb 0.5.0.")
+    throw new CodegenError("Unsupported or malformed JustWeb manifest; JustJS requires the justweb-artifact-manifest format 1 from mweb 0.10.2.")
   }
   const seen = new Set<string>()
   for (const artifact of manifest.artifacts) {

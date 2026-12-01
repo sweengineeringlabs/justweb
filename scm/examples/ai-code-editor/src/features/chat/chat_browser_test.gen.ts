@@ -17,7 +17,7 @@ function assert(cond: boolean, msg: string): void {
 }
 
 let chrome: string = findChromeBinary();
-if (chrome === '') { console.log('Chrome not found'); process.exit(0); }
+if (chrome === '') { console.log('Chrome not found'); throw new Error('Chrome is required for browser tests'); }
 
 let browser: Browser = launchBrowser(defaultLaunchConfig());
 let __err: string = "";
@@ -83,5 +83,5 @@ try {
 }
 browser.close();
 console.log('\n' + _passed + ' passed, ' + _failed + ' failed');
-if (__err !== '') { console.error('test threw:', __err); process.exit(1); }
-if (_failed > 0) { process.exit(1); }
+if (__err !== '') { console.error('test threw:', __err); throw new Error('Generated test failed'); }
+if (_failed > 0) { throw new Error('Generated test failed'); }

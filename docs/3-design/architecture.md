@@ -362,9 +362,9 @@ What is pinned, and where:
 
 | Pin | Value | Declared in | Enforced by |
 |---|---|---|---|
-| `mweb` version and source commit | `0.5.0` @ `9035afa17bca513bcfd3e3081ae0fcba26df902e` | `[justweb] generator_version` / `generator_revision` in each example's `justjs.config.toml` | `bun run check:docs`: all examples agree, CI builds the generator from that very commit, docs state the same |
+| `mweb` version and source commit | `0.10.2` @ `58142a595393f3975a54f096f85a0812ca8ebb42` | `[justweb] generator_version` / `generator_revision` in each example's `justjs.config.toml` | `bun run check:docs`: all examples agree, CI builds the generator from that very commit, docs state the same |
 | `csslense`, `browsectl` | optional `[csslense]` / `[browsectl]` sections, same `version` + `revision` form | `justjs.config.toml` | the CLI; not used by the examples here |
-| `justjs` CLI | built from source in CI at `sweengineeringlabs/justweb-dev` commit `0445fffadd71f69504d35a909d178994b08685dc` | `.github/workflows/ci.yml` (`ref:`) | `bun run check:docs`: docs that name a `justweb-dev` commit match it |
+| `justjs` CLI | built from source in CI at `sweengineeringlabs/justweb-dev` commit `ae31e7638a735039c3aa2a184fe06198b5ad94ea` | `.github/workflows/ci.yml` (`ref:`) | `bun run check:docs`: docs that name a `justweb-dev` commit match it |
 | Rust (to build the CLI and the generator) | `1.99.1` | `dtolnay/rust-toolchain@1.99.1` in `ci.yml` | `bun run check:docs` |
 | Bun | `1.4.2` | `packageManager` and `bun-version` in `ci.yml` | CI verifies `bun --version`; `bun run check:docs` |
 
@@ -372,8 +372,8 @@ The three tools are released from their own repositories (`machineweb`, `csslens
 not from `justweb-dev` (ADR-0024 describes where the CLI crate lives). A tool release carries
 a `toolchain-manifest.json` listing each platform's binary and its SHA-256; the CLI refuses a
 manifest whose tool, version or revision differs from the pin, or that lacks the host platform.
-The `mweb` 0.5.0 release currently carries a Windows x86_64 binary only, so CI validates
-regeneration from the pinned source on Linux, and on Windows builds the CLI and runs the
+The `mweb` 0.10.2 release supplies Windows x86_64 and Linux x86_64 binaries; Linux CI
+validates regeneration from the pinned source, and on Windows builds the CLI and runs the
 downloaded `mweb` release through the example workflows.
 
 A commit used as a CI checkout ref must be on the other repository's `main`, not the tip of a
