@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { SocialConnectProvider, SocialResource, AppPasswordConfig } from "../api/provider.js";
 import { SocialConnectProviderError } from "../api/provider.js";
 
@@ -25,8 +25,8 @@ interface GetFollowsResponse {
 // connect() re-authenticates fresh every call rather than trying to
 // cache a fast-expiring token, then uses that momentary accessJwt for
 // one real app.bsky.graph.getFollows call. Mirrors AWS's/Bitbucket's/
-// Slack's own asymmetry precedent in @justjs/cloud-connect /
-// @justjs/scm-connect / @justjs/comms-connect - a real provider quirk,
+// Slack's own asymmetry precedent in @justweb/cloud-connect /
+// @justweb/scm-connect / @justweb/comms-connect - a real provider quirk,
 // not a design inconsistency.
 export class BlueskySocialConnectProvider implements SocialConnectProvider {
   readonly concern = "socialConnect" as const;

@@ -202,7 +202,7 @@ description = "Remove upward OSI layer import"
 llm_prompt = """
 The OSI dependency direction is: network ← transport ← application ← data (lower layers have no knowledge of higher layers).
 
-1. Find the forbidden import — e.g. `from '@justjs/transport'` inside the `network` workspace.
+1. Find the forbidden import — e.g. `from '@justweb/transport'` inside the `network` workspace.
 2. Remove it.
 3. If the lower layer needs a type: extract the type into an api/ workspace that both layers can depend on.
 4. If the lower layer needs behaviour: invert the dependency — pass the behaviour in as a parameter typed against an api/ interface.
@@ -215,14 +215,14 @@ key = "consumers_import_saf_only"
 objective = "Prevent consumers from bypassing the curated facade and depending on internal layers that can change without notice."
 principles = ["information_hiding", "facade_pattern", "single_source_of_truth"]
 category = "encapsulation"
-description = "Application code must import from workspace package names (@justjs/*) — never from internal paths (../api/, ../core/)"
+description = "Application code must import from workspace package names (@justweb/*) — never from internal paths (../api/, ../core/)"
 severity = "error"
 type = "builtin"
 handler = "consumers_import_saf_only"
 remediation_strategy = "manual"
 scope = ["workspace"]
 subcategory = "boundary"
-fix_hint = "Replace direct internal imports with the workspace package name. E.g., replace `from '../../../transport/src/api/...'` with `from '@justjs/transport'`."
+fix_hint = "Replace direct internal imports with the workspace package name. E.g., replace `from '../../../transport/src/api/...'` with `from '@justweb/transport'`."
 
 [rules.encapsulation.remediation]
 action = "manual"
@@ -232,7 +232,7 @@ description = "Replace internal path import with workspace package name"
 
 llm_prompt = """
 1. Find the direct internal import (e.g. `from '../../network/scm/main/src/api/...'`).
-2. Replace it with the workspace package import: `from '@justjs/network'`.
-3. If the symbol you need is not exported from `@justjs/network`'s saf/index.ts, add it there first.
+2. Replace it with the workspace package import: `from '@justweb/network'`.
+3. If the symbol you need is not exported from `@justweb/network`'s saf/index.ts, add it there first.
 4. Never import from a workspace's internal directories — only from its published package name.
 """

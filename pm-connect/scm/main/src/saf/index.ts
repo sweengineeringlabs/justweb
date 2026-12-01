@@ -13,10 +13,10 @@ export { DashboardAnalyticsProviderError } from "../api/analytics.js";
 // Same justjs#91-pattern fix every sibling *-connect package's own
 // saf/index.ts applies - importing this module's own spi/index.ts for
 // its side effect means a bare `import { createPmConnectProvider } from
-// "@justjs/pm-connect"` genuinely self-registers all 4 strategies.
+// "@justweb/pm-connect"` genuinely self-registers all 4 strategies.
 import "../spi/index.js";
 
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 import type { PmConnectProvider, PmConnectProviderConfig } from "../api/provider.js";
 import { PmConnectProviderError } from "../api/provider.js";
 import type { DashboardAnalyticsProvider, AnalyticsProviderConfig } from "../api/analytics.js";
@@ -35,9 +35,9 @@ export type { JiraAuthorizationUrlConfig, JiraAuthorizationCodeExchangeConfig, J
 // callers depend on the PmConnectProvider contract, never a concrete
 // provider class name.
 export function createPmConnectProvider(strategy: string, config: PmConnectProviderConfig): PmConnectProvider {
-  const spec = justjs.providers.resolve("pmConnect", strategy);
+  const spec = justweb.providers.resolve("pmConnect", strategy);
   if (!spec) {
-    throw new PmConnectProviderError("UNKNOWN_STRATEGY", `@justjs/pm-connect: unknown strategy "${strategy}".`);
+    throw new PmConnectProviderError("UNKNOWN_STRATEGY", `@justweb/pm-connect: unknown strategy "${strategy}".`);
   }
   return spec.factory(config) as PmConnectProvider;
 }
@@ -47,9 +47,9 @@ export function createPmConnectProvider(strategy: string, config: PmConnectProvi
 // real per-provider strategies (linear/asana/trello/jira) land once each
 // provider's own notifications/activity API is wired up.
 export function createPmDashboardAnalyticsProvider(strategy: string, config: AnalyticsProviderConfig): DashboardAnalyticsProvider {
-  const spec = justjs.providers.resolve("dashboardAnalytics", strategy);
+  const spec = justweb.providers.resolve("dashboardAnalytics", strategy);
   if (!spec) {
-    throw new DashboardAnalyticsProviderError("UNKNOWN_STRATEGY", `@justjs/pm-connect: unknown strategy "${strategy}".`);
+    throw new DashboardAnalyticsProviderError("UNKNOWN_STRATEGY", `@justweb/pm-connect: unknown strategy "${strategy}".`);
   }
   return spec.factory(config) as DashboardAnalyticsProvider;
 }

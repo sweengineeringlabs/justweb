@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { I18nProviderConfig } from "../api/api_provider.js"
 import { NoopI18nContext } from "../api/api_provider.js"
 
-class DefaultI18nAspect implements JustJSAspect {
+class DefaultI18nAspect implements JustWebAspect {
   readonly concern = "i18n" as const
   readonly strategy = "noop" as const
 

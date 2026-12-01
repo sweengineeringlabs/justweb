@@ -1,5 +1,5 @@
-import type { FeatureStore } from "@justjs/data";
-import type { MemoryRecord } from "@justjs/memory";
+import type { FeatureStore } from "@justweb/data";
+import type { MemoryRecord } from "@justweb/memory";
 import type { AppState, AppAction } from "../core/state.js";
 import { memoryProvider } from "../core/memory.js";
 

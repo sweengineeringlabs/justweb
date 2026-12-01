@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from "bun:test"
 import { DefaultApiAdapter } from "../core/api_adapter.js"
 import { TransportError } from "../api/api_adapter.js"
-import { configureTransportProxy, createFetchAdapter } from "@justjs/network"
+import { configureTransportProxy, createFetchAdapter } from "@justweb/network"
 
 describe("DefaultApiAdapter", () => {
   let server: ReturnType<typeof Bun.serve> | undefined
@@ -114,7 +114,7 @@ describe("DefaultApiAdapter", () => {
 
   it("test_put_with_a_binary_uint8array_body_sends_the_exact_same_bytes_not_json", async () => {
     // Regression test for a real gap this session's Heroku deploy work
-    // (@justjs/cloud-connect) hit: PUTting a gzipped tarball to a
+    // (@justweb/cloud-connect) hit: PUTting a gzipped tarball to a
     // presigned upload URL needs the literal binary bytes on the wire,
     // not a JSON-stringified array of numbers - a real local HTTP
     // server confirms the received body byte-for-byte, not just that

@@ -1,7 +1,7 @@
 # JustWeb framework
 
 This repository is `sweengineeringlabs/justweb`, formerly `sweengineeringlabs/justjs`.
-It contains the `@justjs/*` browser framework packages. The generator lives in
+It contains the `@justweb/*` browser framework packages. The generator lives in
 `sweengineeringlabs/machineweb`; the `justjs` CLI lives in `sweengineeringlabs/justweb-dev`.
 
 ## Current toolchain
@@ -9,7 +9,7 @@ It contains the `@justjs/*` browser framework packages. The generator lives in
 | Component | Version | Source revision |
 |---|---|---|
 | MachineWeb generator (`mweb`) | 0.10.2 | `58142a595393f3975a54f096f85a0812ca8ebb42` |
-| Project CLI (`justjs`) | 0.1.5 | `ae31e7638a735039c3aa2a184fe06198b5ad94ea` |
+| Project CLI (`justjs`) | 0.1.5 | `e007f4b0b8d9e52b6845bab8a20c1a55597e18d5` |
 | Bun | 1.4.2 | Pinned in `package.json` and CI |
 | Rust for source builds | 1.99.1 | Pinned in CI |
 
@@ -18,8 +18,8 @@ checksum-verified binary and delegates generation and checking to it.
 The `mweb` 0.10.2 release supplies Windows x86_64 and Linux x86_64 binaries;
 Linux CI also validates regeneration from the pinned generator source.
 
-Package names (`@justjs/*`), the `justjs` command, `[justweb]` configuration,
-`justjs.config.toml`, `justweb.toml`, and artifact filenames retain their names.
+Package names (`@justweb/*`), the `justjs` command, `[justweb]` configuration,
+`justweb.config.toml`, `justweb.toml`, and artifact filenames retain their names.
 The CLI supports legacy `justw` for generator pins before 0.5.0.
 
 ## Build and verify
@@ -36,19 +36,19 @@ With `justjs` v0.1.5 on PATH, run an example:
 
 ```sh
 cd scm/examples/hello-justjs
-justjs toolchain install
-justjs toolchain list
-justjs generate
-justjs check
-justjs typecheck
-justjs build
-justjs dev
+jweb toolchain install
+jweb toolchain list
+jweb generate
+jweb check
+jweb typecheck
+jweb build
+jweb dev
 ```
 
-Use `justjs --help`, `justjs generate --help`, and `justjs toolchain pin --help`
+Use `jweb --help`, `jweb generate --help`, and `jweb toolchain pin --help`
 for the current CLI commands. To migrate an existing commented config, edit its
 `[justweb]` version and revision to the table above, then install and regenerate.
-`justjs toolchain pin mweb 0.10.2 58142a595393f3975a54f096f85a0812ca8ebb42` also
+`jweb toolchain pin mweb 0.10.2 58142a595393f3975a54f096f85a0812ca8ebb42` also
 updates the pin, but rewrites TOML formatting and removes comments.
 
 ## Documentation

@@ -1,15 +1,15 @@
-# Consuming `@justjs/*` from outside this workspace
+# Consuming `@justweb/*` from outside this workspace
 
 `justjs` is a private bun workspace — its packages are never published to
 any registry (justjs#40). Internal cross-package dependencies use real
 semver ranges (`^0.1.0`), not `workspace:*`, but that alone doesn't help an
 external consumer: `bun install` inside this workspace always resolves
-`@justjs/application` to the local linked package, satisfying the range
+`@justweb/application` to the local linked package, satisfying the range
 without ever needing a registry — there is simply nowhere for a plain
-`npm install @justjs/application` run *outside* this workspace to fetch
+`npm install @justweb/application` run *outside* this workspace to fetch
 that package *from*.
 
-**This is the supported way to consume `@justjs/*` packages from a project
+**This is the supported way to consume `@justweb/*` packages from a project
 that is not a member of this bun workspace.** No registry is required.
 
 ## Why not a git dependency?
@@ -25,8 +25,8 @@ repo root, which has 20 workspace members, several of which declare
 
 ## How it works instead
 
-`scm/vendor-external.sh` packages one or more `@justjs/*` workspace
-members — plus their **full transitive `@justjs/*`/`@justscript/*`
+`scm/vendor-external.sh` packages one or more `@justweb/*` workspace
+members — plus their **full transitive `@justweb/*`/`@justscript/*`
 dependency closure**, resolved automatically from each package's own
 `package.json` `dependencies` — into real, installable npm tarballs via
 `npm pack`, and emits a ready-to-use `dependencies`/`overrides` JSON
@@ -36,12 +36,12 @@ fragment.
 scm/vendor-external.sh <output-dir> <package-name> [package-name ...]
 ```
 
-Example — vendoring `@justjs/application` and `@justjs/platform-mobile`
+Example — vendoring `@justweb/application` and `@justweb/platform-mobile`
 for a consumer project:
 
 ```sh
 cd justjs
-scm/vendor-external.sh /path/to/your-app/vendor @justjs/application @justjs/platform-mobile
+scm/vendor-external.sh /path/to/your-app/vendor @justweb/application @justweb/platform-mobile
 ```
 
 This produces, in `/path/to/your-app/vendor/`:
@@ -61,8 +61,8 @@ npm install
 ```
 
 `overrides` is required, not optional — it's what forces every nested
-`@justjs/*` dependency declared *inside* the vendored packages themselves
-(e.g. `@justjs/application`'s own `"@justjs/transport": "^0.1.0"`) to
+`@justweb/*` dependency declared *inside* the vendored packages themselves
+(e.g. `@justweb/application`'s own `"@justweb/transport": "^0.1.0"`) to
 resolve to the same local tarball instead of attempting a real registry
 lookup that would 404. `overrides` replaces the declared range
 unconditionally, so those internal semver ranges are never actually
@@ -75,10 +75,10 @@ An earlier, hand-run version of this process (documented in
 `sweengineeringlabs/js-runtime`'s `scm/app/vendor/VENDOR.md` before this
 script existed) required manually deciding whether to strip an
 unused-but-declared dependency from a packed `package.json` — e.g.
-`@justjs/application` declares `@justjs/data` as a dependency, but a
+`@justweb/application` declares `@justweb/data` as a dependency, but a
 consumer whose code only ever reaches it via `import type` doesn't need it
 at runtime, and packing it unmodified would make plain `npm install` 404
-trying to resolve `@justjs/data` from the (nonexistent) public registry.
+trying to resolve `@justweb/data` from the (nonexistent) public registry.
 
 This script sidesteps that judgment call entirely: it always vendors every
 package in the full closure, whether or not your specific code happens to
@@ -90,21 +90,21 @@ deciding per-consumer which edges of the graph are "really" needed.
 
 Pin to a specific `justjs` commit by checking it out locally and re-running
 the script from that checkout — there is no version-range mechanism for
-"the latest published `@justjs/application`" the way a real registry would
+"the latest published `@justweb/application`" the way a real registry would
 give you, since there is no registry. Note the commit hash you vendored
 from somewhere in your own project (see
 `sweengineeringlabs/js-runtime`'s `scm/app/vendor/VENDOR.md` for the
 convention this repo itself uses to do that).
 
-## Booting `@justjs/application` in a fresh `justjs new` project
+## Booting `@justweb/application` in a fresh `jweb new` project
 
-For a new project created with `justjs new <app>`:
+For a new project created with `jweb new <app>`:
 
-1. Extract `justweb-<tag>-vendor.tar.gz` (or run `scm/vendor-external.sh ./vendor @justjs/application @justjs/aop-analytics @justjs/aop-flags @justjs/aop-i18n @justjs/aop-observability @justjs/aop-security @justjs/aop-theming`) beside the project's `package.json`, merge `vendor/package-fragment.json` (`dependencies` and `overrides`) into `package.json`, and enable `"resolveJsonModule": true` plus `"src/*.ts"` in `tsconfig.json`.
+1. Extract `justweb-<tag>-vendor.tar.gz` (or run `scm/vendor-external.sh ./vendor @justweb/application @justweb/aop-analytics @justweb/aop-flags @justweb/aop-i18n @justweb/aop-observability @justweb/aop-security @justweb/aop-theming`) beside the project's `package.json`, merge `vendor/package-fragment.json` (`dependencies` and `overrides`) into `package.json`, and enable `"resolveJsonModule": true` plus `"src/*.ts"` in `tsconfig.json`.
 2. Author component YAML files under `src/features/<feature>/*_component.yaml`, `routes.yaml`, and `[mounts.<name>]` entries in `machineweb.toml`.
-3. Run `bun install`, `justjs toolchain install`, and `justjs generate` (pinned to `mweb 0.10.2` at `58142a595393f3975a54f096f85a0812ca8ebb42`).
-4. In `src/saf/index.ts`, call `stampMounts()` from `../mounts.gen`, pass `JUSTWEB_MANIFEST` (`../justweb-manifest.gen`), `COMPONENT_REGISTRY` (`../component-registry.gen`), and `../../public/dom-address-map.json` into `justjs.boot(...)` alongside `SUPPORTED_JUSTWEB_GENERATOR_VERSION`, `SUPPORTED_JUSTWEB_GENERATOR_REVISION`, and `SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA`, then navigate via `justjs.router.navigate(...)`. Do not import the generator's standalone `../app` router when `@justjs/application` owns routing and mounting.
-5. Verify with `justjs check`, `justjs typecheck`, `justjs build`, and `justjs dev`.
+3. Run `bun install`, `jweb toolchain install`, and `jweb generate` (pinned to `mweb 0.10.2` at `58142a595393f3975a54f096f85a0812ca8ebb42`).
+4. In `src/saf/index.ts`, call `stampMounts()` from `../mounts.gen`, pass `JUSTWEB_MANIFEST` (`../justweb-manifest.gen`), `COMPONENT_REGISTRY` (`../component-registry.gen`), and `../../public/dom-address-map.json` into `justweb.boot(...)` alongside `SUPPORTED_JUSTWEB_GENERATOR_VERSION`, `SUPPORTED_JUSTWEB_GENERATOR_REVISION`, and `SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA`, then navigate via `justweb.router.navigate(...)`. Do not import the generator's standalone `../app` router when `@justweb/application` owns routing and mounting.
+5. Verify with `jweb check`, `jweb typecheck`, `jweb build`, and `jweb dev`.
 
 ## Verifying this yourself
 

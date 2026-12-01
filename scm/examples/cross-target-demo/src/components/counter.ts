@@ -1,4 +1,4 @@
-import type { FeatureStore } from "@justjs/data";
+import type { FeatureStore } from "@justweb/data";
 import type { AppState, AppAction } from "../core/state.js";
 
 // Same reactive convention already proven cross-target this session

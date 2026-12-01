@@ -1,7 +1,7 @@
 {
-  "name": "@justjs/provider-connect",
+  "name": "@justweb/provider-connect",
   "version": "0.1.0",
-  "description": "Stateful provider-connection orchestration - credential storage and <control-provider-connector>, composing @justjs/component-view's generic views around ai-code-editor's provider concept.",
+  "description": "Stateful provider-connection orchestration - credential storage and <control-provider-connector>, composing @justweb/component-view's generic views around ai-code-editor's provider concept.",
   "type": "module",
   "exports": {
     ".": {
@@ -15,7 +15,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/component-view": "^0.1.0"
+    "@justweb/component-view": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0",

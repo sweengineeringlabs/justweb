@@ -1,5 +1,5 @@
-import type { FeatureStore } from "@justjs/data";
-import type { ImageAttachment, ScaffoldedFile } from "@justjs/ai-assist";
+import type { FeatureStore } from "@justweb/data";
+import type { ImageAttachment, ScaffoldedFile } from "@justweb/ai-assist";
 import type { AppState, AppAction } from "../core/state.js";
 import { getAiAssistProvider } from "../core/ai_assist.js";
 import { navigateTo } from "../core/navigation.js";
@@ -8,8 +8,8 @@ import type { FileMap } from "../core/fs.js";
 import { isSupportedImageType, MAX_IMAGE_BYTES, MAX_IMAGE_MB, parseDataUrl, readImageFileAsDataUrl } from "../core/images.js";
 import { describeVoiceError, isVoicePromptSupported, startVoicePrompt } from "../core/speech.js";
 import type { VoicePromptHandle } from "../core/speech.js";
-import "@justjs/component-view";
-import type { ToggleView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { ToggleView } from "@justweb/component-view";
 import { ScaffoldBase } from "../features/scaffold/scaffold_component.gen.js";
 
 function escapeHtml(text: string): string {

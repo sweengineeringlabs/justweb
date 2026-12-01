@@ -2,11 +2,11 @@ import { describe, it, expect } from "bun:test";
 import { Window } from "happy-dom";
 // teams_provider.ts's stripHtmlToPlainText() uses the browser's native
 // global DOMParser - real in any actual browser, but plain `bun test`
-// has no DOM at all. Same happy-dom shim pattern @justjs/cloud-connect's
+// has no DOM at all. Same happy-dom shim pattern @justweb/cloud-connect's
 // own AWS XML-parsing test already established.
 (globalThis as { DOMParser?: unknown }).DOMParser = new Window().DOMParser;
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { SlackCommsConnectProvider } from "../core/slack_provider.js";
 import { DiscordCommsConnectProvider } from "../core/discord_provider.js";
 import { TeamsCommsConnectProvider } from "../core/teams_provider.js";
@@ -14,8 +14,8 @@ import { CommsConnectProviderError } from "../api/provider.js";
 
 const ALL_STRATEGIES = ["slack", "discord", "teams"];
 
-// Constructor-injected fake ApiAdapter, matching @justjs/ai-assist's/
-// @justjs/cloud-connect's/@justjs/scm-connect's own test harnesses
+// Constructor-injected fake ApiAdapter, matching @justweb/ai-assist's/
+// @justweb/cloud-connect's/@justweb/scm-connect's own test harnesses
 // exactly - zero real network calls in this suite. Also queues real
 // post() calls (Slack's conversations.mark needs one).
 class FakeApiAdapter implements ApiAdapter {
@@ -343,7 +343,7 @@ describe("comms-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("commsConnect", strategy);
+      const resolved = justweb.providers.resolve("commsConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("commsConnect");
       expect(resolved!.strategy).toBe(strategy);

@@ -1,18 +1,18 @@
-import type { AspectConfig, AspectProviderSpec, BootConfig, JustJSInstance, JustJSProviderRegistry } from "../api/api_boot.js"
+import type { AspectConfig, AspectProviderSpec, BootConfig, JustWebInstance, JustWebProviderRegistry } from "../api/api_boot.js"
 import { BootError } from "../api/api_boot.js"
 import type { DomAddressMap } from "../api/dom-address.js"
 import { resolveDdasKnownTags } from "../api/dom-address.js"
 import { assertValidatedJustWebContract, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION, validateJustWebRuntimeMetadata, type ValidatedJustWebContract } from "../api/justweb_contract.js"
-import type { JustJSAspect } from "../api/api_aspect.js"
+import type { JustWebAspect } from "../api/api_aspect.js"
 import type { ComponentRegistry, LazyCustomElementRegistry, RouteRegistryEntry, Router } from "../api/api_registry.js"
 import type { Lifecycle } from "../api/api_lifecycle.js"
 import { adaptCustomElementRegistry } from "./registry/component_registry_adapter.js"
 import { DefaultLifecycle } from "./lifecycle/lifecycle_pipeline.js"
 import { DefaultRouter } from "./registry/router.js"
 import { restrictComponentRegistry } from "./registry/component_registry.js"
-import type { ApiAdapter } from "@justjs/transport"
-import { createApiAdapter } from "@justjs/transport"
-import { createFetchAdapter } from "@justjs/network"
+import type { ApiAdapter } from "@justweb/transport"
+import { createApiAdapter } from "@justweb/transport"
+import { createFetchAdapter } from "@justweb/network"
 
 function isComponentRegistry(x: LazyCustomElementRegistry | import("../api/api_registry.js").MutableComponentRegistry): x is import("../api/api_registry.js").MutableComponentRegistry {
   const registry = x as import("../api/api_registry.js").MutableComponentRegistry
@@ -55,7 +55,7 @@ class BootValidator {
     return minDistance < 3 ? nearest : undefined
   }
 
-  async validate(config: BootConfig, justjs: JustJS): Promise<ValidatedJustWebContract> {
+  async validate(config: BootConfig, justweb: JustWeb): Promise<ValidatedJustWebContract> {
     // Check for missing required config
     if (!config.routes) {
       throw new BootError("MISSING_ROUTES")
@@ -231,9 +231,9 @@ class BootValidator {
         }
 
         const strategy = aspectConfig.strategy
-        if (!justjs.providers.has(concern, strategy)) {
+        if (!justweb.providers.has(concern, strategy)) {
           // Find all registered strategies for this concern to suggest alternatives
-          const allRegistered = justjs.providers.strategiesFor(concern)
+          const allRegistered = justweb.providers.strategiesFor(concern)
           const nearest = this.findNearest(strategy, allRegistered)
           throw new BootError(
             "PROVIDER_NOT_REGISTERED",
@@ -399,8 +399,8 @@ class BootValidator {
   }
 }
 
-export class JustJS implements JustJSInstance {
-  private static instance: JustJS | null = null
+export class JustWeb implements JustWebInstance {
+  private static instance: JustWeb | null = null
   private validator = new BootValidator()
   private registeredStrategies = new Map<string, AspectProviderSpec>()
   private _apiAdapter: ApiAdapter | undefined
@@ -408,14 +408,14 @@ export class JustJS implements JustJSInstance {
   private _lifecycle: Lifecycle | undefined
   private _router: Router | undefined
 
-  static getInstance(): JustJS {
-    if (!JustJS.instance) {
-      JustJS.instance = new JustJS()
+  static getInstance(): JustWeb {
+    if (!JustWeb.instance) {
+      JustWeb.instance = new JustWeb()
     }
-    return JustJS.instance
+    return JustWeb.instance
   }
 
-  private getProvidersRegistry = (): JustJSProviderRegistry => ({
+  private getProvidersRegistry = (): JustWebProviderRegistry => ({
     register: (spec: AspectProviderSpec): void => {
       const key = `${spec.concern}:${spec.strategy}`
       this.registeredStrategies.set(key, spec)
@@ -446,7 +446,7 @@ export class JustJS implements JustJSInstance {
     },
   })
 
-  get providers(): JustJSProviderRegistry {
+  get providers(): JustWebProviderRegistry {
     return this.getProvidersRegistry()
   }
 
@@ -488,7 +488,7 @@ export class JustJS implements JustJSInstance {
       for (const [concern, aspectConfig] of Object.entries(aspects)) {
         const spec = this.providers.resolve(concern, aspectConfig.strategy)
         if (!spec) continue // unreachable — validate() already rejected any unregistered strategy
-        const aspect = spec.factory(aspectConfig.config) as JustJSAspect
+        const aspect = spec.factory(aspectConfig.config) as JustWebAspect
         aspect.weave({
           concern,
           routes: [...(aspectConfig.routes?.on ?? []), ...(aspectConfig.routes?.except ?? [])],
@@ -541,4 +541,4 @@ export class JustJS implements JustJSInstance {
   }
 }
 
-export const justjs: JustJSInstance = JustJS.getInstance()
+export const justweb: JustWebInstance = JustWeb.getInstance()

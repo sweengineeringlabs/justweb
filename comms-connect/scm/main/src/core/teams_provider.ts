@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CommsConnectProvider, CommsResource, CommsMessage, BearerTokenConfig } from "../api/provider.js";
 import { CommsConnectProviderError } from "../api/provider.js";
 import { DefaultCommsConnectProvider } from "./default_comms_connect_provider.js";
@@ -6,7 +6,7 @@ import type { CommsProviderDescriptor } from "./default_comms_connect_provider.j
 
 // Token comes from `az account get-access-token --resource-type
 // ms-graph --query accessToken -o tsv` (a real, documented Azure CLI
-// command) - same short-lived-CLI-token pattern @justjs/cloud-connect's
+// command) - same short-lived-CLI-token pattern @justweb/cloud-connect's
 // Azure provider already uses.
 const TEAMS_JOINED_TEAMS_DESCRIPTOR: CommsProviderDescriptor = {
   strategy: "teams",

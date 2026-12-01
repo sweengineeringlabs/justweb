@@ -15,8 +15,8 @@ import {
   buildImageDataUrl,
 } from "../core/cartoon_connect.js";
 import type { GeneratedImage } from "../core/cartoon_connect.js";
-import "@justjs/component-view";
-import type { BadgeView, PromptFieldView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { BadgeView, PromptFieldView } from "@justweb/component-view";
 import { CartoonBase } from "../features/cartoon/cartoon_component.gen.js";
 
 function escapeHtml(text: string): string {
@@ -102,7 +102,7 @@ function setBadgeProps(el: Element | null, p: { readonly icon?: string; readonly
 // Cartoon Generator - the 8th top-level tab. Same standalone shape
 // communication.ts/socials.ts already established (no SDLC wrapper).
 // Architecturally different from every other provider tab in this
-// app: the real capability is "generate" (@justjs/image-connect), not
+// app: the real capability is "generate" (@justweb/image-connect), not
 // "connect and list resources" - connect() stays a real, free
 // key-check (safe to auto-fire on revisit, same lazy-validation
 // posture every other provider uses), but generate() is always a real,

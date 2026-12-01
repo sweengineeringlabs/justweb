@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeAll, afterAll } from "bun:test"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
-import { adaptCustomElementRegistry } from "@justjs/application"
-import type { DomAddressMap, LazyCustomElementRegistry } from "@justjs/application"
-import { validateJustWebRuntimeMetadata, SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justjs/application"
+import { adaptCustomElementRegistry } from "@justweb/application"
+import type { DomAddressMap, LazyCustomElementRegistry } from "@justweb/application"
+import { validateJustWebRuntimeMetadata, SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justweb/application"
 import { renderComponent } from "../saf/index.js"
 
 async function adaptWithContract(source: LazyCustomElementRegistry) {
@@ -28,9 +28,9 @@ async function adaptWithContract(source: LazyCustomElementRegistry) {
 
 // Proves the ADR-0005 hydration claim: adaptCustomElementRegistry's existing
 // reuse-by-`instanceof` branch (application/core/registry/
-// component_registry_adapter.ts) fires against markup @justjs/ssr produced,
+// component_registry_adapter.ts) fires against markup @justweb/ssr produced,
 // once a browser (here, happy-dom) has parsed and upgraded it — no new
-// hydration-specific code path was added to @justjs/application for this.
+// hydration-specific code path was added to @justweb/application for this.
 //
 // Scope note (see ADR-0005 Consequences): happy-dom does not hoist a
 // `<template shadowrootmode="open">` into a real, attached shadow root the
@@ -65,7 +65,7 @@ describe("SSR output hydrates through the existing adaptCustomElementRegistry re
     }
     const load = async (): Promise<CustomElementConstructor> => MockCounter
 
-    // 1. Server-side: @justjs/ssr renders the real class to a string.
+    // 1. Server-side: @justweb/ssr renders the real class to a string.
     const rendered = await renderComponent("x-counter", load, { count: "5" })
     expect(rendered.html).toContain("<x-counter")
     expect(rendered.shadowDom).toBe("<span>count:5</span>")

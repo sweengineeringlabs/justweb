@@ -1,13 +1,13 @@
-import { justjs } from "@justjs/application";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { justweb } from "@justweb/application";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 import { DefaultSocialConnectProvider } from "../core/default_social_connect_provider.js";
 import type { SocialProviderDescriptor } from "../core/default_social_connect_provider.js";
 import type { BearerTokenConfig } from "../api/provider.js";
 
 // mastodon.social - a single, real, well-known instance (same
 // single-region simplification precedent AWS's STS/EC2 calls already
-// use in @justjs/cloud-connect), not a user-specified instance-host
+// use in @justweb/cloud-connect), not a user-specified instance-host
 // field. A real, app-registered access token, sent as
 // `Authorization: Bearer` (confirmed live - a fake token returns a real
 // 401 against this exact endpoint).
@@ -28,7 +28,7 @@ export const MASTODON_PROVIDER: SocialProviderDescriptor = {
   buildPostBody: (text) => ({ status: text }),
 };
 
-justjs.providers.register({
+justweb.providers.register({
   concern: "socialConnect",
   strategy: "mastodon",
   factory: (config?: BearerTokenConfig) =>

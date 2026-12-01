@@ -1,15 +1,15 @@
 {
   "imports": {
-    "@justjs/aop-analytics": "/node_modules/@justjs/aop-analytics/dist/saf/index.js",
-    "@justjs/aop-flags": "/node_modules/@justjs/aop-flags/dist/saf/index.js",
-    "@justjs/aop-i18n": "/node_modules/@justjs/aop-i18n/dist/saf/index.js",
-    "@justjs/aop-observability": "/node_modules/@justjs/aop-observability/dist/saf/index.js",
-    "@justjs/aop-security": "/node_modules/@justjs/aop-security/dist/saf/index.js",
-    "@justjs/aop-theming": "/node_modules/@justjs/aop-theming/dist/saf/index.js",
-    "@justjs/application": "/node_modules/@justjs/application/dist/saf/index.js",
-    "@justjs/data": "/node_modules/@justjs/data/dist/saf/index.js",
-    "@justjs/memory": "/node_modules/@justjs/memory/dist/saf/index.js",
-    "@justjs/network": "/node_modules/@justjs/network/dist/saf/index.js",
-    "@justjs/transport": "/node_modules/@justjs/transport/dist/saf/index.js"
+    "@justweb/aop-analytics": "/node_modules/@justweb/aop-analytics/dist/saf/index.js",
+    "@justweb/aop-flags": "/node_modules/@justweb/aop-flags/dist/saf/index.js",
+    "@justweb/aop-i18n": "/node_modules/@justweb/aop-i18n/dist/saf/index.js",
+    "@justweb/aop-observability": "/node_modules/@justweb/aop-observability/dist/saf/index.js",
+    "@justweb/aop-security": "/node_modules/@justweb/aop-security/dist/saf/index.js",
+    "@justweb/aop-theming": "/node_modules/@justweb/aop-theming/dist/saf/index.js",
+    "@justweb/application": "/node_modules/@justweb/application/dist/saf/index.js",
+    "@justweb/data": "/node_modules/@justweb/data/dist/saf/index.js",
+    "@justweb/memory": "/node_modules/@justweb/memory/dist/saf/index.js",
+    "@justweb/network": "/node_modules/@justweb/network/dist/saf/index.js",
+    "@justweb/transport": "/node_modules/@justweb/transport/dist/saf/index.js"
   }
 }

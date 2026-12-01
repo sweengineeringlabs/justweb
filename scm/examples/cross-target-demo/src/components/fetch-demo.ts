@@ -1,13 +1,13 @@
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 
 interface FetchedUser {
   name: string;
   email: string;
 }
 
-// Exercises the real Network -> Transport chain via justjs.apiAdapter
-// (built by boot() from @justjs/network's createFetchAdapter(), per
-// @justjs/transport's real ApiAdapter contract) - not a raw fetch() call
+// Exercises the real Network -> Transport chain via justweb.apiAdapter
+// (built by boot() from @justweb/network's createFetchAdapter(), per
+// @justweb/transport's real ApiAdapter contract) - not a raw fetch() call
 // narrated as if it went through those layers.
 export class FetchDemoElement extends HTMLElement {
   connectedCallback(): void {
@@ -15,7 +15,7 @@ export class FetchDemoElement extends HTMLElement {
     this.querySelector("#fetch-btn")?.addEventListener("click", () => {
       const resultEl = this.querySelector("#fetch-result")!;
       resultEl.textContent = "loading...";
-      justjs
+      justweb
         .apiAdapter!.get<FetchedUser>("https://jsonplaceholder.typicode.com/users/1")
         .then((res) => {
           resultEl.textContent = JSON.stringify({ status: res.status, data: res.data }, null, 2);

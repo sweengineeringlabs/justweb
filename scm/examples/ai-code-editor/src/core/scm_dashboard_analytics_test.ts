@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test";
-import { DashboardAnalyticsProviderError } from "@justjs/scm-connect";
+import { DashboardAnalyticsProviderError } from "@justweb/scm-connect";
 import { fetchConsolidatedScmDashboardAnalytics } from "./scm_dashboard_analytics.js";
 import type { ScmDashboardAnalyticsDeps } from "./scm_dashboard_analytics.js";
 import type { ScmProvider } from "./scm_catalog.js";

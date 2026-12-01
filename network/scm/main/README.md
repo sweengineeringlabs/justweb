@@ -1,4 +1,4 @@
-# @justjs/network
+# @justweb/network
 
 OSI Network Layer — raw browser APIs (fetch, WebSocket, Service Worker, Custom Elements).
 
@@ -12,7 +12,7 @@ Zero runtime dependencies. Provides adapters over native browser APIs.
 ## Usage
 
 ```typescript
-import { createFetchAdapter, createWsAdapter } from "@justjs/network"
+import { createFetchAdapter, createWsAdapter } from "@justweb/network"
 
 const fetch = createFetchAdapter()
 const ws = createWsAdapter()

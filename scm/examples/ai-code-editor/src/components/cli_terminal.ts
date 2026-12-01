@@ -1,5 +1,5 @@
-import "@justjs/component-view";
-import type { NavHeaderView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { NavHeaderView } from "@justweb/component-view";
 import type { CliCommandResult } from "../core/cli.js";
 
 function escapeHtml(text: string): string {

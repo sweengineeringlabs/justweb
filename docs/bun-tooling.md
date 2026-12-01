@@ -25,7 +25,7 @@ bun run check:justweb-artifacts
 ```
 
 Build precedes tests because workspace SAF exports resolve to compiled
-`dist` files. The shared `@justjs/html` package builds after application and
+`dist` files. The shared `@justweb/html` package builds after application and
 before its build/SSR consumers. CI checks the exact Bun version and uses a
 frozen lockfile. A successful local run does not establish that hosted CI
 passed; hosted regeneration also requires `JUSTWEB_READ_TOKEN`.
@@ -38,15 +38,15 @@ uses `bun run scripts/codegen.js`. Run an SSR entry point as `bun server.ts`.
 
 | Public package | Contract | Registry concern | Shipped strategy |
 |---|---|---|---|
-| `@justjs/vite` | `TomlParser` | `tomlParser` | `bun` (default), `core` |
-| `@justjs/build` | `ImportScanner` | `importScanner` | `bun` (default), `core` |
-| `@justjs/html` | `HtmlEscaper` | `htmlEscaper` | `bun` (default), `core` |
-| `@justjs/cloud-connect` | `ArchiveWriter` | `archiveWriter` | `core` |
+| `@justweb/vite` | `TomlParser` | `tomlParser` | `bun` (default), `core` |
+| `@justweb/build` | `ImportScanner` | `importScanner` | `bun` (default), `core` |
+| `@justweb/html` | `HtmlEscaper` | `htmlEscaper` | `bun` (default), `core` |
+| `@justweb/cloud-connect` | `ArchiveWriter` | `archiveWriter` | `core` |
 
 Interfaces live in `api`, Bun implementations self-register from `spi`, and
 consumers import factories/functions/types through SAF package exports.
 SAF registers the dependency-free `core` implementations separately.
-The providers use the existing `justjs.providers` registry. These are
+The providers use the existing `justweb.providers` registry. These are
 tooling services, not woven aspects: select them at the tooling configuration
 boundary, not in `boot({ aspects })`.
 
@@ -55,10 +55,10 @@ boundary, not in `boot({ aspects })`.
 retain their defaults and accept an optional strategy:
 
 ```ts
-import { runCodegen } from '@justjs/vite'
-import { generateBundleResult } from '@justjs/build'
-import { escapeHtml } from '@justjs/html'
-import { createCloudConnectProvider } from '@justjs/cloud-connect'
+import { runCodegen } from '@justweb/vite'
+import { generateBundleResult } from '@justweb/build'
+import { escapeHtml } from '@justweb/html'
+import { createCloudConnectProvider } from '@justweb/cloud-connect'
 
 await runCodegen('bun')
 generateBundleResult(code, importmap, 'bun')
@@ -80,7 +80,7 @@ as they do for existing providers; configure services before resetting state.
 
 | Consumer | Runtime and boundary |
 |---|---|
-| hello-justjs code generation | Bun; imports `@justjs/vite` in `scripts/codegen.js` |
+| hello-justjs code generation | Bun; imports `@justweb/vite` in `scripts/codegen.js` |
 | All four Vite example commands | Bun host; emitted application code runs in browser/WebView |
 | Build scanner and SSR renderer | Host-side tooling; Bun default provider, explicit alternate strategy required under Node |
 | UI application source | No imports of the Vite/build/SSR/HTML tooling packages found in the audit; existing browser escaping stays browser-compatible |
@@ -108,7 +108,7 @@ import-map key validation. `validateTreeShaking` retains its public name for
 compatibility but validates imports only; it does not prove dead-code removal.
 
 [Bun HTML escaping](https://bun.com/docs/runtime/utils#bun-escapehtml) is shared
-by build and SSR via `@justjs/html`. Apostrophes may now be `&#x27;` instead of
+by build and SSR via `@justweb/html`. Apostrophes may now be `&#x27;` instead of
 `&#39;`; these decode identically. Other HTML metacharacters, Unicode and empty
 input are tested. This is HTML text/quoted-attribute escaping, not script-tag
 or JavaScript sanitization. Existing raw HTML slot-content behavior is unchanged.

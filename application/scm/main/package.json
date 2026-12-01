@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/application",
+  "name": "@justweb/application",
   "version": "0.1.0",
   "description": "JustJS application layer — routing, component lifecycle, boot, AOP wiring",
   "type": "module",
@@ -15,9 +15,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/transport": "^0.1.0",
-    "@justjs/network": "^0.1.0",
-    "@justjs/data": "^0.1.0"
+    "@justweb/transport": "^0.1.0",
+    "@justweb/network": "^0.1.0",
+    "@justweb/data": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

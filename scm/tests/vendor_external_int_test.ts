@@ -20,7 +20,7 @@ describe("scm/vendor-external.sh (justjs#40 external consumption)", () => {
 
       try {
         const vendorResult = Bun.spawnSync(
-          ["bash", "scm/vendor-external.sh", vendorDir, "@justjs/application", "@justjs/platform-mobile"],
+          ["bash", "scm/vendor-external.sh", vendorDir, "@justweb/application", "@justweb/platform-mobile"],
           { cwd: repoRoot }
         )
         if (vendorResult.exitCode !== 0) {
@@ -39,7 +39,7 @@ describe("scm/vendor-external.sh (justjs#40 external consumption)", () => {
         // application - all resolved automatically by the script, not
         // enumerated here by hand (that's the exact behavior under test).
         expect(Object.keys(fragment.dependencies).sort()).toEqual(
-          ["@justjs/application", "@justjs/data", "@justjs/network", "@justjs/platform-mobile", "@justjs/transport"].sort()
+          ["@justweb/application", "@justweb/data", "@justweb/network", "@justweb/platform-mobile", "@justweb/transport"].sort()
         )
 
         for (const tarball of Object.values(fragment.dependencies)) {
@@ -75,12 +75,12 @@ describe("scm/vendor-external.sh (justjs#40 external consumption)", () => {
         // must actually run, proving the shipped code executes correctly
         // under plain node with no bun/workspace resolution involved.
         const testScript = `
-import { justjs, BootError } from "@justjs/application";
-import { createJsRuntimeShellAdapter } from "@justjs/platform-mobile";
+import { justweb, BootError } from "@justweb/application";
+import { createJsRuntimeShellAdapter } from "@justweb/platform-mobile";
 
 let threw = false;
 try {
-  await justjs.boot({
+  await justweb.boot({
     routes: ["/", "/missing"],
     registry: { "x-root": { path: "/", component: "Root" } },
   });

@@ -11,7 +11,7 @@
 // any channel it can name; Connect → Agent lets the user pick specific
 // channels instead), Socials stays provider-level (no "channel" concept
 // exists for a personal timeline).
-import type { AgentToolDefinition } from "@justjs/ai-assist";
+import type { AgentToolDefinition } from "@justweb/ai-assist";
 import type { AgentChannel } from "../core/agent_access.js";
 import type { AgentToolOutcome } from "../core/agent_loop.js";
 import type { CommsMessage } from "../core/comms_connect.js";

@@ -1,4 +1,4 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // New concern ("cloudProvisioning") separate from "cloudConnect" - EC2/
 // ECS/EKS/CloudWatch provisioning is AWS-only, multi-step, and stateful

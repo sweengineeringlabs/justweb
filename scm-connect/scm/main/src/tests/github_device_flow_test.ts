@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { requestGithubDeviceCode, pollGithubDeviceToken } from "../core/github_device_flow.js";
 import { ScmConnectProviderError } from "../api/provider.js";
 

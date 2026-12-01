@@ -1,5 +1,5 @@
-import "@justjs/component-view";
-import type { GridView, FormView, StatusLineView, ListView, ListItem, NavHeaderView, BadgeView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { GridView, FormView, StatusLineView, ListView, ListItem, NavHeaderView, BadgeView } from "@justweb/component-view";
 import type {
   ProviderCatalogItem,
   ConnectFunction,
@@ -13,7 +13,7 @@ import type {
 // or two-field bearer-style credential form, provider grid -> tap ->
 // form -> Connect -> resource list. Composes <view-grid>/<view-form>/
 // <view-status-line>/<view-list>/<view-nav-header> from
-// @justjs/component-view rather than hand-rendering its own steps -
+// @justweb/component-view rather than hand-rendering its own steps -
 // the caller supplies the actual network calls (connect/list/
 // disconnect, already implemented per-package in each *-connect SAF);
 // this element's own job is genuinely thin but real: track which step

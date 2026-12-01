@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/vite",
+  "name": "@justweb/vite",
   "version": "0.1.0",
   "description": "JustJS Vite plugin — config codegen + HMR",
   "type": "module",
@@ -16,7 +16,7 @@
     "dev": "bun run src/saf/codegen.ts"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0"
+    "@justweb/application": "^0.1.0"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",

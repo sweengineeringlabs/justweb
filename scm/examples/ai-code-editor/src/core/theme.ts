@@ -1,5 +1,5 @@
-import { createTokensThemingProvider } from "@justjs/aop-theming";
-import type { UIThemingContext } from "@justjs/aop-theming";
+import { createTokensThemingProvider } from "@justweb/aop-theming";
+import type { UIThemingContext } from "@justweb/aop-theming";
 
 export type Theme = "light" | "dark";
 

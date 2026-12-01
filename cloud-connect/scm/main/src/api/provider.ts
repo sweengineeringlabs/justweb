@@ -1,5 +1,5 @@
-import type { AspectTarget } from "@justjs/application";
-import type { AwsCredentialsConfig } from "@justjs/aws-sigv4";
+import type { AspectTarget } from "@justweb/application";
+import type { AwsCredentialsConfig } from "@justweb/aws-sigv4";
 
 export type { AwsCredentialsConfig };
 
@@ -25,9 +25,9 @@ export interface BearerTokenConfig {
 }
 
 // AWS needs a real access-key-ID + secret-access-key pair and real
-// SigV4 request signing (@justjs/aws-sigv4) - CORS support doesn't
+// SigV4 request signing (@justweb/aws-sigv4) - CORS support doesn't
 // remove AWS's own signing requirement (confirmed against AWS's docs).
-// AwsCredentialsConfig itself now lives in @justjs/aws-sigv4
+// AwsCredentialsConfig itself now lives in @justweb/aws-sigv4
 // (justjs#145/ADR-0018), re-exported above so existing consumers of this
 // module don't need to change their import.
 export type CloudConnectProviderConfig = BearerTokenConfig | AwsCredentialsConfig;
@@ -74,7 +74,7 @@ export interface CloudConnectProvider {
   // instead of creating a new one - callers should persist and reuse
   // it (see CloudDeployResult). Absent on every strategy that has no
   // real direct-file-upload deploy API (DigitalOcean/Azure/GCP/AWS -
-  // see @justjs/cloud-connect's README for why each was excluded).
+  // see @justweb/cloud-connect's README for why each was excluded).
   deploy?(files: readonly CloudDeployFile[], existingTargetId?: string): Promise<CloudDeployResult>;
   // Real no-op, required by boot()'s `spec.factory().weave(target)`
   // call for every concern actually listed in the `aspects` config it's

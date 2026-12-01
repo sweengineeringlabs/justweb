@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { ObservabilityProviderConfig } from "../api/api_provider.js"
 import { NoopObserverContext } from "../api/api_provider.js"
 
-class DefaultObservabilityAspect implements JustJSAspect {
+class DefaultObservabilityAspect implements JustWebAspect {
   readonly concern = "observability" as const
   readonly strategy = "noop" as const
 

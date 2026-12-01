@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test";
-import { DashboardAnalyticsProviderError } from "@justjs/pm-connect";
+import { DashboardAnalyticsProviderError } from "@justweb/pm-connect";
 import { fetchConsolidatedPmDashboardAnalytics } from "./pm_dashboard_analytics.js";
 import type { PmDashboardAnalyticsDeps } from "./pm_dashboard_analytics.js";
 import type { PmProvider } from "./pm_catalog.js";

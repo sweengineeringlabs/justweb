@@ -1,7 +1,7 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
-// Same shape as @justjs/social-connect's/@justjs/scm-connect's/
-// @justjs/pm-connect's own api/analytics.ts (justjs#137/#139) - a
+// Same shape as @justweb/social-connect's/@justweb/scm-connect's/
+// @justweb/pm-connect's own api/analytics.ts (justjs#137/#139) - a
 // free-form label + count rather than a fixed set of named fields,
 // since a real cloud provider's own engagement vocabulary (running
 // instances, failed deploys, billing alerts...) doesn't map onto one

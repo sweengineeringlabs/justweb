@@ -1,11 +1,11 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { SocialConnectProvider, SocialResource, BearerTokenConfig } from "../api/provider.js";
 import { SocialConnectProviderError } from "../api/provider.js";
 
 // What a single-call bearer-token provider (spi/mastodon.ts) supplies
 // to this generic engine - real, live-confirmed (CORS checked directly)
 // URL, that provider's own real response-shape parser, and its real
-// auth header scheme. Mirrors @justjs/comms-connect's
+// auth header scheme. Mirrors @justweb/comms-connect's
 // CommsProviderDescriptor's own configurable-authScheme shape exactly -
 // kept for consistency even though Mastodon is its only user here
 // (Bluesky and Reddit both need real distinct core/ classes instead,
@@ -30,9 +30,9 @@ export interface SocialProviderDescriptor {
 // instance of - a plain one-call pattern (send a token in a real
 // Authorization header, parse a known JSON shape, a real HTTP status
 // distinguishes success from failure). Mirrors
-// @justjs/comms-connect's DefaultCommsConnectProvider /
-// @justjs/cloud-connect's DefaultCloudConnectProvider /
-// @justjs/scm-connect's DefaultScmConnectProvider exactly (same concern
+// @justweb/comms-connect's DefaultCommsConnectProvider /
+// @justweb/cloud-connect's DefaultCloudConnectProvider /
+// @justweb/scm-connect's DefaultScmConnectProvider exactly (same concern
 // shape, different concern).
 export class DefaultSocialConnectProvider implements SocialConnectProvider {
   readonly concern = "socialConnect" as const;

@@ -1,6 +1,6 @@
 import { observer } from './observability.js'
 import { boot } from './app.gen.ts'
-import { justjs } from '@justjs/application'
+import { justweb } from '@justweb/application'
 import { ROUTES, REGISTRY, DOM_ADDRESS_MAP, COMPONENT_REGISTRY } from './manifest.js'
 import { stampMounts } from '../mounts.gen.ts'
 import '../components/counter.js'
@@ -21,16 +21,16 @@ try {
     domAddressMap: DOM_ADDRESS_MAP,
     componentRegistry: COMPONENT_REGISTRY,
   })
-  await justjs.router.navigate('/counter')
+  await justweb.router.navigate('/counter')
   observer.log('Boot', '←', {
     event: 'justjs_boot_succeeded',
     // justjs#55: boot() is now a real composition root - confirms it
     // actually built a working ComponentRegistry/Lifecycle/Router/ApiAdapter
     // from this config, not just validated it.
-    componentRegistry: Boolean(justjs.componentRegistry),
-    lifecycle: Boolean(justjs.lifecycle),
-    router: Boolean(justjs.router),
-    apiAdapter: Boolean(justjs.apiAdapter),
+    componentRegistry: Boolean(justweb.componentRegistry),
+    lifecycle: Boolean(justweb.lifecycle),
+    router: Boolean(justweb.router),
+    apiAdapter: Boolean(justweb.apiAdapter),
   })
 } catch (error) {
   observer.log('Boot', '✗', { event: 'justjs_boot_failed', message: String(error) })
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       observer.log('Application', '→', { event: 'route_change', to: page })
 
-      await justjs.router.navigate(`/${page}`)
+      await justweb.router.navigate(`/${page}`)
 
       pages.forEach((p) => (p.style.display = 'none'))
       navButtons.forEach((b) => b.classList.remove('active'))

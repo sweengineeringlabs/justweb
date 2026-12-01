@@ -64,7 +64,7 @@ export interface LocationResult {
   readonly accuracy: number
 }
 
-// The typed facade @justjs/mobile exposes over window.AndroidBridge - the
+// The typed facade @justweb/mobile exposes over window.AndroidBridge - the
 // seven commands main/features/mobile-bridge/src/lib.rs actually
 // dispatches today (justjs#80 added `location` via a registration table,
 // not a new match arm - see that issue for why this facade needed a

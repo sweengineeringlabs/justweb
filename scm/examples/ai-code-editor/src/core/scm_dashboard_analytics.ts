@@ -13,8 +13,8 @@
 // live "testscm" catalog entry - unlike Socials, where "Test Social" is
 // itself a real, selectable connect provider. Real callers use the
 // default (no args).
-import { createScmDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justjs/scm-connect";
-import type { DashboardAnalyticsSnapshot } from "@justjs/scm-connect";
+import { createScmDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justweb/scm-connect";
+import type { DashboardAnalyticsSnapshot } from "@justweb/scm-connect";
 import { getStoredScmToken } from "./scm_credentials.js";
 import { SCM_PROVIDER_CATALOG, isScmProviderConnected } from "./scm_catalog.js";
 import type { ScmProvider } from "./scm_catalog.js";

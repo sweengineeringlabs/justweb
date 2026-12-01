@@ -1,6 +1,6 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
-// Same shape as @justjs/social-connect's own api/analytics.ts (justjs#137)
+// Same shape as @justweb/social-connect's own api/analytics.ts (justjs#137)
 // - a free-form label + count rather than a fixed set of named fields,
 // since a real SCM provider's own engagement vocabulary (open PRs,
 // assigned issues, merge conflicts, review requests...) doesn't map onto

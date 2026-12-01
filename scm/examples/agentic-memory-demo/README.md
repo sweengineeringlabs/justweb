@@ -3,17 +3,17 @@
 ## Pinned generator and CLI
 
 This example uses MachineWeb (`mweb`) 0.10.2 at
-`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justjs.config.toml`.
+`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justweb.config.toml`.
 Use `justjs` v0.1.5 from `sweengineeringlabs/justweb-dev` to install and run it:
 
 ```sh
-justjs toolchain install
-justjs toolchain list
-justjs generate
-justjs check
-justjs typecheck
-justjs build
-justjs dev
+jweb toolchain install
+jweb toolchain list
+jweb generate
+jweb check
+jweb typecheck
+jweb build
+jweb dev
 ```
 
 Run these commands from this example or its `src/` directory, after building the
@@ -27,7 +27,7 @@ One composition root (`src/app.ts`), compiled unmodified for two targets:
 a real browser (`vite build`) and Android (`justc build --bundle --format
 iife`, via `js-runtime`'s generator) — same pattern
 `scm/examples/cross-target-demo` already proved. Demonstrates
-`@justjs/memory`'s pluggable "dummy" provider across three real views
+`@justweb/memory`'s pluggable "dummy" provider across three real views
 sharing one `FeatureStore` and one `MemoryProvider` instance
 (`src/core/memory.ts`):
 
@@ -40,7 +40,7 @@ sharing one `FeatureStore` and one `MemoryProvider` instance
   from a distinct, intentional action instead of colliding on the same
   data.
 - **Curation** (`x-curation`, `/curation`) — triggers
-  `@justjs/memory`'s `consolidate()` on demand and shows the full
+  `@justweb/memory`'s `consolidate()` on demand and shows the full
   reasoning/diff of what it did: which episodic notes got merged into a
   structured summary (tag-count based), and which stale untagged notes
   got forgotten outright (age based).
@@ -67,20 +67,20 @@ mid-typing in an unrelated input.
    concern, not just the six pre-existing ones.** Found the hard way:
    this session's initial design (`MemoryProvider` with no `weave()`)
    passed the earlier, genuinely-generic AC1 validation pass
-   (`justjs.providers.has()`), but `boot()`'s *actual* weaving step
+   (`justweb.providers.has()`), but `boot()`'s *actual* weaving step
    (`application/scm/main/src/core/boot.ts:427-428`,
-   `spec.factory() as JustJSAspect; aspect.weave(...)`) throws `TypeError:
+   `spec.factory() as JustWebAspect; aspect.weave(...)`) throws `TypeError:
    ...weave is not a function` regardless of concern name. Fixed by
    adding a real no-op `weave()` directly to `MemoryProvider`/
-   `DefaultMemoryProvider` — `@justjs/memory` doesn't split a `Provider`/
+   `DefaultMemoryProvider` — `@justweb/memory` doesn't split a `Provider`/
    `Aspect` pair the way the six `aop-*` packages do (there's no
    rendering-pipeline weaving this concern actually needs), so the one
    class satisfies both `boot()`'s requirement and the app-facing CRUD
    contract.
-2. **justjs#91 is fixed in `@justjs/memory`, not repeated** —
+2. **justjs#91 is fixed in `@justweb/memory`, not repeated** —
    `package.json` exports `"./spi"` directly, and `saf/index.ts` imports
    its own `spi/index.js` for the side effect, so a bare
-   `import { createMemoryProvider } from "@justjs/memory"` genuinely
+   `import { createMemoryProvider } from "@justweb/memory"` genuinely
    self-registers, unlike the six `aop-*` packages (which still need the
    manual `create*Provider()`-and-register workaround this app's `app.ts`
    applies for those six only).

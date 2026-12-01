@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeAll, afterAll } from "bun:test"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
-import { createFetchAdapter, configureTransportProxy } from "@justjs/network"
-import { createCacheAdapter } from "@justjs/transport"
-import { createComponentRegistry, createRouter, createLifecycle, validateJustWebRuntimeMetadata, SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justjs/application"
-import { createFeatureStore } from "@justjs/data"
-import type { Component, ComponentContext, DomAddressMap } from "@justjs/application"
+import { createFetchAdapter, configureTransportProxy } from "@justweb/network"
+import { createCacheAdapter } from "@justweb/transport"
+import { createComponentRegistry, createRouter, createLifecycle, validateJustWebRuntimeMetadata, SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justweb/application"
+import { createFeatureStore } from "@justweb/data"
+import type { Component, ComponentContext, DomAddressMap } from "@justweb/application"
 
 const directFetch = globalThis.fetch.bind(globalThis)
 let testTransportProxy: ReturnType<typeof Bun.serve>

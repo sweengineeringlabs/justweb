@@ -5,9 +5,9 @@ import {
   createLifecycle,
   createRouter,
   validateJustWebRuntimeMetadata,
-} from "@justjs/application"
-import type { DomAddressMap, RouteRegistryEntry } from "@justjs/application"
-import { SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justjs/application"
+} from "@justweb/application"
+import type { DomAddressMap, RouteRegistryEntry } from "@justweb/application"
+import { SUPPORTED_JUSTWEB_GENERATOR_REVISION } from "@justweb/application"
 import { JsRuntimeShellAdapter } from "../core/js_runtime_shell_adapter.js"
 
 async function validatedContract(domAddressMap: DomAddressMap) {

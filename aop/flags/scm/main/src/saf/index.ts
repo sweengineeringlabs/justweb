@@ -3,8 +3,8 @@ export { NoopFlagsContext } from "../api/api_provider.js"
 
 // justjs#91 fix: importing this module's own spi/index.js for its side
 // effect means the common case (`import { createFlagsProvider } from
-// "@justjs/aop-flags"`) genuinely self-registers the "noop" strategy,
-// matching @justjs/memory's own saf/index.ts pattern.
+// "@justweb/aop-flags"`) genuinely self-registers the "noop" strategy,
+// matching @justweb/memory's own saf/index.ts pattern.
 import "../spi/index.js"
 
 import type { FlagsProvider } from "../api/api_provider.js"

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 import { DefaultMemoryProvider } from "../core/default_memory_provider.js";
 import { MemoryProviderError } from "../api/provider.js";
 import { computeFakeEmbedding, cosineSimilarity } from "../core/fake_embedding.js";
@@ -285,7 +285,7 @@ describe("DefaultMemoryProvider consolidate()", () => {
 describe("memory SPI self-registration", () => {
   it("test_provider_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
-    const resolved = justjs.providers.resolve("memory", "dummy");
+    const resolved = justweb.providers.resolve("memory", "dummy");
     expect(resolved).not.toBeNull();
     expect(resolved!.concern).toBe("memory");
     expect(resolved!.strategy).toBe("dummy");

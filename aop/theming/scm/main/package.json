@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/aop-theming",
+  "name": "@justweb/aop-theming",
   "version": "0.1.0",
   "description": "JustJS AOP aspect — theming",
   "type": "module",
@@ -19,8 +19,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "*",
-    "@justjs/data": "*"
+    "@justweb/application": "*",
+    "@justweb/data": "*"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^15.0.0",

@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface UIObserverContext {
   logEvent(event: string, data?: Record<string, unknown>): void
@@ -11,7 +11,7 @@ export interface ObservabilityProviderConfig {
   batchSize?: number
 }
 
-export interface ObservabilityAspect extends JustJSAspect {
+export interface ObservabilityAspect extends JustWebAspect {
   readonly concern: "observability"
   context(): UIObserverContext
 }

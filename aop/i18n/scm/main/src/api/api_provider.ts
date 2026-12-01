@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface UIi18nContext {
   loadLocaleFile(locale: string): Promise<Record<string, string>>
@@ -12,7 +12,7 @@ export interface I18nProviderConfig {
   messages?: Record<string, Record<string, string>>
 }
 
-export interface I18nAspect extends JustJSAspect {
+export interface I18nAspect extends JustWebAspect {
   readonly concern: "i18n"
   context(): UIi18nContext
 }

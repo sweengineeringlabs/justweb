@@ -26,7 +26,7 @@ llm_prompt = """
 2. Set `exports['.'].import` to `'./dist/saf/index.js'`.
 3. Set `exports['.'].types` to `'./dist/saf/index.d.ts'`.
 4. Remove any `exports` entries that point directly into dist/api/ or dist/core/ — those are internal layers.
-5. Consumers must have exactly one import path: the package name (e.g. `@justjs/transport`).
+5. Consumers must have exactly one import path: the package name (e.g. `@justweb/transport`).
 """
 
 

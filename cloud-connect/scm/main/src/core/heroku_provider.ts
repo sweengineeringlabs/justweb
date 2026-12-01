@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CloudConnectProvider, CloudResource, CloudDeployFile, CloudDeployResult, BearerTokenConfig } from "../api/provider.js";
 import { CloudConnectProviderError } from "../api/provider.js";
 import { DefaultCloudConnectProvider } from "./default_cloud_connect_provider.js";

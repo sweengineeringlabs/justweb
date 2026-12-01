@@ -1,5 +1,5 @@
-import type { FeatureStore } from "@justjs/data";
-import type { AgentStepResult, ImageAttachment } from "@justjs/ai-assist";
+import type { FeatureStore } from "@justweb/data";
+import type { AgentStepResult, ImageAttachment } from "@justweb/ai-assist";
 import type { AgentToolName, AgentUiMessage, AppState, AppAction, ChatUiMessage } from "../core/state.js";
 import { getAiAssistProvider } from "../core/ai_assist.js";
 import { AGENT_TOOLS, MAX_AGENT_ITERATIONS, executeAgentTool, toAgentStepHistory } from "../core/agent_loop.js";
@@ -8,8 +8,8 @@ import { COMMS_AGENT_TOOLS, executeAgentCommsTool } from "./agent_comms_tools.js
 import { isSupportedImageType, MAX_IMAGE_BYTES, MAX_IMAGE_MB, parseDataUrl, readImageFileAsDataUrl } from "../core/images.js";
 import { describeVoiceError, isVoicePromptSupported, startVoicePrompt } from "../core/speech.js";
 import type { VoicePromptHandle } from "../core/speech.js";
-import "@justjs/component-view";
-import type { ToggleView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { ToggleView } from "@justweb/component-view";
 import { ChatBase } from "../features/chat/chat_component.gen.js";
 
 function escapeHtml(text: string): string {
@@ -20,7 +20,7 @@ function escapeHtml(text: string): string {
 
 // The AI chat surface: each user turn sends the full conversation plus
 // the active file's content as context to AiAssistProvider.chat(). No
-// streaming - @justjs/network's FetchAdapter fully buffers the response,
+// streaming - @justweb/network's FetchAdapter fully buffers the response,
 // so a reply appears all at once after one blocking wait, not
 // token-by-token. Voice (press-and-hold mic, auto-submits on release -
 // sending a chat message is a cheap, no-cost action, unlike Scaffold's
@@ -266,7 +266,7 @@ export class ChatElement extends ChatBase {
 
   private renderMessages(): void {
     // dataContext (ADR-0004) can be set on a freshly-constructed element
-    // before it's ever appended to the DOM (@justjs/application's own
+    // before it's ever appended to the DOM (@justweb/application's own
     // render adapter assigns it ahead of container.replaceChildren() -
     // component_registry_adapter.ts) - meaning this can run before
     // connectedCallback() ever binds this.messages/etc (real bug found

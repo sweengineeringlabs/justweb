@@ -4,7 +4,7 @@ import { assertValidatedJustWebContract, type ValidatedJustWebContract } from ".
 import { RegistryError } from "../../api/api_registry.js"
 import { DefaultComponentRegistry } from "./component_registry.js"
 
-// Bridges justweb's generic COMPONENT_REGISTRY shape into @justjs/application's
+// Bridges justweb's generic COMPONENT_REGISTRY shape into @justweb/application's
 // DefaultComponentRegistry — the registry type RenderStep/UpdateStep actually
 // consume via `.get()` (justjs#50; a plain Record shape used to exist in
 // parallel and was never read by the lifecycle at all). Per justweb ADR-0008,
@@ -57,7 +57,7 @@ export function adaptCustomElementRegistry(source: LazyCustomElementRegistry, co
       // customElements.define() — confirmed against happy-dom while building
       // ADR-0005 (justjs#63/#64). Self-registering here, rather than assuming
       // the module behind `load()` already did it, matches the same fix
-      // applied in @justjs/ssr's renderComponent() (tooling/ssr/scm/main/src/
+      // applied in @justweb/ssr's renderComponent() (tooling/ssr/scm/main/src/
       // core/renderer.ts) so both server- and client-side construction of the
       // same class are equally safe regardless of that module's own behavior.
       // Guarded on `customElements` existing at all — this codebase's own

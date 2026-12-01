@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { AwsCredentialsConfig } from "../api/provider.js";
 import type {
   CloudProvisioningProvider,
@@ -16,7 +16,7 @@ import type {
   EcsTaskState,
 } from "../api/provisioning.js";
 import { CloudProvisioningProviderError } from "../api/provisioning.js";
-import { signAwsRequest } from "@justjs/aws-sigv4";
+import { signAwsRequest } from "@justweb/aws-sigv4";
 
 const REGION = "us-east-1";
 const CLOUDWATCH_SERVICE = "monitoring";
@@ -50,7 +50,7 @@ function endpointOverride(envVar: string, realUrl: string): string {
 // urlencoded body (not a GET query string) - the canonical request's
 // own "query" component is empty; the body is what gets sign-hashed
 // (justjs cloud provisioning Phase 0's aws_sigv4.ts body-signing
-// extension, since moved into @justjs/aws-sigv4). The request-encoding
+// extension, since moved into @justweb/aws-sigv4). The request-encoding
 // side of this was never the problem (justjs#152) - CloudWatch's own
 // response parsing was the real bug, fixed in cloudWatchCall() below.
 function encodeParams(params: Record<string, string>): string {
@@ -173,7 +173,7 @@ interface DescribeTasksResponse extends EcsErrorResponse {
 // method group - RunInstances never ships without TerminateInstances
 // (this file implements both together, not across separate commits).
 // One class, not two, because only one factory can be registered per
-// (concern, strategy) pair in the SPI registry (justjs.providers) - see
+// (concern, strategy) pair in the SPI registry (justweb.providers) - see
 // spi/aws_cloud_provisioning.ts.
 export class AwsCloudProvisioningProvider implements CloudProvisioningProvider {
   readonly concern = "cloudProvisioning" as const;
@@ -302,7 +302,7 @@ export class AwsCloudProvisioningProvider implements CloudProvisioningProvider {
   // and again this session against CloudEmu's own EC2 fix) - always
   // returns XML regardless of the Accept header sent, so every EC2 call
   // here parses the real XML response via DOMParser rather than assuming
-  // JSON. @justjs/transport's ApiAdapter already returns the raw body
+  // JSON. @justweb/transport's ApiAdapter already returns the raw body
   // string as `data` for any non-JSON content-type.
   private async ec2Call(action: string, params: Record<string, string> = {}): Promise<Document> {
     const body = encodeParams({ Action: action, Version: "2016-11-15", ...params });
@@ -387,7 +387,7 @@ export class AwsCloudProvisioningProvider implements CloudProvisioningProvider {
   }
 
   // SSM is a JSON-protocol service (X-Amz-Target-based), same shape
-  // @justjs/ai-assist's BedrockAiAssistProvider already uses for
+  // @justweb/ai-assist's BedrockAiAssistProvider already uses for
   // Bedrock - not query-protocol+XML like EC2/CloudWatch above. Real
   // only for instances the caller already opted into via
   // Ec2InstanceConfig.iamInstanceProfileName at launch (ADR-0019) - this
@@ -412,7 +412,7 @@ export class AwsCloudProvisioningProvider implements CloudProvisioningProvider {
     const endpoint = endpointOverride("CLOUD_CONNECT_AWS_SSM_ENDPOINT", `https://ssm.${REGION}.amazonaws.com`);
     const response = await this.apiAdapter.post<T | string>(endpoint + "/", bodyStr, { headers });
     // SSM's real content-type is application/x-amz-json-1.1, not
-    // application/json - @justjs/transport's ApiAdapter only JSON-
+    // application/json - @justweb/transport's ApiAdapter only JSON-
     // parses bodies whose content-type contains "application/json"
     // (confirmed live: a real AWS SSM error response arrived here as an
     // unparsed string, not the object every other JSON-protocol call in
@@ -478,7 +478,7 @@ export class AwsCloudProvisioningProvider implements CloudProvisioningProvider {
     const response = await this.apiAdapter.post<T | string>(endpoint + "/", bodyStr, { headers });
     // Same real-content-type caveat ssmCall() above already documents -
     // ECS's application/x-amz-json-1.1 isn't recognized as JSON by
-    // @justjs/transport's ApiAdapter, so an error body can arrive
+    // @justweb/transport's ApiAdapter, so an error body can arrive
     // unparsed.
     const data: T = typeof response.data === "string" ? (response.data.length > 0 ? JSON.parse(response.data) : ({} as T)) : response.data;
     if (response.error !== undefined) {

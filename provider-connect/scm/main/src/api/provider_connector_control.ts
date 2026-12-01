@@ -1,4 +1,4 @@
-import type { FormField, ListItem } from "@justjs/component-view";
+import type { FormField, ListItem } from "@justweb/component-view";
 
 export interface ProviderCatalogItem {
   readonly id: string;
@@ -6,7 +6,7 @@ export interface ProviderCatalogItem {
   readonly icon?: string;
   readonly color: string;
   readonly logo?: string;
-  // 1 or 2 entries, reusing @justjs/component-view's own FormField
+  // 1 or 2 entries, reusing @justweb/component-view's own FormField
   // shape - each provider decides its own field ids/types/placeholders
   // (e.g. Bluesky: identifier + appPassword; a bearer provider: a
   // single token field), the control never hard-codes a "kind" enum.
@@ -95,7 +95,7 @@ export interface DeviceFlowSession {
 // (reselects a provider, taps back, disconnects) before `token`
 // resolves - the caller's implementation should stop polling, though it
 // cannot cancel a request already in flight (see
-// @justjs/scm-connect's pollGithubDeviceToken for the disclosed limit).
+// @justweb/scm-connect's pollGithubDeviceToken for the disclosed limit).
 export type DeviceFlowBeginFunction = (providerId: string, signal: AbortSignal) => Promise<DeviceFlowSession>;
 
 export interface ProviderConnectorControlProps {

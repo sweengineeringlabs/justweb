@@ -1,4 +1,4 @@
-import type { ReviewFinding } from "@justjs/ai-assist";
+import type { ReviewFinding } from "@justweb/ai-assist";
 import type { FileMap } from "./fs.js";
 import { isDescendantOrSelf, renamedPath } from "./fs.js";
 

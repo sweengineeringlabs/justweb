@@ -13,23 +13,23 @@
       },
     },
     "ai-assist/scm/main": {
-      "name": "@justjs/ai-assist",
+      "name": "@justweb/ai-assist",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/aws-sigv4": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/aws-sigv4": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "aop/analytics/scm/main": {
-      "name": "@justjs/aop-analytics",
+      "name": "@justweb/aop-analytics",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "*",
+        "@justweb/application": "*",
       },
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -37,10 +37,10 @@
       },
     },
     "aop/flags/scm/main": {
-      "name": "@justjs/aop-flags",
+      "name": "@justweb/aop-flags",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "*",
+        "@justweb/application": "*",
       },
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -48,10 +48,10 @@
       },
     },
     "aop/i18n/scm/main": {
-      "name": "@justjs/aop-i18n",
+      "name": "@justweb/aop-i18n",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "*",
+        "@justweb/application": "*",
       },
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -59,10 +59,10 @@
       },
     },
     "aop/observability/scm/main": {
-      "name": "@justjs/aop-observability",
+      "name": "@justweb/aop-observability",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "*",
+        "@justweb/application": "*",
       },
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -70,22 +70,22 @@
       },
     },
     "aop/security/scm/main": {
-      "name": "@justjs/aop-security",
+      "name": "@justweb/aop-security",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/transport": "*",
+        "@justweb/application": "^0.1.0",
+        "@justweb/transport": "*",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "aop/theming/scm/main": {
-      "name": "@justjs/aop-theming",
+      "name": "@justweb/aop-theming",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "*",
-        "@justjs/data": "*",
+        "@justweb/application": "*",
+        "@justweb/data": "*",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^15.0.0",
@@ -94,12 +94,12 @@
       },
     },
     "application/scm/main": {
-      "name": "@justjs/application",
+      "name": "@justweb/application",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/data": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/data": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^15.0.0",
@@ -109,20 +109,20 @@
       },
     },
     "aws-sigv4/scm/main": {
-      "name": "@justjs/aws-sigv4",
+      "name": "@justweb/aws-sigv4",
       "version": "0.1.0",
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "cloud-connect/scm/main": {
-      "name": "@justjs/cloud-connect",
+      "name": "@justweb/cloud-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/aws-sigv4": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/aws-sigv4": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -130,12 +130,12 @@
       },
     },
     "comms-connect/scm/main": {
-      "name": "@justjs/comms-connect",
+      "name": "@justweb/comms-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -143,7 +143,7 @@
       },
     },
     "component-view/scm/main": {
-      "name": "@justjs/component-view",
+      "name": "@justweb/component-view",
       "version": "0.1.0",
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -151,7 +151,7 @@
       },
     },
     "data/scm/main": {
-      "name": "@justjs/data",
+      "name": "@justweb/data",
       "version": "0.1.0",
       "dependencies": {
         "@preact/signals-core": "^1.5.0",
@@ -162,12 +162,12 @@
       },
     },
     "image-connect/scm/main": {
-      "name": "@justjs/image-connect",
+      "name": "@justweb/image-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
@@ -191,17 +191,17 @@
       },
     },
     "memory/scm/main": {
-      "name": "@justjs/memory",
+      "name": "@justweb/memory",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "network/scm/main": {
-      "name": "@justjs/network",
+      "name": "@justweb/network",
       "version": "0.1.0",
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -209,34 +209,34 @@
       },
     },
     "osi-layers-integration": {
-      "name": "@justjs/osi-layers-integration",
+      "name": "@justweb/osi-layers-integration",
       "version": "0.1.0",
       "devDependencies": {
         "@happy-dom/global-registrator": "^15.0.0",
-        "@justjs/application": "*",
-        "@justjs/data": "*",
-        "@justjs/network": "*",
-        "@justjs/transport": "*",
+        "@justweb/application": "*",
+        "@justweb/data": "*",
+        "@justweb/network": "*",
+        "@justweb/transport": "*",
         "@types/bun": "^1.4.2",
         "@types/node": "^20.10.0",
         "typescript": "^5.5.0",
       },
     },
     "platform/desktop/scm/main": {
-      "name": "@justjs/platform-desktop",
+      "name": "@justweb/platform-desktop",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "workspace:*",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "platform/mobile/scm/main": {
-      "name": "@justjs/platform-mobile",
+      "name": "@justweb/platform-mobile",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^15.0.0",
@@ -244,32 +244,32 @@
       },
     },
     "platform/native/scm/main": {
-      "name": "@justjs/platform-native",
+      "name": "@justweb/platform-native",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "workspace:*",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "pm-connect/scm/main": {
-      "name": "@justjs/pm-connect",
+      "name": "@justweb/pm-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "provider-connect/scm/main": {
-      "name": "@justjs/provider-connect",
+      "name": "@justweb/provider-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/component-view": "^0.1.0",
+        "@justweb/component-view": "^0.1.0",
       },
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -277,12 +277,12 @@
       },
     },
     "scm-connect/scm/main": {
-      "name": "@justjs/scm-connect",
+      "name": "@justweb/scm-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
@@ -292,17 +292,17 @@
       "name": "agentic-memory-demo",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/aop-analytics": "^0.1.0",
-        "@justjs/aop-flags": "^0.1.0",
-        "@justjs/aop-i18n": "^0.1.0",
-        "@justjs/aop-observability": "^0.1.0",
-        "@justjs/aop-security": "^0.1.0",
-        "@justjs/aop-theming": "^0.1.0",
-        "@justjs/application": "^0.1.0",
-        "@justjs/data": "^0.1.0",
-        "@justjs/memory": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/aop-analytics": "^0.1.0",
+        "@justweb/aop-flags": "^0.1.0",
+        "@justweb/aop-i18n": "^0.1.0",
+        "@justweb/aop-observability": "^0.1.0",
+        "@justweb/aop-security": "^0.1.0",
+        "@justweb/aop-theming": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/data": "^0.1.0",
+        "@justweb/memory": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -314,25 +314,25 @@
       "name": "ai-code-editor",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/ai-assist": "^0.1.0",
-        "@justjs/aop-analytics": "^0.1.0",
-        "@justjs/aop-flags": "^0.1.0",
-        "@justjs/aop-i18n": "^0.1.0",
-        "@justjs/aop-observability": "^0.1.0",
-        "@justjs/aop-security": "^0.1.0",
-        "@justjs/aop-theming": "^0.1.0",
-        "@justjs/application": "^0.1.0",
-        "@justjs/cloud-connect": "^0.1.0",
-        "@justjs/comms-connect": "^0.1.0",
-        "@justjs/component-view": "^0.1.0",
-        "@justjs/data": "^0.1.0",
-        "@justjs/image-connect": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/pm-connect": "^0.1.0",
-        "@justjs/provider-connect": "^0.1.0",
-        "@justjs/scm-connect": "^0.1.0",
-        "@justjs/social-connect": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/ai-assist": "^0.1.0",
+        "@justweb/aop-analytics": "^0.1.0",
+        "@justweb/aop-flags": "^0.1.0",
+        "@justweb/aop-i18n": "^0.1.0",
+        "@justweb/aop-observability": "^0.1.0",
+        "@justweb/aop-security": "^0.1.0",
+        "@justweb/aop-theming": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/cloud-connect": "^0.1.0",
+        "@justweb/comms-connect": "^0.1.0",
+        "@justweb/component-view": "^0.1.0",
+        "@justweb/data": "^0.1.0",
+        "@justweb/image-connect": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/pm-connect": "^0.1.0",
+        "@justweb/provider-connect": "^0.1.0",
+        "@justweb/scm-connect": "^0.1.0",
+        "@justweb/social-connect": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
         "@preact/signals-core": "^1.5.0",
         "mermaid": "11.16.0",
         "simple-icons": "^16.26.0",
@@ -348,16 +348,16 @@
       "name": "cross-target-demo",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/aop-analytics": "^0.1.0",
-        "@justjs/aop-flags": "^0.1.0",
-        "@justjs/aop-i18n": "^0.1.0",
-        "@justjs/aop-observability": "^0.1.0",
-        "@justjs/aop-security": "^0.1.0",
-        "@justjs/aop-theming": "^0.1.0",
-        "@justjs/application": "^0.1.0",
-        "@justjs/data": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/aop-analytics": "^0.1.0",
+        "@justweb/aop-flags": "^0.1.0",
+        "@justweb/aop-i18n": "^0.1.0",
+        "@justweb/aop-observability": "^0.1.0",
+        "@justweb/aop-security": "^0.1.0",
+        "@justweb/aop-theming": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/data": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "happy-dom": "^15.0.0",
@@ -369,39 +369,39 @@
       "name": "hello-justjs",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/aop-analytics": "^0.1.0",
-        "@justjs/aop-flags": "^0.1.0",
-        "@justjs/aop-i18n": "^0.1.0",
-        "@justjs/aop-observability": "^0.1.0",
-        "@justjs/aop-security": "^0.1.0",
-        "@justjs/aop-theming": "^0.1.0",
-        "@justjs/application": "^0.1.0",
+        "@justweb/aop-analytics": "^0.1.0",
+        "@justweb/aop-flags": "^0.1.0",
+        "@justweb/aop-i18n": "^0.1.0",
+        "@justweb/aop-observability": "^0.1.0",
+        "@justweb/aop-security": "^0.1.0",
+        "@justweb/aop-theming": "^0.1.0",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
-        "@justjs/vite": "^0.1.0",
+        "@justweb/vite": "^0.1.0",
         "happy-dom": "^20.14.5",
         "typescript": "^7.0.2",
         "vite": "^5.0.0",
       },
     },
     "social-connect/scm/main": {
-      "name": "@justjs/social-connect",
+      "name": "@justweb/social-connect",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/network": "^0.1.0",
-        "@justjs/transport": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/network": "^0.1.0",
+        "@justweb/transport": "^0.1.0",
       },
       "devDependencies": {
         "typescript": "^5.5.0",
       },
     },
     "tooling/build/scm/main": {
-      "name": "@justjs/build",
+      "name": "@justweb/build",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/html": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/html": "^0.1.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.2",
@@ -411,10 +411,10 @@
       },
     },
     "tooling/html/scm/main": {
-      "name": "@justjs/html",
+      "name": "@justweb/html",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.2",
@@ -422,11 +422,11 @@
       },
     },
     "tooling/ssr/scm/main": {
-      "name": "@justjs/ssr",
+      "name": "@justweb/ssr",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
-        "@justjs/html": "^0.1.0",
+        "@justweb/application": "^0.1.0",
+        "@justweb/html": "^0.1.0",
       },
       "devDependencies": {
         "@happy-dom/global-registrator": "^15.0.0",
@@ -435,10 +435,10 @@
       },
     },
     "tooling/vite/scm/main": {
-      "name": "@justjs/vite",
+      "name": "@justweb/vite",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/application": "^0.1.0",
+        "@justweb/application": "^0.1.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.2",
@@ -448,10 +448,10 @@
       },
     },
     "transport/scm/main": {
-      "name": "@justjs/transport",
+      "name": "@justweb/transport",
       "version": "0.1.0",
       "dependencies": {
-        "@justjs/network": "^0.1.0",
+        "@justweb/network": "^0.1.0",
       },
       "devDependencies": {
         "@types/node": "^20.10.0",
@@ -556,67 +556,67 @@
 
     "@inquirer/external-editor": ["@inquirer/external-editor@1.0.3", "", { "dependencies": { "chardet": "^2.1.1", "iconv-lite": "^0.7.0" }, "peerDependencies": { "@types/node": ">=18" }, "optionalPeers": ["@types/node"] }, "sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA=="],
 
-    "@justjs/ai-assist": ["@justjs/ai-assist@workspace:ai-assist/scm/main"],
-
-    "@justjs/aop-analytics": ["@justjs/aop-analytics@workspace:aop/analytics/scm/main"],
-
-    "@justjs/aop-flags": ["@justjs/aop-flags@workspace:aop/flags/scm/main"],
-
-    "@justjs/aop-i18n": ["@justjs/aop-i18n@workspace:aop/i18n/scm/main"],
-
-    "@justjs/aop-observability": ["@justjs/aop-observability@workspace:aop/observability/scm/main"],
-
-    "@justjs/aop-security": ["@justjs/aop-security@workspace:aop/security/scm/main"],
-
-    "@justjs/aop-theming": ["@justjs/aop-theming@workspace:aop/theming/scm/main"],
-
-    "@justjs/application": ["@justjs/application@workspace:application/scm/main"],
-
-    "@justjs/aws-sigv4": ["@justjs/aws-sigv4@workspace:aws-sigv4/scm/main"],
-
-    "@justjs/build": ["@justjs/build@workspace:tooling/build/scm/main"],
-
-    "@justjs/cloud-connect": ["@justjs/cloud-connect@workspace:cloud-connect/scm/main"],
-
-    "@justjs/comms-connect": ["@justjs/comms-connect@workspace:comms-connect/scm/main"],
-
-    "@justjs/component-view": ["@justjs/component-view@workspace:component-view/scm/main"],
-
-    "@justjs/data": ["@justjs/data@workspace:data/scm/main"],
-
-    "@justjs/html": ["@justjs/html@workspace:tooling/html/scm/main"],
-
-    "@justjs/image-connect": ["@justjs/image-connect@workspace:image-connect/scm/main"],
-
-    "@justjs/memory": ["@justjs/memory@workspace:memory/scm/main"],
-
-    "@justjs/network": ["@justjs/network@workspace:network/scm/main"],
-
-    "@justjs/osi-layers-integration": ["@justjs/osi-layers-integration@workspace:osi-layers-integration"],
-
-    "@justjs/platform-desktop": ["@justjs/platform-desktop@workspace:platform/desktop/scm/main"],
-
-    "@justjs/platform-mobile": ["@justjs/platform-mobile@workspace:platform/mobile/scm/main"],
-
-    "@justjs/platform-native": ["@justjs/platform-native@workspace:platform/native/scm/main"],
-
-    "@justjs/pm-connect": ["@justjs/pm-connect@workspace:pm-connect/scm/main"],
-
-    "@justjs/provider-connect": ["@justjs/provider-connect@workspace:provider-connect/scm/main"],
-
-    "@justjs/scm-connect": ["@justjs/scm-connect@workspace:scm-connect/scm/main"],
-
-    "@justjs/social-connect": ["@justjs/social-connect@workspace:social-connect/scm/main"],
-
-    "@justjs/ssr": ["@justjs/ssr@workspace:tooling/ssr/scm/main"],
-
-    "@justjs/transport": ["@justjs/transport@workspace:transport/scm/main"],
-
-    "@justjs/vite": ["@justjs/vite@workspace:tooling/vite/scm/main"],
-
     "@justscript/core": ["@justscript/core@workspace:justscript/scm/main"],
 
     "@justscript/measurement": ["@justscript/measurement@workspace:measurement/scm/main"],
+
+    "@justweb/ai-assist": ["@justweb/ai-assist@workspace:ai-assist/scm/main"],
+
+    "@justweb/aop-analytics": ["@justweb/aop-analytics@workspace:aop/analytics/scm/main"],
+
+    "@justweb/aop-flags": ["@justweb/aop-flags@workspace:aop/flags/scm/main"],
+
+    "@justweb/aop-i18n": ["@justweb/aop-i18n@workspace:aop/i18n/scm/main"],
+
+    "@justweb/aop-observability": ["@justweb/aop-observability@workspace:aop/observability/scm/main"],
+
+    "@justweb/aop-security": ["@justweb/aop-security@workspace:aop/security/scm/main"],
+
+    "@justweb/aop-theming": ["@justweb/aop-theming@workspace:aop/theming/scm/main"],
+
+    "@justweb/application": ["@justweb/application@workspace:application/scm/main"],
+
+    "@justweb/aws-sigv4": ["@justweb/aws-sigv4@workspace:aws-sigv4/scm/main"],
+
+    "@justweb/build": ["@justweb/build@workspace:tooling/build/scm/main"],
+
+    "@justweb/cloud-connect": ["@justweb/cloud-connect@workspace:cloud-connect/scm/main"],
+
+    "@justweb/comms-connect": ["@justweb/comms-connect@workspace:comms-connect/scm/main"],
+
+    "@justweb/component-view": ["@justweb/component-view@workspace:component-view/scm/main"],
+
+    "@justweb/data": ["@justweb/data@workspace:data/scm/main"],
+
+    "@justweb/html": ["@justweb/html@workspace:tooling/html/scm/main"],
+
+    "@justweb/image-connect": ["@justweb/image-connect@workspace:image-connect/scm/main"],
+
+    "@justweb/memory": ["@justweb/memory@workspace:memory/scm/main"],
+
+    "@justweb/network": ["@justweb/network@workspace:network/scm/main"],
+
+    "@justweb/osi-layers-integration": ["@justweb/osi-layers-integration@workspace:osi-layers-integration"],
+
+    "@justweb/platform-desktop": ["@justweb/platform-desktop@workspace:platform/desktop/scm/main"],
+
+    "@justweb/platform-mobile": ["@justweb/platform-mobile@workspace:platform/mobile/scm/main"],
+
+    "@justweb/platform-native": ["@justweb/platform-native@workspace:platform/native/scm/main"],
+
+    "@justweb/pm-connect": ["@justweb/pm-connect@workspace:pm-connect/scm/main"],
+
+    "@justweb/provider-connect": ["@justweb/provider-connect@workspace:provider-connect/scm/main"],
+
+    "@justweb/scm-connect": ["@justweb/scm-connect@workspace:scm-connect/scm/main"],
+
+    "@justweb/social-connect": ["@justweb/social-connect@workspace:social-connect/scm/main"],
+
+    "@justweb/ssr": ["@justweb/ssr@workspace:tooling/ssr/scm/main"],
+
+    "@justweb/transport": ["@justweb/transport@workspace:transport/scm/main"],
+
+    "@justweb/vite": ["@justweb/vite@workspace:tooling/vite/scm/main"],
 
     "@manypkg/find-root": ["@manypkg/find-root@1.1.0", "", { "dependencies": { "@babel/runtime": "^7.5.5", "@types/node": "^12.7.1", "find-up": "^4.1.0", "fs-extra": "^8.1.0" } }, "sha512-mki5uBvhHzO8kYYix/WRy2WX8S3B5wdVSc9D6KcU5lQNglP2yt58/VfLuAK49glRXChosY8ap2oJ1qgma3GUVA=="],
 
@@ -1110,31 +1110,31 @@
 
     "@antfu/install-pkg/package-manager-detector": ["package-manager-detector@1.7.0", "", {}, "sha512-xg1eHpwYL/D/HEdWw2goFZP6vV0FH7W+PZ5rFkGjdIDLtxq7EkzBUeT3m+lndYCt8wKbmofUu1MUdMCXkCk9ZQ=="],
 
-    "@justjs/aop-analytics/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/aop-analytics/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/aop-flags/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/aop-flags/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/aop-i18n/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/aop-i18n/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/aop-observability/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/aop-observability/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/aop-theming/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/aop-theming/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/application/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/application/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/build/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/build/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/data/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/data/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/network/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/network/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/osi-layers-integration/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/osi-layers-integration/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/ssr/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/ssr/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/transport/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/transport/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
-    "@justjs/vite/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
+    "@justweb/vite/@types/node": ["@types/node@20.19.43", "", { "dependencies": { "undici-types": "~6.21.0" } }, "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA=="],
 
     "@manypkg/find-root/@types/node": ["@types/node@12.20.55", "", {}, "sha512-J8xLz7q2OFulZ2cyGTLE1TbbZcjpno7FaN6zdJNrgAdrJ+DZzh/uFR6YrTb4C+nXakvud8Q4+rbhoIWlYQbUFQ=="],
 
@@ -1166,31 +1166,31 @@
 
     "read-yaml-file/js-yaml": ["js-yaml@3.15.0", "", { "dependencies": { "argparse": "^1.0.7", "esprima": "^4.0.0" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-ttBQIIQPDeLjpPOohtUdXuXUVoA2uIB6fEH9HyJ7234s5mBJ5wTx20njxplLZQgLaOfpmPQA7X2t5AX6tIPbog=="],
 
-    "@justjs/aop-analytics/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/aop-analytics/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/aop-flags/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/aop-flags/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/aop-i18n/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/aop-i18n/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/aop-observability/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/aop-observability/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/aop-theming/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/aop-theming/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/application/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/application/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/build/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/build/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/data/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/data/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/network/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/network/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/osi-layers-integration/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/osi-layers-integration/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/ssr/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/ssr/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/transport/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/transport/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
-    "@justjs/vite/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
+    "@justweb/vite/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
 
     "cytoscape-fcose/cose-base/layout-base": ["layout-base@2.0.1", "", {}, "sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg=="],
 

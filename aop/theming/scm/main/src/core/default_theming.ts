@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { ThemingProviderConfig } from "../api/api_provider.js"
 import { NoopThemingContext } from "../api/api_provider.js"
 
-class DefaultThemingAspect implements JustJSAspect {
+class DefaultThemingAspect implements JustWebAspect {
   readonly concern = "theming" as const
   readonly strategy = "noop" as const
 

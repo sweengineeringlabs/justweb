@@ -1,5 +1,5 @@
 // Thin wrapper over the (non-standard, vendor-prefixed-on-some-engines)
-// Web Speech API. No @justjs/* SPI involved - this is a browser
+// Web Speech API. No @justweb/* SPI involved - this is a browser
 // capability, not an app-domain concern, so it's local to this example
 // rather than a new package.
 export interface SpeechTranscript {

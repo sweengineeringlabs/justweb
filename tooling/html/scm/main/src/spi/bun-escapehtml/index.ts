@@ -1,4 +1,4 @@
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import type { HtmlEscaper } from "../../api/html-escaper.js"
 
 export class BunHtmlEscaper implements HtmlEscaper {
@@ -13,4 +13,4 @@ export class BunHtmlEscaper implements HtmlEscaper {
   }
 }
 
-justjs.providers.register({ concern: "htmlEscaper", strategy: "bun", factory: () => new BunHtmlEscaper() })
+justweb.providers.register({ concern: "htmlEscaper", strategy: "bun", factory: () => new BunHtmlEscaper() })

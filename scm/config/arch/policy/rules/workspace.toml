@@ -139,7 +139,7 @@ llm_prompt = """
 2. Find the `workspaces` array.
 3. Add the path to the new workspace's package.json directory (e.g. `\"network/scm/main\"`).
 4. Run `bun install` at the root to verify the workspace is now linked.
-5. Verify the workspace is resolvable: `bun run --filter '@justjs/network' build`.
+5. Verify the workspace is resolvable: `bun run --filter '@justweb/network' build`.
 """
 
 

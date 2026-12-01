@@ -13,8 +13,8 @@
 // Deps are injectable (DI-fakes convention) so this can be tested
 // against a fake catalog/fetch without needing a live "testcloud"
 // catalog entry. Real callers use the default (no args).
-import { createCloudDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justjs/cloud-connect";
-import type { DashboardAnalyticsSnapshot } from "@justjs/cloud-connect";
+import { createCloudDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justweb/cloud-connect";
+import type { DashboardAnalyticsSnapshot } from "@justweb/cloud-connect";
 import { getStoredCloudToken } from "./cloud_credentials.js";
 import { CLOUD_PROVIDER_CATALOG, isCloudProviderConnected } from "./cloud_catalog.js";
 import type { CloudProvider } from "./cloud_catalog.js";

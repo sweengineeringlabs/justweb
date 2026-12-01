@@ -3,8 +3,8 @@ export { NoopObserverContext } from "../api/api_provider.js"
 
 // justjs#91 fix: importing this module's own spi/index.js for its side
 // effect means the common case (`import { createObservabilityProvider }
-// from "@justjs/aop-observability"`) genuinely self-registers the "noop"
-// strategy, matching @justjs/memory's own saf/index.ts pattern.
+// from "@justweb/aop-observability"`) genuinely self-registers the "noop"
+// strategy, matching @justweb/memory's own saf/index.ts pattern.
 import "../spi/index.js"
 
 import type { ObservabilityProvider } from "../api/api_provider.js"

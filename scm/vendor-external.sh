@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Packages one or more @justjs/* workspace members (plus their full
-# transitive @justjs/*/@justscript/* dependency closure) into installable
+# Packages one or more @justweb/* workspace members (plus their full
+# transitive @justweb/*/@justscript/* dependency closure) into installable
 # npm tarballs, for a consumer outside this bun workspace where plain `npm`
 # has no way to resolve `workspace:*`/local packages (justjs#40 - this repo
 # has no published registry).
@@ -8,12 +8,12 @@
 # This formalizes what
 # js-runtime/main/features/mobile-bridge/tests/fixtures/app/vendor/VENDOR.md
 # documented by
-# hand (npm pack + `overrides` forcing nested @justjs/* ranges to local
+# hand (npm pack + `overrides` forcing nested @justweb/* ranges to local
 # tarballs) into a real, repeatable script - the previous version required
 # manually deciding whether to strip an unused-but-declared dependency
-# (e.g. @justjs/data from @justjs/application when a consumer's code only
+# (e.g. @justweb/data from @justweb/application when a consumer's code only
 # reached it via `import type`) to dodge an npm 404. This script sidesteps
-# that entirely: it always vendors the full closure of every @justjs/*
+# that entirely: it always vendors the full closure of every @justweb/*
 # package a requested root actually declares as a dependency, so nothing
 # ever needs stripping - an unused-but-vendored tarball is harmless.
 #
@@ -21,7 +21,7 @@
 #   scm/vendor-external.sh <output-dir> <package-name> [package-name ...]
 #
 # Example:
-#   scm/vendor-external.sh /path/to/consumer/vendor @justjs/application @justjs/platform-mobile
+#   scm/vendor-external.sh /path/to/consumer/vendor @justweb/application @justweb/platform-mobile
 #
 # Produces in <output-dir>:
 #   justjs-<slug>-<version>.tgz   - one tarball per package in the closure
@@ -33,7 +33,7 @@ set -euo pipefail
 
 usage() {
   echo "Usage: $0 <output-dir> <package-name> [package-name ...]" >&2
-  echo "Example: $0 ./vendor @justjs/application @justjs/platform-mobile" >&2
+  echo "Example: $0 ./vendor @justweb/application @justweb/platform-mobile" >&2
   exit 1
 }
 
@@ -68,7 +68,7 @@ while IFS= read -r dir; do
   DIR_FOR_NAME["$name"]="$dir"
 done <<< "$WORKSPACE_DIRS"
 
-echo "==> resolving transitive @justjs/*, @justscript/* dependency closure"
+echo "==> resolving transitive @justweb/*, @justscript/* dependency closure"
 declare -A CLOSURE
 QUEUE=("${ROOTS[@]}")
 while [ "${#QUEUE[@]}" -gt 0 ]; do
@@ -84,7 +84,7 @@ while [ "${#QUEUE[@]}" -gt 0 ]; do
   deps=$(node -e "
     const pkg = require('./$dir/package.json');
     const deps = Object.keys(pkg.dependencies || {});
-    console.log(deps.filter(d => d.startsWith('@justjs/') || d.startsWith('@justscript/')).join('\n'));
+    console.log(deps.filter(d => d.startsWith('@justweb/') || d.startsWith('@justscript/')).join('\n'));
   ")
   while IFS= read -r dep; do
     [ -n "$dep" ] && QUEUE+=("$dep")

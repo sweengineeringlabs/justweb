@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, afterEach, mock } from "bun:test"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
-import { createFeatureStore } from "@justjs/data"
+import { createFeatureStore } from "@justweb/data"
 import { DefaultRouter } from "../core/registry/router.js"
 import { DefaultLifecycle } from "../core/lifecycle/lifecycle_pipeline.js"
 import { DefaultComponentRegistry } from "../core/registry/component_registry.js"

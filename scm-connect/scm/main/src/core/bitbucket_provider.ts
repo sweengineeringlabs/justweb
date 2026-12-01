@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { ScmConnectProvider, ScmResource, BearerTokenConfig } from "../api/provider.js";
 import { ScmConnectProviderError } from "../api/provider.js";
 
@@ -22,7 +22,7 @@ interface RepositoriesResponse {
 // list repos from the first workspace only - a real, disclosed
 // limitation (see the returned resources' scope), not silently
 // presented as "all your repos across every workspace." Mirrors AWS's
-// own asymmetry in @justjs/cloud-connect (its own core/-level class,
+// own asymmetry in @justweb/cloud-connect (its own core/-level class,
 // not a Default*-engine instance).
 export class BitbucketScmConnectProvider implements ScmConnectProvider {
   readonly concern = "scmConnect" as const;

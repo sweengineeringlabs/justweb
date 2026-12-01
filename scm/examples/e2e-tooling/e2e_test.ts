@@ -7,7 +7,7 @@ import type { JustJSConfig } from "../../../tooling/vite/scm/main/dist/saf/index
 import { extractImportsFromCode, generateBundleResult } from "../../../tooling/build/scm/main/dist/saf/index.js"
 
 const app = resolve(import.meta.dir, "../hello-justjs")
-const config = parseToml(readFileSync(resolve(app, "justjs.config.toml"), "utf8")) as unknown as JustJSConfig
+const config = parseToml(readFileSync(resolve(app, "justweb.config.toml"), "utf8")) as unknown as JustJSConfig
 const manifest = JSON.parse(readFileSync(resolve(app, "public/justweb-artifacts.gen.json"), "utf8"))
 const aliases = JSON.parse(readFileSync(resolve(app, "importmap.gen.json"), "utf8")).imports
 
@@ -15,8 +15,8 @@ describe("real example config -> codegen -> browser bundle", () => {
   it("accepts the example's multiline TOML and resolves real strategy packages", () => {
     const generated = generateCodeWithStrategies(config, new Map(Object.entries(aliases)), manifest)
     const imports = extractImportsFromCode(generated.code)
-    expect(imports).toContain("@justjs/application")
-    expect(imports).toContain("@justjs/aop-security")
+    expect(imports).toContain("@justweb/application")
+    expect(imports).toContain("@justweb/aop-security")
     expect(imports.some(name => name.endsWith("-noop"))).toBe(false)
     const importmap = { imports: Object.fromEntries(imports.map(name => [name, `/vendor/${name.slice(1)}.js`])) }
     expect(generateBundleResult(generated.code, importmap).importsUsed).toEqual(imports)

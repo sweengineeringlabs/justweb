@@ -1,4 +1,4 @@
-import type { RuntimeAdapter, MountHandle } from "@justjs/application"
+import type { RuntimeAdapter, MountHandle } from "@justweb/application"
 
 // justjs#67: mount()/unmount() are the real teardown trigger DefaultRouter
 // calls when navigating away from a route. This shell hosts a WebView (not

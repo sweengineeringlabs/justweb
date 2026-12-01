@@ -17,9 +17,9 @@ export { LifecycleError } from "../api/api_lifecycle.js"
 
 export type {
   BootConfig,
-  JustJSBoot,
-  JustJSInstance,
-  JustJSProviderRegistry,
+  JustWebBoot,
+  JustWebInstance,
+  JustWebProviderRegistry,
   AspectProviderSpec,
 } from "../api/api_boot.js"
 export { BootError } from "../api/api_boot.js"
@@ -42,9 +42,9 @@ export { SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION
 export type { ErrorBoundary } from "../api/error_boundary.js"
 
 export { adaptCustomElementRegistry } from "../core/registry/component_registry_adapter.js"
-export { justjs } from "../core/boot.js"
+export { justweb } from "../core/boot.js"
 
-export type { AspectProvider, JustJSAspect, AspectTarget } from "../api/api_aspect.js"
+export type { AspectProvider, JustWebAspect, AspectTarget } from "../api/api_aspect.js"
 
 import { BootError } from "../api/api_boot.js"
 import { assertValidatedJustWebContract, type ValidatedJustWebContract } from "../api/justweb_contract.js"
@@ -52,7 +52,7 @@ import type { Lifecycle } from "../api/api_lifecycle.js"
 import type { MutableComponentRegistry, RouteRegistryEntry, Router } from "../api/api_registry.js"
 import type { RuntimeAdapter } from "../api/api_component.js"
 import type { ErrorBoundary } from "../api/error_boundary.js"
-import type { FeatureStore, UIEventBus } from "@justjs/data"
+import type { FeatureStore, UIEventBus } from "@justweb/data"
 import { DefaultComponentRegistry } from "../core/registry/component_registry.js"
 import { DefaultRouter } from "../core/registry/router.js"
 import { DefaultLifecycle } from "../core/lifecycle/lifecycle_pipeline.js"

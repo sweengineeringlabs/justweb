@@ -3,8 +3,8 @@ export { NoopSecurityContext }    from "../api/api_provider.js"
 
 // justjs#91 fix: importing this module's own spi/index.js for its side
 // effect means the common case (`import { createSecurityProvider } from
-// "@justjs/aop-security"`) genuinely self-registers the "noop" strategy,
-// matching @justjs/memory's own saf/index.ts pattern.
+// "@justweb/aop-security"`) genuinely self-registers the "noop" strategy,
+// matching @justweb/memory's own saf/index.ts pattern.
 import "../spi/index.js"
 
 import type { SecurityProvider } from "../api/api_provider.js"

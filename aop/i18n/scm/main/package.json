@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/aop-i18n",
+  "name": "@justweb/aop-i18n",
   "version": "0.1.0",
   "description": "JustJS AOP aspect — i18n",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "*"
+    "@justweb/application": "*"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

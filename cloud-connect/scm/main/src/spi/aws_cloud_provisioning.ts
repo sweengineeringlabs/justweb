@@ -1,6 +1,6 @@
-import { justjs } from "@justjs/application";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { justweb } from "@justweb/application";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 import { AwsCloudProvisioningProvider } from "../core/aws_cloud_provisioning_provider.js";
 import type { AwsCredentialsConfig } from "../api/provider.js";
 
@@ -9,7 +9,7 @@ import type { AwsCredentialsConfig } from "../api/provider.js";
 // strategy. Separate concern ("cloudProvisioning") since this is
 // action-taking, not credential verification - see api/provisioning.ts's
 // own comment for why this isn't folded into CloudConnectProvider.
-justjs.providers.register({
+justweb.providers.register({
   concern: "cloudProvisioning",
   strategy: "aws",
   factory: (config?: AwsCredentialsConfig) =>

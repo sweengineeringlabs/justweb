@@ -16,7 +16,7 @@ action = "create_file"
 path = "package.json"
 content = """
 {
-  "name": "@justjs/{workspace_name}",
+  "name": "@justweb/{workspace_name}",
   "version": "0.1.0",
   "type": "module",
   "exports": {
@@ -40,7 +40,7 @@ description = "Create minimal package.json for the workspace"
 
 llm_prompt = """
 1. Create `package.json` at the workspace root (the `scm/<name>/` directory).
-2. Set `name` to `@justjs/<workspace_name>` using the workspace directory basename.
+2. Set `name` to `@justweb/<workspace_name>` using the workspace directory basename.
 3. Set `type` to `"module"` — all JustJS workspaces are ESM.
 4. Set `exports` pointing to `./dist/saf/index.js` and `./dist/saf/index.d.ts`.
 5. Add `build`, `typecheck`, and `test` scripts using bun.

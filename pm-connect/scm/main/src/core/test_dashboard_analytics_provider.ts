@@ -2,7 +2,7 @@ import type { DashboardAnalyticsProvider, DashboardAnalyticsSnapshot, AnalyticsP
 import { DashboardAnalyticsProviderError } from "../api/analytics.js";
 
 // Real, in-memory-only provider - never makes a network call, mirrors
-// @justjs/scm-connect's own TestScmDashboardAnalyticsProvider exactly
+// @justweb/scm-connect's own TestScmDashboardAnalyticsProvider exactly
 // (justjs#139, replicating the proven SCM pattern).
 //
 // Strategy is "testpm" - deliberately NOT "linear"/"asana"/"trello"/

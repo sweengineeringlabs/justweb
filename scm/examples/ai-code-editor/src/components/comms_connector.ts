@@ -1,4 +1,4 @@
-import "@justjs/component-view";
+import "@justweb/component-view";
 import type {
   GridView,
   FormView,
@@ -8,7 +8,7 @@ import type {
   ListItem,
   NavHeaderView,
   BadgeView,
-} from "@justjs/component-view";
+} from "@justweb/component-view";
 
 export interface CommsCatalogItem {
   readonly id: string;
@@ -161,7 +161,7 @@ export class CommsConnectorControl extends HTMLElement {
     }
   }
 
-  // Real, public reset back to the grid (mirrors @justjs/provider-
+  // Real, public reset back to the grid (mirrors @justweb/provider-
   // connect's ProviderConnectorControl.resetView(), justjs#138/#137) -
   // this element is kept alive across navigation (never destroyed), so
   // nothing else ever resets its own selected-provider/channel/message

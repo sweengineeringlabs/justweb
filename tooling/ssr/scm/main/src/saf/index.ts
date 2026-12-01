@@ -5,10 +5,10 @@ export type {
   LazyCustomElementLoader,
 } from "../api/component.js"
 export { SSRError } from "../api/component.js"
-export { escapeHtml, createHtmlEscaper } from "@justjs/html"
-export type { HtmlEscaper } from "@justjs/html"
+export { escapeHtml, createHtmlEscaper } from "@justweb/html"
+export type { HtmlEscaper } from "@justweb/html"
 export { renderDeclarativeShadowDom } from "../core/renderer.js"
-import { createHtmlEscaper } from "@justjs/html"
+import { createHtmlEscaper } from "@justweb/html"
 import { renderComponent as render } from "../core/renderer.js"
 import type { ComponentProps, ComponentSlot, RenderedComponent, LazyCustomElementLoader } from "../api/component.js"
 

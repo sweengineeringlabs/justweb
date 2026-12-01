@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface UIAnalyticsContext {
   trackEvent(event: string, properties?: Record<string, unknown>): void
@@ -10,7 +10,7 @@ export interface AnalyticsProviderConfig {
   batchSize?: number
 }
 
-export interface AnalyticsAspect extends JustJSAspect {
+export interface AnalyticsAspect extends JustWebAspect {
   readonly concern: "analytics"
   context(): UIAnalyticsContext
 }

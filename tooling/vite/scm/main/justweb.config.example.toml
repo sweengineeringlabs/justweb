@@ -1,5 +1,5 @@
 # Example configuration for config codegen
-# Copy to justjs.config.toml and customize
+# Copy to justweb.config.toml and customize
 
 [security]
 strategy = "oauth"

@@ -4,7 +4,7 @@ import type { Lifecycle } from "../../api/api_lifecycle.js"
 import type { DomAddressMap } from "../../api/dom-address.js"
 import { resolveDdasAddressesForTag } from "../../api/dom-address.js"
 import type { ComponentContext, ComponentProps } from "../../api/api_component.js"
-import type { FeatureStore, UIEventBus } from "@justjs/data"
+import type { FeatureStore, UIEventBus } from "@justweb/data"
 
 // Matches a route pattern (e.g. "/order/:id") against a real navigated path
 // (e.g. "/order/42"), returning the captured `:segment` values keyed by

@@ -1,12 +1,12 @@
-import { justjs } from "@justjs/application";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { justweb } from "@justweb/application";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 import { AnthropicAiAssistProvider } from "../core/anthropic_provider.js";
 import { BedrockAiAssistProvider } from "../core/bedrock_provider.js";
 import type { AnthropicAiAssistConfig, BedrockAiAssistConfig } from "../api/provider.js";
 
-// Registered so justjs.providers.has("aiAssist", "anthropic")/
-// strategiesFor() reflect reality, matching @justjs/memory's precedent.
+// Registered so justweb.providers.has("aiAssist", "anthropic")/
+// strategiesFor() reflect reality, matching @justweb/memory's precedent.
 // boot() now forwards aspects[concern].config to this factory (see
 // AspectConfig.config, application/scm/main/src/core/boot.ts), so an app
 // CAN list "aiAssist" in boot()'s `aspects` config for real, as long as
@@ -17,7 +17,7 @@ import type { AnthropicAiAssistConfig, BedrockAiAssistConfig } from "../api/prov
 // createAiAssistProvider(strategy, config) in saf/index.ts instead,
 // since the key there is loaded from localStorage after boot, not known
 // at boot time.
-justjs.providers.register({
+justweb.providers.register({
   concern: "aiAssist",
   strategy: "anthropic",
   factory: (config?: AnthropicAiAssistConfig) =>
@@ -27,7 +27,7 @@ justjs.providers.register({
 // AWS Bedrock (justjs#145/ADR-0018) - real SigV4-signed InvokeModel
 // calls, same reasoning as the "anthropic" registration above for why
 // config falls back rather than throwing at registration time.
-justjs.providers.register({
+justweb.providers.register({
   concern: "aiAssist",
   strategy: "bedrock",
   factory: (config?: BedrockAiAssistConfig) =>

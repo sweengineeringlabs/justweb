@@ -1,6 +1,6 @@
-import type { AspectTarget } from "@justjs/application";
-import type { ApiAdapter, ApiResponse } from "@justjs/transport";
-import { signAwsRequest } from "@justjs/aws-sigv4";
+import type { AspectTarget } from "@justweb/application";
+import type { ApiAdapter, ApiResponse } from "@justweb/transport";
+import { signAwsRequest } from "@justweb/aws-sigv4";
 import type {
   AgentStepRequest,
   AgentStepResult,
@@ -58,7 +58,7 @@ function toAnthropicMessage(message: ChatMessage): { role: "user" | "assistant";
 }
 
 // Real local/CI testing seam (same pattern justjs#143 established for
-// @justjs/cloud-connect, extended by justjs#148 for a real in-browser
+// @justweb/cloud-connect, extended by justjs#148 for a real in-browser
 // override - see cloud-connect's aws_provider.ts for the full reasoning
 // on the localStorage seam, duplicated per-file same as this function
 // itself already is).

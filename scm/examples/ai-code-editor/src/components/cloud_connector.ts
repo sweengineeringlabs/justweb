@@ -1,4 +1,4 @@
-import "@justjs/component-view";
+import "@justweb/component-view";
 import type {
   GridView,
   FormView,
@@ -8,7 +8,7 @@ import type {
   ListItem,
   NavHeaderView,
   BadgeView,
-} from "@justjs/component-view";
+} from "@justweb/component-view";
 
 function escapeHtml(text: string): string {
   const div = document.createElement("div");
@@ -147,7 +147,7 @@ export class CloudConnectorControl extends HTMLElement {
     this.#deployResult = null;
   }
 
-  // Real, public reset back to the grid (mirrors @justjs/provider-
+  // Real, public reset back to the grid (mirrors @justweb/provider-
   // connect's ProviderConnectorControl.resetView(), justjs#138/#139) -
   // sdlc_hub.ts caches this whole element across SDLC stage switches
   // (never destroys/recreates it), so nothing else ever reset

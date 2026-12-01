@@ -3,8 +3,8 @@ export { NoopAnalyticsContext } from "../api/api_provider.js"
 
 // justjs#91 fix: importing this module's own spi/index.js for its side
 // effect means the common case (`import { createAnalyticsProvider } from
-// "@justjs/aop-analytics"`) genuinely self-registers the "noop" strategy,
-// matching @justjs/memory's own saf/index.ts pattern.
+// "@justweb/aop-analytics"`) genuinely self-registers the "noop" strategy,
+// matching @justweb/memory's own saf/index.ts pattern.
 import "../spi/index.js"
 
 import type { AnalyticsProvider } from "../api/api_provider.js"

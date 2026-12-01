@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/build",
+  "name": "@justweb/build",
   "version": "0.1.0",
   "description": "JustJS build pipeline — bundling + importmap inlining",
   "type": "module",
@@ -15,8 +15,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0",
-    "@justjs/html": "^0.1.0"
+    "@justweb/application": "^0.1.0",
+    "@justweb/html": "^0.1.0"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",

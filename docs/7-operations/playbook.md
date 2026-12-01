@@ -20,12 +20,12 @@ packages/
           bearer_token_guard.ts   ← new strategy implementation
 ```
 
-**2. Implement `AspectProvider` and `JustJSAspect`**
+**2. Implement `AspectProvider` and `JustWebAspect`**
 
 ```typescript
-import type { AspectProvider, JustJSAspect, AspectTarget } from "@justjs/core"
+import type { AspectProvider, JustWebAspect, AspectTarget } from "@justweb/core"
 
-const BearerTokenAspect: JustJSAspect = {
+const BearerTokenAspect: JustWebAspect = {
   concern:  "security",
   strategy: "bearer-token",
   weave(target: AspectTarget): void {
@@ -44,7 +44,7 @@ export const BearerTokenProvider: AspectProvider = {
 
 ```typescript
 // In the provider package's entry point or in the app's app.ts
-import { aspectRegistry } from "@justjs/browser"
+import { aspectRegistry } from "@justweb/browser"
 import { BearerTokenProvider } from "./spi/security/bearer_token_guard.js"
 
 aspectRegistry.register(BearerTokenProvider)
@@ -82,7 +82,7 @@ The lifecycle pipeline (issue #3) runs: ResolveStep → MountStep → RenderStep
 UpdateStep → UnmountStep. Each step implements `LifecycleStep`.
 
 ```typescript
-import type { LifecycleStep, ComponentContext } from "@justjs/core"
+import type { LifecycleStep, ComponentContext } from "@justweb/core"
 
 export const ResolveStep: LifecycleStep = {
   name() { return "resolve" },
@@ -101,23 +101,23 @@ export const ResolveStep: LifecycleStep = {
 
 ---
 
-## Add a new interface to `@justjs/core`
+## Add a new interface to `@justweb/core`
 
-`@justjs/core` is the contract layer — interfaces only, zero runtime dependencies.
+`@justweb/core` is the contract layer — interfaces only, zero runtime dependencies.
 
 **Checklist:**
 - [ ] Create `packages/core/src/api/<name>.ts` — interfaces and types only
-- [ ] No imports from outside `@justjs/core/src/api/` (no runtime deps)
+- [ ] No imports from outside `@justweb/core/src/api/` (no runtime deps)
 - [ ] Export from `packages/core/src/saf/index.ts`
 - [ ] If the interface belongs in `ComponentContext`, add it to `component.ts` with a forward-reference import
-- [ ] Run `bun run --filter '@justjs/core' build` and `bun run typecheck` — both must pass
+- [ ] Run `bun run --filter '@justweb/core' build` and `bun run typecheck` — both must pass
 
 ---
 
 ## Implement a platform adapter
 
 When `justweb#43` unblocks native/mobile/desktop, each adapter package implements
-the same `@justjs/core` contracts against its platform's APIs.
+the same `@justweb/core` contracts against its platform's APIs.
 
 **Contracts to implement per adapter:**
 
@@ -134,14 +134,14 @@ the same `@justjs/core` contracts against its platform's APIs.
 packages/
   native/
     src/
-      api/     ← re-export or extend @justjs/core contracts if needed
+      api/     ← re-export or extend @justweb/core contracts if needed
       core/    ← platform-specific implementations
       saf/     ← sole public export surface
       spi/     ← platform-specific aspect providers
 ```
 
-The adapter package depends on `@justjs/core` only. It must not depend on
-`@justjs/browser`.
+The adapter package depends on `@justweb/core` only. It must not depend on
+`@justweb/browser`.
 
 ---
 
@@ -180,7 +180,7 @@ try {
 ## Re-pin the toolchain
 
 Use this when a new `mweb` (or `csslense`, `browsectl`) release should be what the examples
-and CI use. The pins live in four places that must agree: each example's `justjs.config.toml`,
+and CI use. The pins live in four places that must agree: each example's `justweb.config.toml`,
 the `machineweb` source checkout `ref:` in `.github/workflows/ci.yml`, the docs, and (for the CLI) the
 `justweb-dev` checkout `ref:`. `bun run check:docs` fails if they drift.
 
@@ -203,14 +203,14 @@ the `machineweb` source checkout `ref:` in `.github/workflows/ci.yml`, the docs,
 
 2. **Pin it in every example that uses the generator** (`hello-justjs`, `cross-target-demo`,
    `agentic-memory-demo`, `ai-code-editor`) by editing the two lines under `[justweb]` in its
-   `justjs.config.toml`:
+   `justweb.config.toml`:
 
    ```toml
    generator_version = "X.Y.Z"
    generator_revision = "<40-character revision>"
    ```
 
-   Edit by hand rather than with `justjs toolchain pin`: `pin` validates and rewrites the whole
+   Edit by hand rather than with `jweb toolchain pin`: `pin` validates and rewrites the whole
    file, which drops the examples' explanatory comments and re-sorts their sections (seen on
    `hello-justjs`), turning a two-line change into a large diff. `pin` is fine for a project
    whose config has no comments. Either way the CLI validates the pin the next time it runs.
@@ -218,9 +218,9 @@ the `machineweb` source checkout `ref:` in `.github/workflows/ci.yml`, the docs,
    the same and commit what changes:
 
    ```sh
-   justjs toolchain install
+   jweb toolchain install
    for app in hello-justjs cross-target-demo agentic-memory-demo ai-code-editor; do
-     (cd scm/examples/$app && justjs generate)
+     (cd scm/examples/$app && jweb generate)
    done
    git status --short scm/examples
    ```

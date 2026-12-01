@@ -3,7 +3,7 @@ export interface FetchRequest {
   readonly method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH" | "HEAD"
   readonly headers?: Record<string, string>
   // Blob/ArrayBuffer/Uint8Array support a real binary upload (e.g.
-  // @justjs/cloud-connect's Heroku deploy, which PUTs a gzipped tarball
+  // @justweb/cloud-connect's Heroku deploy, which PUTs a gzipped tarball
   // to a presigned URL) - passed straight through to the real
   // `fetch()` call's own BodyInit, never re-encoded.
   readonly body?: string | FormData | Blob | ArrayBuffer | Uint8Array

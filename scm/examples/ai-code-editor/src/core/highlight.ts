@@ -1,7 +1,7 @@
 // Lightweight regex tokenizer, not a real parser - good enough for a
 // visual approximation, and proven safe to compile through justc for the
 // Android target (the same technique, `text.match(/pattern/g)`, already
-// ships in @justjs/memory's fake_embedding.ts). A real tokenizer/AST
+// ships in @justweb/memory's fake_embedding.ts). A real tokenizer/AST
 // (e.g. CodeMirror) was ruled out for v1: no example app in this
 // ecosystem has ever pulled a third-party npm dependency through justc,
 // and two real open justc bugs (--bundle a no-op for --target js,

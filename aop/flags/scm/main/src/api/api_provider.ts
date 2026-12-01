@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface UIFlagsContext {
   fetchConfig(): Promise<Record<string, unknown>>
@@ -11,7 +11,7 @@ export interface FlagsProviderConfig {
   refreshInterval?: number
 }
 
-export interface FlagsAspect extends JustJSAspect {
+export interface FlagsAspect extends JustWebAspect {
   readonly concern: "flags"
   context(): UIFlagsContext
 }

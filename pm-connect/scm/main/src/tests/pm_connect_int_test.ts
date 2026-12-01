@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { LinearPmConnectProvider } from "../core/linear_provider.js";
 import { AsanaPmConnectProvider } from "../core/asana_provider.js";
 import { TrelloPmConnectProvider } from "../core/trello_provider.js";
@@ -244,7 +244,7 @@ describe("pm-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("pmConnect", strategy);
+      const resolved = justweb.providers.resolve("pmConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("pmConnect");
       expect(resolved!.strategy).toBe(strategy);
@@ -254,7 +254,7 @@ describe("pm-connect SPI self-registration", () => {
   it("test_every_dashboard_analytics_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_DASHBOARD_ANALYTICS_STRATEGIES) {
-      const resolved = justjs.providers.resolve("dashboardAnalytics", strategy);
+      const resolved = justweb.providers.resolve("dashboardAnalytics", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("dashboardAnalytics");
       expect(resolved!.strategy).toBe(strategy);

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "bun:test"
-import { justjs }                                        from "@justjs/application"
-import type { ApiAdapter, ApiRequest, ApiResponse }       from "@justjs/transport"
+import { justweb }                                        from "@justweb/application"
+import type { ApiAdapter, ApiRequest, ApiResponse }       from "@justweb/transport"
 import { BearerSecurityProvider, createBearerApiAdapter } from "../core/bearer_security.js"
 
 class MemoryStorage {
@@ -220,7 +220,7 @@ describe("createBearerApiAdapter", () => {
 describe("security SPI self-registration of the bearer strategy", () => {
   it("test_bearer_provider_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js")
-    const resolved = justjs.providers.resolve("security", "bearer")
+    const resolved = justweb.providers.resolve("security", "bearer")
     expect(resolved).not.toBeNull()
     expect(resolved!.concern).toBe("security")
     expect(resolved!.strategy).toBe("bearer")

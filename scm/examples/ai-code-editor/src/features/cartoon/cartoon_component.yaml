@@ -8,7 +8,7 @@ dom:
   # CartoonElement keeps its own explicit x-cartoon registration).
   #
   # Architecturally different from SCM/PM/Cloud/Communication (justjs#124-
-  # #126, #120): the real capability is "generate" (@justjs/image-connect),
+  # #126, #120): the real capability is "generate" (@justweb/image-connect),
   # not "connect and list resources" - no resource-list step at all, so
   # ProviderConnectorControl/CloudConnectorControl/CommsConnectorControl
   # were never built for this shape either. Only 3 known providers, no

@@ -59,8 +59,8 @@ llm_prompt = """
 2. Remove the import.
 3. Ensure the provider self-registers before JustJS.boot() is called:
    ```typescript
-   import { aspectRegistry } from '@justjs/application'
-   import { OAuthProvider } from '@justjs/aop-security-oauth'
+   import { aspectRegistry } from '@justweb/application'
+   import { OAuthProvider } from '@justweb/aop-security-oauth'
    aspectRegistry.register(OAuthProvider)
    ```
 4. Declare the strategy by name in JustJS.boot():
@@ -113,7 +113,7 @@ type = "builtin"
 handler = "errors_are_layer_specific"
 scope = ["workspace"]
 subcategory = "errors"
-fix_hint = "Define error types in the api/ of the layer where they occur. TransportError in transport/api/, RouterError in application/api/, etc. Do not create a shared @justjs/errors workspace."
+fix_hint = "Define error types in the api/ of the layer where they occur. TransportError in transport/api/, RouterError in application/api/, etc. Do not create a shared @justweb/errors workspace."
 
 [rules.aop.remediation]
 action = "manual"
@@ -130,7 +130,7 @@ llm_prompt = """
    - Data errors → `data/scm/main/src/api/error.ts`
 3. Move the error type to the correct layer's api/.
 4. Update imports in core/ and saf/ to reference the new location.
-5. Do NOT create a shared `@justjs/errors` package — each layer owns its errors.
+5. Do NOT create a shared `@justweb/errors` package — each layer owns its errors.
 """
 
 

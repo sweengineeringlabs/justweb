@@ -1,13 +1,13 @@
 import { defineConfig } from 'vite'
 
-// @justjs/vite's codegen names strategy packages "@justjs/aop-<concern>-<strategy>"
+// @justweb/vite's codegen names strategy packages "@justweb/aop-<concern>-<strategy>"
 // (see tooling/vite/scm/main/src/core/codegen.ts), but the aop/* workspaces only
 // publish one package per concern and register their strategy at runtime (all
 // "noop" today - see justjs#37). These aliases bridge that gap for the generated
 // app.gen.ts imports without changing the already-tested codegen package-naming.
 const aopNoopAlias = (concern) => ({
-  find: `@justjs/aop-${concern}-noop`,
-  replacement: `@justjs/aop-${concern}`,
+  find: `@justweb/aop-${concern}-noop`,
+  replacement: `@justweb/aop-${concern}`,
 })
 
 export default defineConfig({

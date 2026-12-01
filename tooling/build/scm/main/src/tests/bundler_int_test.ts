@@ -12,9 +12,9 @@ import { BuildError } from "../api/bundle.js"
 
 const mockImportmap: ImportMap = {
   imports: {
-    "@justjs/core": "/vendor/core-abc123.js",
-    "@justjs/aop-security-oauth": "/vendor/security-oauth-def456.js",
-    "@justjs/aop-observability-datadog": "/vendor/observability-datadog-ghi789.js",
+    "@justweb/core": "/vendor/core-abc123.js",
+    "@justweb/aop-security-oauth": "/vendor/security-oauth-def456.js",
+    "@justweb/aop-observability-datadog": "/vendor/observability-datadog-ghi789.js",
   },
 }
 
@@ -66,7 +66,7 @@ describe("build", () => {
     })
 
     it("test_inline_importmap_includes_bundle", () => {
-      const bundleCode = "import boot from '@justjs/core'; boot()"
+      const bundleCode = "import boot from '@justweb/core'; boot()"
       const result = inlineImportmap(bundleCode, mockImportmap)
 
       expect(result.html).toContain("<script>")
@@ -85,24 +85,24 @@ describe("build", () => {
     it("test_inline_importmap_json_valid", () => {
       const result = inlineImportmap("", mockImportmap)
 
-      expect(result.importmapScript).toContain("@justjs/core")
+      expect(result.importmapScript).toContain("@justweb/core")
       expect(result.importmapScript).toContain("/vendor/core-abc123.js")
     })
   })
 
   describe("extractImportsFromCode", () => {
     it("test_extract_named_imports", () => {
-      const code = `import { boot } from "@justjs/core"`
+      const code = `import { boot } from "@justweb/core"`
       const imports = extractImportsFromCode(code)
 
-      expect(imports).toContain("@justjs/core")
+      expect(imports).toContain("@justweb/core")
     })
 
     it("test_extract_default_imports", () => {
-      const code = `import boot from "@justjs/core"`
+      const code = `import boot from "@justweb/core"`
       const imports = extractImportsFromCode(code)
 
-      expect(imports).toContain("@justjs/core")
+      expect(imports).toContain("@justweb/core")
     })
 
     it("test_extract_ignores_relative_imports", () => {
@@ -114,24 +114,24 @@ describe("build", () => {
 
     it("test_extract_multiple_imports", () => {
       const code = `
-import { boot } from "@justjs/core"
-import { render } from "@justjs/ssr"
+import { boot } from "@justweb/core"
+import { render } from "@justweb/ssr"
 `
       const imports = extractImportsFromCode(code)
 
-      expect(imports).toContain("@justjs/core")
-      expect(imports).toContain("@justjs/ssr")
+      expect(imports).toContain("@justweb/core")
+      expect(imports).toContain("@justweb/ssr")
       expect(imports).toHaveLength(2)
     })
 
     it("test_extract_deduplicates_imports", () => {
       const code = `
-import { boot } from "@justjs/core"
-import { config } from "@justjs/core"
+import { boot } from "@justweb/core"
+import { config } from "@justweb/core"
 `
       const imports = extractImportsFromCode(code)
 
-      expect(imports.filter((i) => i === "@justjs/core")).toHaveLength(1)
+      expect(imports.filter((i) => i === "@justweb/core")).toHaveLength(1)
     })
 
     it("test_extract_ignores_commented_imports", () => {
@@ -146,16 +146,16 @@ import("real-package")
     })
 
     it("test_extract_detects_dynamic_imports", () => {
-      const code = `const mod = await import("@justjs/core")`
+      const code = `const mod = await import("@justweb/core")`
       const imports = extractImportsFromCode(code)
 
-      expect(imports).toContain("@justjs/core")
+      expect(imports).toContain("@justweb/core")
     })
   })
 
   describe("validateTreeShaking", () => {
     it("test_validate_tree_shaking_with_valid_imports", () => {
-      const code = `import { boot } from "@justjs/core"`
+      const code = `import { boot } from "@justweb/core"`
       expect(() => validateTreeShaking(code, mockImportmap)).not.toThrow()
     })
 
@@ -166,7 +166,7 @@ import("real-package")
 
     it("test_validate_tree_shaking_ignores_relative_imports", () => {
       const code = `
-import { boot } from "@justjs/core"
+import { boot } from "@justweb/core"
 import { helper } from "./helper.js"
 `
       expect(() => validateTreeShaking(code, mockImportmap)).not.toThrow()
@@ -174,25 +174,25 @@ import { helper } from "./helper.js"
 
     it("test_validate_tree_shaking_returns_used_imports", () => {
       const code = `
-import { boot } from "@justjs/core"
-import { render } from "@justjs/aop-security-oauth"
+import { boot } from "@justweb/core"
+import { render } from "@justweb/aop-security-oauth"
 `
       const result = validateTreeShaking(code, mockImportmap)
 
-      expect(result).toContain("@justjs/core")
-      expect(result).toContain("@justjs/aop-security-oauth")
+      expect(result).toContain("@justweb/core")
+      expect(result).toContain("@justweb/aop-security-oauth")
       expect(result).toHaveLength(2)
     })
   })
 
   describe("generateBundleResult", () => {
     it("test_generate_bundle_result_with_valid_code", () => {
-      const code = `import { boot } from "@justjs/core"; boot()`
+      const code = `import { boot } from "@justweb/core"; boot()`
       const result = generateBundleResult(code, mockImportmap)
 
       expect(result.code).toBe(code)
       expect(result.size).toBe(code.length)
-      expect(result.importsUsed).toContain("@justjs/core")
+      expect(result.importsUsed).toContain("@justweb/core")
     })
 
     it("test_generate_bundle_result_calculates_size", () => {

@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface UIThemingContext {
   getTheme(): string
@@ -15,7 +15,7 @@ export interface ThemingProviderConfig {
   tokensUrl?: string
 }
 
-export interface ThemingAspect extends JustJSAspect {
+export interface ThemingAspect extends JustWebAspect {
   readonly concern: "theming"
   context(): UIThemingContext
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { AnthropicAiAssistProvider } from "../core/anthropic_provider.js";
 import { BedrockAiAssistProvider } from "../core/bedrock_provider.js";
 import { AiAssistProviderError } from "../api/provider.js";
@@ -11,7 +11,7 @@ import { createAiAssistProvider } from "../saf/index.js";
 // (confirmed: `bun -e "localStorage"` throws ReferenceError). A minimal
 // real Map-backed Storage implementation, not a mock of this package's
 // own logic - only of a Web API this Node-based test runner doesn't
-// otherwise have (no happy-dom dependency here, unlike @justjs/cloud-connect's
+// otherwise have (no happy-dom dependency here, unlike @justweb/cloud-connect's
 // own test suite, which already needed it for DOMParser - not worth
 // adding a whole new devDependency just for this).
 class FakeLocalStorage {
@@ -29,7 +29,7 @@ class FakeLocalStorage {
 (globalThis as { localStorage?: unknown }).localStorage = new FakeLocalStorage();
 
 // Constructor-injected fake ApiAdapter, not a globalThis.fetch monkey-
-// patch - cleaner than @justjs/network's own tests (which patch fetch
+// patch - cleaner than @justweb/network's own tests (which patch fetch
 // directly) and matches this codebase's dependency-inversion rules.
 // Every test below exercises AnthropicAiAssistProvider with zero real
 // network calls.
@@ -781,7 +781,7 @@ describe("createAiAssistProvider (SAF factory)", () => {
 describe("ai-assist SPI self-registration", () => {
   it("test_anthropic_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
-    const resolved = justjs.providers.resolve("aiAssist", "anthropic");
+    const resolved = justweb.providers.resolve("aiAssist", "anthropic");
     expect(resolved).not.toBeNull();
     expect(resolved!.concern).toBe("aiAssist");
     expect(resolved!.strategy).toBe("anthropic");
@@ -789,7 +789,7 @@ describe("ai-assist SPI self-registration", () => {
 
   it("test_bedrock_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
-    const resolved = justjs.providers.resolve("aiAssist", "bedrock");
+    const resolved = justweb.providers.resolve("aiAssist", "bedrock");
     expect(resolved).not.toBeNull();
     expect(resolved!.concern).toBe("aiAssist");
     expect(resolved!.strategy).toBe("bedrock");

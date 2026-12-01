@@ -6,10 +6,10 @@
   <script type="importmap">
 {
   "imports": {
-    "@justjs/core": "/vendor/core-v0.1.0.js",
-    "@justjs/aop-security-oauth": "/vendor/security-oauth-v1.0.0.js",
-    "@justjs/aop-observability-datadog": "/vendor/observability-datadog-v1.0.0.js",
-    "@justjs/aop-flags-launchdarkly": "/vendor/flags-launchdarkly-v2.0.0.js"
+    "@justweb/core": "/vendor/core-v0.1.0.js",
+    "@justweb/aop-security-oauth": "/vendor/security-oauth-v1.0.0.js",
+    "@justweb/aop-observability-datadog": "/vendor/observability-datadog-v1.0.0.js",
+    "@justweb/aop-flags-launchdarkly": "/vendor/flags-launchdarkly-v2.0.0.js"
   }
 }
 </script>
@@ -22,10 +22,10 @@
 </x-dashboard></div>
   <script>
 
-import { boot } from "@justjs/core"
-import "@justjs/aop-security-oauth"
-import "@justjs/aop-observability-datadog"
-import "@justjs/aop-flags-launchdarkly"
+import { boot } from "@justweb/core"
+import "@justweb/aop-security-oauth"
+import "@justweb/aop-observability-datadog"
+import "@justweb/aop-flags-launchdarkly"
 
 async function init() {
   await boot()

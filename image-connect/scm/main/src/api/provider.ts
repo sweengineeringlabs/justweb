@@ -1,4 +1,4 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // A real generated image's raw bytes, base64-encoded - never a URL
 // (OpenAI's own images API stopped honoring `response_format` and

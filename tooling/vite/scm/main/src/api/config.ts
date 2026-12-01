@@ -15,11 +15,11 @@ export interface JustWebConfig {
   readonly artifact_manifest: string
 }
 
-// Split routes-vs-components targeting, matching @justjs/application's
+// Split routes-vs-components targeting, matching @justweb/application's
 // AspectConfig shape exactly (routes: {on?, except?} / components: {on?,
 // except?}) - a single flat `on`/`except` is ambiguous about whether its
 // entries are route paths or component tags (justjs#60). TOML-authored, so
-// snake_case keys read naturally in justjs.config.toml.
+// snake_case keys read naturally in justweb.config.toml.
 export interface AspectTargetConfig {
   readonly on_routes?: readonly string[]
   readonly on_components?: readonly string[]

@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CommsConnectProvider, CommsResource, CommsMessage, BearerTokenConfig } from "../api/provider.js";
 import { CommsConnectProviderError } from "../api/provider.js";
 import { DefaultCommsConnectProvider } from "./default_comms_connect_provider.js";

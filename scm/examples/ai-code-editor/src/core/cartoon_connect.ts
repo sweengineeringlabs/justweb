@@ -1,8 +1,8 @@
-// Thin app-local adapter over the real @justjs/image-connect package -
+// Thin app-local adapter over the real @justweb/image-connect package -
 // same role core/pm_connect.ts/core/socials_connect.ts play for their
 // own packages.
-import { createImageConnectProvider } from "@justjs/image-connect";
-import type { GeneratedImage } from "@justjs/image-connect";
+import { createImageConnectProvider } from "@justweb/image-connect";
+import type { GeneratedImage } from "@justweb/image-connect";
 
 export type { GeneratedImage };
 
@@ -21,7 +21,7 @@ export function connectGemini(token: string): Promise<string> {
 // Real, billed generation calls - each provider's own real cartoon-
 // style mechanism (Stability's real style_preset field vs. OpenAI's/
 // Gemini's real prompt-engineering prefix) lives inside
-// @justjs/image-connect, not here.
+// @justweb/image-connect, not here.
 export function generateOpenAiCartoon(token: string, prompt: string): Promise<GeneratedImage> {
   return createImageConnectProvider("openai", { token }).generate(prompt);
 }

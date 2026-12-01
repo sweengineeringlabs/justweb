@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "bun:test"
-import { justjs }                            from "@justjs/application"
+import { justweb }                            from "@justweb/application"
 import { DefaultThemingProvider }            from "../core/default_theming.js"
 import { NoopThemingContext }                from "../api/api_provider.js"
 
@@ -53,7 +53,7 @@ describe("NoopThemingContext", () => {
 describe("theming SPI self-registration", () => {
   it("test_provider_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js")
-    const resolved = justjs.providers.resolve("theming", "noop")
+    const resolved = justweb.providers.resolve("theming", "noop")
     expect(resolved).not.toBeNull()
     expect(resolved!.concern).toBe("theming")
     expect(resolved!.strategy).toBe("noop")

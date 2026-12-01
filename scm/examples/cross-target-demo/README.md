@@ -3,17 +3,17 @@
 ## Pinned generator and CLI
 
 This example uses MachineWeb (`mweb`) 0.10.2 at
-`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justjs.config.toml`.
+`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justweb.config.toml`.
 Use `justjs` v0.1.5 from `sweengineeringlabs/justweb-dev` to install and run it:
 
 ```sh
-justjs toolchain install
-justjs toolchain list
-justjs generate
-justjs check
-justjs typecheck
-justjs build
-justjs dev
+jweb toolchain install
+jweb toolchain list
+jweb generate
+jweb check
+jweb typecheck
+jweb build
+jweb dev
 ```
 
 Run these commands from this example or its `src/` directory, after building the
@@ -42,14 +42,14 @@ calls `navigate()` at all — see below).
   actual DOM insertion happens in `render()`, not in the adapter, on
   either platform (confirmed by reading `js_runtime_shell_adapter.ts`:
   its `mount()` is *also* a no-op).
-- **Data**: a real `@justjs/data` `FeatureStore`, reactive re-render via
+- **Data**: a real `@justweb/data` `FeatureStore`, reactive re-render via
   the `set dataContext(ctx)` convention (same one `js-runtime`'s
   `StoreProbeElement` uses).
 - **Network + Transport**: a real `justjs.apiAdapter!.get()` call (built
-  by `boot()` from `@justjs/network`'s `createFetchAdapter()`), not a raw
+  by `boot()` from `@justweb/network`'s `createFetchAdapter()`), not a raw
   `fetch()` narrated as if it went through those layers.
 - **All six AOP aspects**: registered and validated by `boot()`'s real
-  `justjs.providers.has(concern, strategy)` gate — `boot()` throws a real
+  `justweb.providers.has(concern, strategy)` gate — `boot()` throws a real
   `BootError` if a configured aspect strategy isn't registered.
 - **A real `<form>`**: `x-login`, a dummy login (client-side validation
   only, no real auth/network call) dispatching into the same shared
@@ -71,11 +71,11 @@ calls `navigate()` at all — see below).
 
 ## Two things found and fixed while building this
 
-1. **justjs#91**: a bare side-effect import of any `@justjs/aop-*`
+1. **justjs#91**: a bare side-effect import of any `@justweb/aop-*`
    package does not actually register its strategy — the SPI module that
    does (`src/spi/index.ts`) is compiled but not reachable through the
    package's `exports` map (only `.` → `dist/saf/index.js` is exported).
-   Confirmed directly: `import "@justjs/aop-security"; justjs.providers.has("security","noop")`
+   Confirmed directly: `import "@justweb/aop-security"; justweb.providers.has("security","noop")`
    returns `false`. `hello-justjs`'s demo is very likely affected by this
    too and has probably been silently failing `boot()` since it was
    built — `app.gen.ts` wires the same aspects the same broken way.
@@ -106,7 +106,7 @@ management convinced the app is genuinely foregrounded.
 
 ## Building
 
-The browser demo configures `@justjs/network` with `/api/demo-user` before
+The browser demo configures `@justweb/network` with `/api/demo-user` before
 boot. Vite dev and preview serve this endpoint, which fetches only the fixed
 JSONPlaceholder `/users/1` resource and returns the transport response envelope.
 It does not forward caller-supplied headers or arbitrary destinations.

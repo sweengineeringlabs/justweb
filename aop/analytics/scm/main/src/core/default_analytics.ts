@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { AnalyticsProviderConfig } from "../api/api_provider.js"
 import { NoopAnalyticsContext } from "../api/api_provider.js"
 
-class DefaultAnalyticsAspect implements JustJSAspect {
+class DefaultAnalyticsAspect implements JustWebAspect {
   readonly concern = "analytics" as const
   readonly strategy = "noop" as const
 

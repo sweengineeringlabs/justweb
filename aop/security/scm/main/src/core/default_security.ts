@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { SecurityProviderConfig }     from "../api/api_provider.js"
 import { NoopSecurityContext }             from "../api/api_provider.js"
 
-class DefaultSecurityAspect implements JustJSAspect {
+class DefaultSecurityAspect implements JustWebAspect {
   readonly concern  = "security" as const
   readonly strategy = "noop" as const
 

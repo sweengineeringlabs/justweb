@@ -1,4 +1,4 @@
-import type { FeatureStore } from "@justjs/data";
+import type { FeatureStore } from "@justweb/data";
 import type { AppState, AppAction } from "../core/state.js";
 import { HomeBase } from "../features/home/home_component.gen.js";
 import "./sdlc_hub.js";
@@ -33,7 +33,7 @@ export class HomeElement extends HomeBase {
     super.connectedCallback();
 
     // dataContext (ADR-0004) can be set on a freshly-constructed element
-    // before it's ever appended to the DOM (@justjs/application's own
+    // before it's ever appended to the DOM (@justweb/application's own
     // render adapter assigns it ahead of container.replaceChildren()),
     // so this.store may already be populated by the time this method
     // runs - re-sync explicitly rather than assuming dataContext will

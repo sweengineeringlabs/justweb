@@ -1,5 +1,5 @@
-import type { AspectTarget } from "@justjs/application";
-import type { ApiAdapter, ApiResponse } from "@justjs/transport";
+import type { AspectTarget } from "@justweb/application";
+import type { ApiAdapter, ApiResponse } from "@justweb/transport";
 import type {
   AgentStepMessage,
   AgentStepRequest,
@@ -27,7 +27,7 @@ const DEFAULT_COMPLETE_MODEL = "claude-haiku-4-5";
 const DEFAULT_CAPABLE_MODEL = "claude-opus-4-8";
 
 // Conservative per-capability caps - there's no streaming path anywhere
-// in this codebase's network layer (@justjs/network's FetchAdapter fully
+// in this codebase's network layer (@justweb/network's FetchAdapter fully
 // buffers via `await res.text()`, no ReadableStream), so a long response
 // is one uninterrupted blocking wait with no incremental display. These
 // exist specifically because there's no streaming escape hatch if a

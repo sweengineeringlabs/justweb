@@ -1,4 +1,4 @@
-import type { ConsolidationResult, MemoryQueryResult } from "@justjs/memory";
+import type { ConsolidationResult, MemoryQueryResult } from "@justweb/memory";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -42,7 +42,7 @@ export function reducer(state: AppState, action: AppAction): AppState {
 
 const USER_ID_STORAGE_KEY = "justjs:memory:userId";
 
-// App-level v1-identity plumbing, not part of @justjs/memory's own
+// App-level v1-identity plumbing, not part of @justweb/memory's own
 // contract - a device-generated UUID, no real accounts. Same
 // graceful-degradation shape as DefaultMemoryProvider itself: falls back
 // to an in-memory-only id for this session if localStorage throws or is

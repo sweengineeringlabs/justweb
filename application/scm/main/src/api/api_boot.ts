@@ -3,8 +3,8 @@ import type { ComponentRegistry, MutableComponentRegistry, LazyCustomElementRegi
 import type { RuntimeAdapter } from "./api_component.js"
 import type { Lifecycle } from "./api_lifecycle.js"
 import type { ErrorBoundary } from "./error_boundary.js"
-import type { ApiAdapter } from "@justjs/transport"
-import type { FeatureStore, UIEventBus } from "@justjs/data"
+import type { ApiAdapter } from "@justweb/transport"
+import type { FeatureStore, UIEventBus } from "@justweb/data"
 import type { JustWebArtifactManifest, JustWebContractPin } from "./justweb_contract.js"
 
 export interface RouteConfig {
@@ -80,20 +80,20 @@ export class BootError extends Error {
   }
 }
 
-export interface JustJSBoot {
+export interface JustWebBoot {
   boot(config: BootConfig): Promise<void>
 }
 
 // A single registered strategy: which concern it serves, under what
 // strategy name, and the factory a provider's spi/index.ts self-registers
-// to build a real JustJSAspect on demand.
+// to build a real JustWebAspect on demand.
 export interface AspectProviderSpec {
   readonly concern: string
   readonly strategy: string
   readonly factory: (config?: any) => unknown
 }
 
-export interface JustJSProviderRegistry {
+export interface JustWebProviderRegistry {
   register(spec: AspectProviderSpec): void
   get(concern: string, strategy: string): AspectProviderSpec | undefined
   resolve(concern: string, strategy: string): AspectProviderSpec | null
@@ -106,8 +106,8 @@ export interface JustJSProviderRegistry {
 // exports it as, instead of the concrete JustJS class (core_not_exported_directly,
 // scm/config/arch/policy/rules/interface.toml). Everything boot() builds
 // (ADR-0002 D4) is undefined until boot() has actually run.
-export interface JustJSInstance extends JustJSBoot {
-  readonly providers: JustJSProviderRegistry
+export interface JustWebInstance extends JustWebBoot {
+  readonly providers: JustWebProviderRegistry
   clearProviders(): void
   readonly apiAdapter: ApiAdapter | undefined
   readonly componentRegistry: ComponentRegistry | undefined

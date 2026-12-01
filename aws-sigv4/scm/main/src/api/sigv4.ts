@@ -1,7 +1,7 @@
 // Shared AWS credential shape - any package making a real SigV4-signed
 // AWS request needs exactly these two fields (access key ID + secret
-// access key). Extracted here (justjs#145/ADR-0018) so @justjs/cloud-
-// connect and @justjs/ai-assist both depend on one canonical definition
+// access key). Extracted here (justjs#145/ADR-0018) so @justweb/cloud-
+// connect and @justweb/ai-assist both depend on one canonical definition
 // instead of two independently-defined, potentially-drifting copies.
 export interface AwsCredentialsConfig {
   readonly accessKeyId: string;

@@ -33,9 +33,9 @@ function fixture(files: Record<string, string>, check: (root: string) => void): 
   try {
     const contents: Record<string, string> = {
       ".github/workflows/ci.yml": ci(),
-      "scm/examples/one/justjs.config.toml": config(),
-      "scm/examples/two/justjs.config.toml": config(),
-      "scm/examples/plain/justjs.config.toml": "[security]\nstrategy = \"noop\"\n",
+      "scm/examples/one/justweb.config.toml": config(),
+      "scm/examples/two/justweb.config.toml": config(),
+      "scm/examples/plain/justweb.config.toml": "[security]\nstrategy = \"noop\"\n",
       "README.md": "# Project\n\nSee [the guide](docs/guide.md).\n",
       "docs/guide.md": "Uses justw 0.1.2, Rust 1.99.1 and Bun 1.4.2.\n",
       ...files,
@@ -99,13 +99,13 @@ test("history files keep old versions but their links are still checked", () => 
 })
 
 test("examples that disagree on the generator pin are reported", () => {
-  fixture({ "scm/examples/two/justjs.config.toml": config("0.1.1") }, (root) =>
+  fixture({ "scm/examples/two/justweb.config.toml": config("0.1.1") }, (root) =>
     expect(checkDocs(root).some((e) => e.startsWith("examples disagree on the generator pin"))).toBe(true))
 })
 
 test("a half-declared pin is reported", () => {
-  fixture({ "scm/examples/two/justjs.config.toml": '[justweb]\ngenerator_version = "0.1.2"\n' }, (root) =>
-    expect(checkDocs(root)).toContain("scm/examples/two/justjs.config.toml: generator_version and a 40-character generator_revision are both required"))
+  fixture({ "scm/examples/two/justweb.config.toml": '[justweb]\ngenerator_version = "0.1.2"\n' }, (root) =>
+    expect(checkDocs(root)).toContain("scm/examples/two/justweb.config.toml: generator_version and a 40-character generator_revision are both required"))
 })
 
 test("CI building the generator from a different commit than the examples pin is reported", () => {

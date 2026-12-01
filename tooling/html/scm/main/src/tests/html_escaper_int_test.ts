@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import { createHtmlEscaper, escapeHtml } from "../saf/index.js"
 
 test.each(["core", "bun"])("%s escapes HTML characters, preserving Unicode and empty input", (strategy) => {
@@ -11,7 +11,7 @@ test.each(["core", "bun"])("%s escapes HTML characters, preserving Unicode and e
 })
 
 test("HTML escaping switches by strategy name", () => {
-  justjs.providers.register({ concern: "htmlEscaper", strategy: "fixture", factory: () => ({ escape: (text: string) => `escaped:${text}` }) })
+  justweb.providers.register({ concern: "htmlEscaper", strategy: "fixture", factory: () => ({ escape: (text: string) => `escaped:${text}` }) })
   expect(escapeHtml("input", "fixture")).toBe("escaped:input")
   expect(() => createHtmlEscaper("missing")).toThrow('Unknown HTML escaper strategy "missing"')
 })

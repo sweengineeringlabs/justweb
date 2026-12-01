@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/aop-security",
+  "name": "@justweb/aop-security",
   "version": "0.1.0",
   "description": "JustJS security concern — token refresh, auth headers, route guards",
   "type": "module",
@@ -19,8 +19,8 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0",
-    "@justjs/transport": "*"
+    "@justweb/application": "^0.1.0",
+    "@justweb/transport": "*"
   },
   "devDependencies": {
     "typescript": "^5.5.0"

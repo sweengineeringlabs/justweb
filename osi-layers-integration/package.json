@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/osi-layers-integration",
+  "name": "@justweb/osi-layers-integration",
   "version": "0.1.0",
   "private": true,
   "description": "OSI layers integration tests — real implementations working together",
@@ -9,10 +9,10 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@justjs/network": "*",
-    "@justjs/transport": "*",
-    "@justjs/application": "*",
-    "@justjs/data": "*",
+    "@justweb/network": "*",
+    "@justweb/transport": "*",
+    "@justweb/application": "*",
+    "@justweb/data": "*",
     "@types/node": "^20.10.0",
     "@types/bun": "^1.4.2",
     "typescript": "^5.5.0",

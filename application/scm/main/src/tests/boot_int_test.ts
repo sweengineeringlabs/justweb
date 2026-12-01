@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll } from "bun:test"
 import { createHash } from "node:crypto"
 import { GlobalRegistrator } from "@happy-dom/global-registrator"
-import { createFeatureStore, createUIEventBus } from "@justjs/data"
-import { configureTransportProxy } from "@justjs/network"
+import { createFeatureStore, createUIEventBus } from "@justweb/data"
+import { configureTransportProxy } from "@justweb/network"
 import { BootError, type BootConfig } from "../api/api_boot.js"
 import type { ErrorBoundary } from "../api/error_boundary.js"
-import { JustJS } from "../core/boot.js"
+import { JustWeb } from "../core/boot.js"
 import type { DomAddressMap } from "../api/dom-address.js"
 import type { Component } from "../api/api_component.js"
 import { DefaultComponentRegistry } from "../core/registry/component_registry.js"
@@ -20,7 +20,7 @@ const TEST_JUSTWEB_CONTRACT = {
   artifactSchema: 1 as const,
 }
 
-function bootWithGeneratedFixture(justjs: JustJS, config: Partial<BootConfig>): Promise<void> {
+function bootWithGeneratedFixture(justweb: JustWeb, config: Partial<BootConfig>): Promise<void> {
   const map = config.domAddressMap ?? { elements: {} }
   const artifacts = [
     { path: "public/dom-address-map.json", sha256: createHash("sha256").update(JSON.stringify(map, null, 2)).digest("hex") },
@@ -33,7 +33,7 @@ function bootWithGeneratedFixture(justjs: JustJS, config: Partial<BootConfig>): 
       { path: "src/routes.gen.ts", sha256: "0".repeat(64) },
     )
   }
-  return justjs.boot({
+  return justweb.boot({
     ...config,
     justwebContract: config.justwebContract ?? TEST_JUSTWEB_CONTRACT,
     justwebManifest: config.justwebManifest ?? {
@@ -50,10 +50,10 @@ function bootWithGeneratedFixture(justjs: JustJS, config: Partial<BootConfig>): 
 // (provider registration) passes and the test actually exercises the AC2/AC3
 // behavior its name claims, rather than short-circuiting on a missing/
 // unregistered strategy.
-function registerTestStrategy(justjs: JustJS, ...concerns: string[]): void {
-  justjs.clearProviders()
+function registerTestStrategy(justweb: JustWeb, ...concerns: string[]): void {
+  justweb.clearProviders()
   for (const concern of concerns) {
-    justjs.providers.register({ concern, strategy: "test-strategy", factory: () => ({ weave: () => {}, context: () => undefined }) })
+    justweb.providers.register({ concern, strategy: "test-strategy", factory: () => ({ weave: () => {}, context: () => undefined }) })
   }
 }
 
@@ -70,13 +70,13 @@ describe("Boot-time Validation — 4 ACs", () => {
         domAddressMap: DDAS(["x-root", "x-dashboard", "x-account"]),
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).resolves.toBeUndefined()
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).resolves.toBeUndefined()
     })
 
     it("test_boot_fails_route_in_aspect_on_not_found", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -94,7 +94,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).code).toBe("ASPECT_ROUTE_NOT_FOUND")
@@ -102,8 +102,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_fails_route_in_aspect_except_not_found", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "observability")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "observability")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -121,7 +121,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).code).toBe("ASPECT_ROUTE_NOT_FOUND")
@@ -129,8 +129,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_suggests_nearest_route_on_typo", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -148,7 +148,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).nearest).toBe("/dashboard")
@@ -158,8 +158,8 @@ describe("Boot-time Validation — 4 ACs", () => {
 
   describe("AC 3: Components exist in .on()/.except()", () => {
     it("test_boot_fails_component_in_aspect_on_not_found", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -177,7 +177,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).code).toBe("ASPECT_COMPONENT_NOT_FOUND")
@@ -185,8 +185,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_fails_component_in_aspect_except_not_found", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "observability")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "observability")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -204,7 +204,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).code).toBe("ASPECT_COMPONENT_NOT_FOUND")
@@ -212,8 +212,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_suggests_nearest_component_on_typo", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security")
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -231,7 +231,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).nearest).toBe("x-dashboard")
@@ -241,13 +241,13 @@ describe("Boot-time Validation — 4 ACs", () => {
 
   describe("AC 4: DDAS entries exist for all components", () => {
     it("validates component addresses before creating aspects", async () => {
-      const justjs = JustJS.getInstance()
+      const justweb = JustWeb.getInstance()
       let created = false
-      justjs.providers.register({
+      justweb.providers.register({
         concern: "address-validation", strategy: "test",
         factory: () => { created = true; return { weave() {} } },
       })
-      await expect(bootWithGeneratedFixture(justjs, {
+      await expect(bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-other"]),
@@ -272,8 +272,8 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).resolves.toBeUndefined()
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).resolves.toBeUndefined()
     })
 
     it("test_boot_fails_missing_ddas_entry", async () => {
@@ -291,8 +291,8 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).rejects.toThrow(BootError)
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).rejects.toThrow(BootError)
     })
 
     it("test_boot_fails_without_ddas_when_components_registered", async () => {
@@ -305,8 +305,8 @@ describe("Boot-time Validation — 4 ACs", () => {
         // domAddressMap omitted - now required when components exist
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).rejects.toThrow(BootError)
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).rejects.toThrow(BootError)
     })
 
     it("test_boot_rejects_domaddressmap_missing_elements_with_a_clear_error", async () => {
@@ -319,8 +319,8 @@ describe("Boot-time Validation — 4 ACs", () => {
         domAddressMap: { "x-root": ["main"] } as unknown as DomAddressMap,
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).rejects.toThrow(/elements/)
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).rejects.toThrow(/elements/)
     })
 
     it("test_boot_rejects_a_domaddressmap_with_no_tag_field_on_any_element", async () => {
@@ -334,17 +334,17 @@ describe("Boot-time Validation — 4 ACs", () => {
         domAddressMap: { elements: { "app:home:x-root:root": { component: "root" } } },
       }
 
-      const justjs = JustJS.getInstance()
-      await expect(bootWithGeneratedFixture(justjs, config)).rejects.toMatchObject({ code: "MISSING_DDAS_ENTRY" })
+      const justweb = JustWeb.getInstance()
+      await expect(bootWithGeneratedFixture(justweb, config)).rejects.toMatchObject({ code: "MISSING_DDAS_ENTRY" })
     })
   })
 
   describe("AC 1: Providers registered in JustJS.providers", () => {
     it("test_boot_succeeds_with_registered_providers", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      justjs.providers.register({ concern: "security", strategy: "oauth", factory: () => ({ weave: () => {}, context: () => undefined }) })
-      justjs.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({ weave: () => {}, context: () => undefined }) })
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      justweb.providers.register({ concern: "security", strategy: "oauth", factory: () => ({ weave: () => {}, context: () => undefined }) })
+      justweb.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({ weave: () => {}, context: () => undefined }) })
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -359,13 +359,13 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await expect(bootWithGeneratedFixture(justjs, config)).resolves.toBeUndefined()
+      await expect(bootWithGeneratedFixture(justweb, config)).resolves.toBeUndefined()
     })
 
     it("test_boot_fails_unregistered_provider", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      justjs.providers.register({ concern: "security", strategy: "oauth", factory: () => ({}) })
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      justweb.providers.register({ concern: "security", strategy: "oauth", factory: () => ({}) })
       // datadog not registered
 
       const config: BootConfig = {
@@ -380,14 +380,14 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await expect(bootWithGeneratedFixture(justjs, config)).rejects.toThrow(BootError)
+      await expect(bootWithGeneratedFixture(justweb, config)).rejects.toThrow(BootError)
     })
 
     it("test_boot_suggests_nearest_provider_on_typo", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      justjs.providers.register({ concern: "security", strategy: "oauth", factory: () => ({}) })
-      justjs.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({}) })
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      justweb.providers.register({ concern: "security", strategy: "oauth", factory: () => ({}) })
+      justweb.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({}) })
 
       const config: BootConfig = {
         routes: ["/", "/dashboard"],
@@ -402,7 +402,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         expect((error as BootError).nearest).toBe("oauth")
@@ -412,10 +412,10 @@ describe("Boot-time Validation — 4 ACs", () => {
 
   describe("Combined AC validation", () => {
     it("test_boot_all_4_acs_pass_together", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      justjs.providers.register({ concern: "security", strategy: "oauth", factory: () => ({ weave: () => {}, context: () => undefined }) })
-      justjs.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({ weave: () => {}, context: () => undefined }) })
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      justweb.providers.register({ concern: "security", strategy: "oauth", factory: () => ({ weave: () => {}, context: () => undefined }) })
+      justweb.providers.register({ concern: "observability", strategy: "datadog", factory: () => ({ weave: () => {}, context: () => undefined }) })
 
       const config: BootConfig = {
         routes: ["/", "/dashboard", "/account"],
@@ -437,12 +437,12 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await expect(bootWithGeneratedFixture(justjs, config)).resolves.toBeUndefined()
+      await expect(bootWithGeneratedFixture(justweb, config)).resolves.toBeUndefined()
     })
 
     it("test_boot_with_complex_aspect_routing", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security", "observability")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security", "observability")
 
       const config: BootConfig = {
         routes: ["/", "/public", "/admin", "/admin/users"],
@@ -474,14 +474,14 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await expect(bootWithGeneratedFixture(justjs, config)).resolves.toBeUndefined()
+      await expect(bootWithGeneratedFixture(justweb, config)).resolves.toBeUndefined()
     })
   })
 
   describe("Error messages", () => {
     it("test_boot_error_includes_all_context", async () => {
-      const justjs = JustJS.getInstance()
-      registerTestStrategy(justjs, "security")
+      const justweb = JustWeb.getInstance()
+      registerTestStrategy(justweb, "security")
 
       const config: BootConfig = {
         routes: ["/home", "/checkout", "/dashboard"],
@@ -500,7 +500,7 @@ describe("Boot-time Validation — 4 ACs", () => {
       }
 
       try {
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
         expect.unreachable("Should have thrown")
       } catch (error) {
         const e = error as BootError
@@ -515,11 +515,11 @@ describe("Boot-time Validation — 4 ACs", () => {
 
   describe("boot() resolves and weaves declared aspects", () => {
     it("test_boot_calls_weave_on_every_declared_aspect_after_validation_passes", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const wovenTargets: unknown[] = []
-      justjs.providers.register({
+      justweb.providers.register({
         concern: "security",
         strategy: "recording",
         factory: () => ({
@@ -546,7 +546,7 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
       expect(wovenTargets).toHaveLength(1)
       expect(wovenTargets[0]).toEqual({
@@ -557,11 +557,11 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_passes_declared_aspect_config_to_the_strategy_factory", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const receivedConfigs: unknown[] = []
-      justjs.providers.register({
+      justweb.providers.register({
         concern: "aiAssist",
         strategy: "anthropic",
         factory: (config?: unknown) => {
@@ -584,18 +584,18 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
       expect(receivedConfigs).toHaveLength(1)
       expect(receivedConfigs[0]).toEqual({ apiKey: "sk-ant-test" })
     })
 
     it("test_boot_calls_strategy_factory_with_undefined_when_no_config_declared", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const receivedConfigs: unknown[] = []
-      justjs.providers.register({
+      justweb.providers.register({
         concern: "security",
         strategy: "recording",
         factory: (config?: unknown) => {
@@ -618,18 +618,18 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
       expect(receivedConfigs).toHaveLength(1)
       expect(receivedConfigs[0]).toBeUndefined()
     })
 
     it("test_boot_never_calls_weave_when_no_aspects_declared", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       let weaveCalled = false
-      justjs.providers.register({
+      justweb.providers.register({
         concern: "security",
         strategy: "recording",
         factory: () => ({
@@ -648,7 +648,7 @@ describe("Boot-time Validation — 4 ACs", () => {
         domAddressMap: DDAS(["x-root"]),
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
       expect(weaveCalled).toBe(false)
     })
@@ -666,8 +666,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     }
 
     it("test_boot_builds_a_real_component_registry_from_a_lazy_map", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const config: BootConfig = {
         routes: ["/"],
@@ -678,42 +678,42 @@ describe("Boot-time Validation — 4 ACs", () => {
         },
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
-      expect(justjs.componentRegistry).toBeDefined()
-      const component = await justjs.componentRegistry!.get("x-widget")
+      expect(justweb.componentRegistry).toBeDefined()
+      const component = await justweb.componentRegistry!.get("x-widget")
       expect(component.name).toBe("x-widget")
     })
 
     it("test_boot_leaves_component_registry_undefined_when_none_supplied", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const config: BootConfig = {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
       }
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
-      expect(justjs.componentRegistry).toBeUndefined()
+      expect(justweb.componentRegistry).toBeUndefined()
     })
 
     it("test_boot_always_builds_a_real_lifecycle_and_router", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const config: BootConfig = {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
       }
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
-      expect(justjs.lifecycle).toBeDefined()
-      expect(typeof justjs.lifecycle!.run).toBe("function")
-      expect(justjs.router).toBeDefined()
-      expect(typeof justjs.router!.navigate).toBe("function")
+      expect(justweb.lifecycle).toBeDefined()
+      expect(typeof justweb.lifecycle!.run).toBe("function")
+      expect(justweb.router).toBeDefined()
+      expect(typeof justweb.router!.navigate).toBe("function")
     })
 
     it("test_boot_defaults_api_adapter_to_a_real_working_default", async () => {
@@ -746,18 +746,18 @@ describe("Boot-time Validation — 4 ACs", () => {
 
       try {
         configureTransportProxy(`http://localhost:${server.port}/proxy`)
-        const justjs = JustJS.getInstance()
-        justjs.clearProviders()
+        const justweb = JustWeb.getInstance()
+        justweb.clearProviders()
 
         const config: BootConfig = {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
       }
-        await bootWithGeneratedFixture(justjs, config)
+        await bootWithGeneratedFixture(justweb, config)
 
-        expect(justjs.apiAdapter).toBeDefined()
-        const result = await justjs.apiAdapter!.get<{ pong: boolean }>(`http://localhost:${server.port}/ping`)
+        expect(justweb.apiAdapter).toBeDefined()
+        const result = await justweb.apiAdapter!.get<{ pong: boolean }>(`http://localhost:${server.port}/ping`)
         expect(result.data.pong).toBe(true)
       } finally {
         server.stop()
@@ -765,8 +765,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_boot_uses_a_caller_supplied_api_adapter_instead_of_the_default", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const customApiAdapter = {
         get: async () => ({ status: 200, data: "custom", headers: {} }),
@@ -781,9 +781,9 @@ describe("Boot-time Validation — 4 ACs", () => {
         domAddressMap: DDAS(["x-root"]),
         apiAdapter: customApiAdapter,
       }
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
-      expect(justjs.apiAdapter).toBe(customApiAdapter)
+      expect(justweb.apiAdapter).toBe(customApiAdapter)
     })
   })
 
@@ -797,8 +797,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_a_real_navigate_call_reaches_a_component_that_reads_and_dispatches_against_a_shared_store", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const store = createFeatureStore<{ count: number }, { type: "INCREMENT" }>(
         { count: 0 },
@@ -834,8 +834,8 @@ describe("Boot-time Validation — 4 ACs", () => {
         eventBus,
       }
 
-      await bootWithGeneratedFixture(justjs, config)
-      await justjs.router!.navigate("/counter")
+      await bootWithGeneratedFixture(justweb, config)
+      await justweb.router!.navigate("/counter")
 
       expect(rendered).toEqual([{ count: 1 }])
       expect(store.state.value.count).toBe(1)
@@ -853,8 +853,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("test_a_real_navigate_call_survives_a_component_error_when_an_error_boundary_is_configured", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
 
       const component: Component = {
         name: "dashboard",
@@ -884,19 +884,19 @@ describe("Boot-time Validation — 4 ACs", () => {
         errorBoundary,
       }
 
-      await bootWithGeneratedFixture(justjs, config)
+      await bootWithGeneratedFixture(justweb, config)
 
       // Without the boundary this would reject and fail the test - proves
       // the failure is genuinely contained, not just theoretically possible.
-      await expect(justjs.router!.navigate("/dashboard")).resolves.toBeUndefined()
+      await expect(justweb.router!.navigate("/dashboard")).resolves.toBeUndefined()
       expect(caught).toHaveLength(1)
       expect((caught[0] as Error).message).toBe("dashboard render boom")
     })
 
     it("requires the app pin to match the generated manifest exactly", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      await expect(bootWithGeneratedFixture(justjs, {
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      await expect(bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
@@ -905,8 +905,8 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("rejects artifacts generated from a modified JustWeb checkout", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
       const manifest = {
         format: "justweb-artifact-manifest" as const,
         formatVersion: 1 as const,
@@ -919,7 +919,7 @@ describe("Boot-time Validation — 4 ACs", () => {
           { path: "src/routes.gen.ts", sha256: "0".repeat(64) },
         ],
       }
-      await expect(bootWithGeneratedFixture(justjs, {
+      await expect(bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
@@ -928,9 +928,9 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("turns malformed contract metadata into an actionable BootError", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      await expect(bootWithGeneratedFixture(justjs, {
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      await expect(bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
@@ -939,40 +939,40 @@ describe("Boot-time Validation — 4 ACs", () => {
     })
 
     it("clears an existing runtime when a reconfiguration fails contract validation", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
-      await bootWithGeneratedFixture(justjs, {
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
+      await bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
         apiAdapter: { fetch: async () => ({}) } as any,
       })
-      expect(justjs.router).toBeDefined()
+      expect(justweb.router).toBeDefined()
 
-      await expect(bootWithGeneratedFixture(justjs, {
+      await expect(bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
         justwebManifest: {} as BootConfig["justwebManifest"],
       })).rejects.toMatchObject({ code: "INVALID_JUSTWEB_MANIFEST" })
-      expect(justjs.router).toBeUndefined()
-      expect(justjs.lifecycle).toBeUndefined()
-      expect(justjs.componentRegistry).toBeUndefined()
+      expect(justweb.router).toBeUndefined()
+      expect(justweb.lifecycle).toBeUndefined()
+      expect(justweb.componentRegistry).toBeUndefined()
     })
 
     it("rejects post-boot registration of a tag outside the JustWeb contract", async () => {
-      const justjs = JustJS.getInstance()
-      justjs.clearProviders()
+      const justweb = JustWeb.getInstance()
+      justweb.clearProviders()
       const registry = new DefaultComponentRegistry()
       registry.register("x-root", () => ({ name: "root", render() {} }))
-      await bootWithGeneratedFixture(justjs, {
+      await bootWithGeneratedFixture(justweb, {
         routes: ["/"],
         registry: { "x-root": { path: "/", component: "Root" } },
         domAddressMap: DDAS(["x-root"]),
         componentRegistry: registry,
         apiAdapter: { fetch: async () => ({}) } as any,
       })
-      expect(() => (justjs.componentRegistry as any).register("x-forged", () => ({ name: "forged", render() {} })))
+      expect(() => (justweb.componentRegistry as any).register("x-forged", () => ({ name: "forged", render() {} })))
         .toThrow(/not declared by the JustWeb dom-address-map/)
       expect(() => registry.register("x-root", () => ({ name: "replacement", render() {} })))
         .toThrow(/sealed after JustWeb contract validation/)

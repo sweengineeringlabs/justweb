@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/platform-desktop",
+  "name": "@justweb/platform-desktop",
   "version": "0.1.0",
   "description": "JustJS desktop platform adapter — blocked: justweb#43",
   "type": "module",
@@ -15,7 +15,7 @@
     "test": "echo 'no tests yet - stub package with zero implementation, blocked on justweb#43' && exit 0"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0"
+    "@justweb/application": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0"

@@ -1,4 +1,4 @@
-import type { FeatureStore, UIEventBus } from "@justjs/data"
+import type { FeatureStore, UIEventBus } from "@justweb/data"
 
 export interface ComponentProps {
   readonly [key: string]: unknown

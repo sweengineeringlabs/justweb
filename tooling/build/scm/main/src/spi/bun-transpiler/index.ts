@@ -1,4 +1,4 @@
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import type { ImportScanner } from "../../api/import-scanner.js"
 
 export class BunTranspiler implements ImportScanner {
@@ -19,4 +19,4 @@ export class BunTranspiler implements ImportScanner {
   }
 }
 
-justjs.providers.register({ concern: "importScanner", strategy: "bun", factory: () => new BunTranspiler() })
+justweb.providers.register({ concern: "importScanner", strategy: "bun", factory: () => new BunTranspiler() })

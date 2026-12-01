@@ -13,7 +13,7 @@ export { CacheError } from "../api/cache_adapter.js"
 
 import type { ApiAdapter } from "../api/api_adapter.js"
 import type { CacheAdapter } from "../api/cache_adapter.js"
-import type { FetchAdapter } from "@justjs/network"
+import type { FetchAdapter } from "@justweb/network"
 import { DefaultApiAdapter } from "../core/api_adapter.js"
 import { DefaultCacheAdapter } from "../core/cache_adapter.js"
 

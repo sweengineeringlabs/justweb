@@ -1,11 +1,11 @@
 // Preloaded before any test file's own imports run (see bunfig.toml's
 // [test].preload) - necessary because some modules (e.g.
-// core/socials_credentials.ts, via @justjs/provider-connect's
+// core/socials_credentials.ts, via @justweb/provider-connect's
 // component-view dependency) define classes with `extends HTMLElement`
 // at their own module top level. A class-extends clause evaluates the
 // moment that module is loaded, not when the class is later
 // instantiated - unlike a same-file happy-dom shim placed between two
-// import statements (@justjs/comms-connect's own int test's DOMParser
+// import statements (@justweb/comms-connect's own int test's DOMParser
 // shim), which only works because DOMParser there is referenced inside
 // a function body, never at module-evaluation time. Real browsers/
 // WebViews always have these globals; only this headless `bun test`

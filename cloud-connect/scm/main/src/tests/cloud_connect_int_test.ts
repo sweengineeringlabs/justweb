@@ -1,7 +1,7 @@
 import { describe, it, expect } from "bun:test";
 import { Window } from "happy-dom";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 
 // core/aws_provider.ts's listInstances() uses the browser's native
 // global DOMParser to parse EC2's real XML response - real in any
@@ -36,7 +36,7 @@ const ALL_STRATEGIES = ["digitalocean", "netlify", "vercel", "heroku", "azure", 
 const ALL_DASHBOARD_ANALYTICS_STRATEGIES = ["testcloud"];
 const ALL_PROVISIONING_STRATEGIES = ["aws"];
 
-// Constructor-injected fake ApiAdapter, matching @justjs/ai-assist's own
+// Constructor-injected fake ApiAdapter, matching @justweb/ai-assist's own
 // test harness exactly - zero real network calls in this suite. Also
 // queues real post()/put() calls (Netlify's/Vercel's/Heroku's deploy
 // flows all need them), tracking method+body alongside url/options so
@@ -611,7 +611,7 @@ describe("AwsCloudProvisioningProvider (EC2, justjs#144)", () => {
 describe("AwsCloudProvisioningProvider (SSM redeploy, ADR-0019)", () => {
   // SSM's real content-type is application/x-amz-json-1.1, not
   // application/json - confirmed live against real AWS this session,
-  // which is what caught a real bug: @justjs/transport's ApiAdapter
+  // which is what caught a real bug: @justweb/transport's ApiAdapter
   // only JSON-parses a body when content-type contains
   // "application/json", so a real SSM response body arrives as an
   // unparsed STRING, not an object like CloudWatch/EC2's own JSON
@@ -1121,7 +1121,7 @@ describe("cloud-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("cloudConnect", strategy);
+      const resolved = justweb.providers.resolve("cloudConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("cloudConnect");
       expect(resolved!.strategy).toBe(strategy);
@@ -1131,7 +1131,7 @@ describe("cloud-connect SPI self-registration", () => {
   it("test_every_dashboard_analytics_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_DASHBOARD_ANALYTICS_STRATEGIES) {
-      const resolved = justjs.providers.resolve("dashboardAnalytics", strategy);
+      const resolved = justweb.providers.resolve("dashboardAnalytics", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("dashboardAnalytics");
       expect(resolved!.strategy).toBe(strategy);
@@ -1141,7 +1141,7 @@ describe("cloud-connect SPI self-registration", () => {
   it("test_every_provisioning_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_PROVISIONING_STRATEGIES) {
-      const resolved = justjs.providers.resolve("cloudProvisioning", strategy);
+      const resolved = justweb.providers.resolve("cloudProvisioning", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("cloudProvisioning");
       expect(resolved!.strategy).toBe(strategy);

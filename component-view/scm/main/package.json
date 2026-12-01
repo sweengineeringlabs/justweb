@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/component-view",
+  "name": "@justweb/component-view",
   "version": "0.1.0",
   "description": "Reusable, stateless Web Components (Shadow DOM view primitives) - badge, nav-header, status-line, prompt-field, grid, toggle, form, list, image-attach, image-picker. No dependency on any provider or app-specific concept.",
   "type": "module",

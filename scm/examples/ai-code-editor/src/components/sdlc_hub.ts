@@ -1,4 +1,4 @@
-import type { FeatureStore } from "@justjs/data";
+import type { FeatureStore } from "@justweb/data";
 import type { AppState, AppAction } from "../core/state.js";
 import { getAiAssistProvider } from "../core/ai_assist.js";
 import { navigateTo } from "../core/navigation.js";
@@ -68,10 +68,10 @@ import {
 } from "../core/pm_credentials.js";
 import { connectLinear, connectAsana, connectTrello, connectJira, beginJiraConnect } from "../core/pm_connect.js";
 import type { PmResource } from "../core/pm_connect.js";
-import "@justjs/component-view";
-import type { BadgeView, GridView, NavHeaderView, FormField } from "@justjs/component-view";
-import "@justjs/provider-connect";
-import type { ProviderCatalogItem, ProviderConnectorControl } from "@justjs/provider-connect";
+import "@justweb/component-view";
+import type { BadgeView, GridView, NavHeaderView, FormField } from "@justweb/component-view";
+import "@justweb/provider-connect";
+import type { ProviderCatalogItem, ProviderConnectorControl } from "@justweb/provider-connect";
 import "./cli_terminal.js";
 import type { CliTerminalControl } from "./cli_terminal.js";
 import "./doc_generator_control.js";
@@ -135,10 +135,10 @@ interface SdlcFunction {
   // the diagram). "cloud-providers": a real, recognizable catalog of
   // actual cloud providers (AWS, Azure, Google Cloud, etc. - see
   // CLOUD_PROVIDER_CATALOG), each with a real connect screen
-  // (@justjs/cloud-connect) - a real token/credential pair, sent
+  // (@justweb/cloud-connect) - a real token/credential pair, sent
   // directly to that provider, same security posture as the Anthropic
   // key. "scm-connect": the source-control equivalent
-  // (@justjs/scm-connect) - GitHub/GitLab/Bitbucket, see
+  // (@justweb/scm-connect) - GitHub/GitLab/Bitbucket, see
   // SCM_PROVIDER_CATALOG, same connect-screen shape as "cloud-providers"
   // minus AWS's two-field/signing special case (all 3 SCM providers are
   // single-bearer-token). "presentation-generate": a real
@@ -151,7 +151,7 @@ interface SdlcFunction {
   // shell (this app is browser-only, no backend to shell out to). Same
   // single-real-function shape as "cloud-providers"/"scm-connect".
   // "pm-connect": the project-management equivalent
-  // (@justjs/pm-connect) - Linear/Asana/Trello/Jira, see
+  // (@justweb/pm-connect) - Linear/Asana/Trello/Jira, see
   // PM_PROVIDER_CATALOG - the one action shared across *two* different
   // stages (Requirement's "Specs"/"User Stories" and Planning's new
   // "Project Boards"), same one-real-capability-many-entries shape
@@ -319,7 +319,7 @@ const SCM_CONNECTORS: Record<string, (token: string) => Promise<ScmResource[]>> 
   bitbucket: connectBitbucket,
 };
 
-// <control-provider-connector> (@justjs/provider-connect) covers this
+// <control-provider-connector> (@justweb/provider-connect) covers this
 // exact "provider grid -> single bearer-token form -> resource list"
 // shape with zero extension needed for GitLab/Bitbucket.
 // ScmResource{id,name,status} already matches ListItem's shape exactly
@@ -390,7 +390,7 @@ const PM_CONNECTORS: Record<string, (token: string) => Promise<PmResource[]>> = 
 };
 
 // <control-provider-connector>'s real oauthRedirect support
-// (@justjs/provider-connect) covers Jira's real OAuth 2.0 redirect flow
+// (@justweb/provider-connect) covers Jira's real OAuth 2.0 redirect flow
 // directly - the form still collects Jira's own OAuth app Client
 // ID/Secret (pre-filled via FormField.defaultValue), but submitting them
 // navigates the real browser to Atlassian's consent screen instead of
@@ -523,13 +523,13 @@ function handlePmDisconnect(providerId: string): void {
 // generated doc covers both. Development's CLI is also real (not a
 // stub) - a real terminal against this app's own virtual filesystem
 // (renderCliTerminal() below). Development's Repository is also real
-// (not a stub) - a real connect screen (@justjs/scm-connect) for
+// (not a stub) - a real connect screen (@justweb/scm-connect) for
 // GitHub/GitLab/Bitbucket (renderScmProviders() below). Deployment's
-// Cloud is also real - a real connect screen (@justjs/cloud-connect)
+// Cloud is also real - a real connect screen (@justweb/cloud-connect)
 // for actual cloud providers (renderCloudProviders() below).
 // Requirement's Specs/User Stories and Planning's Project Boards are
 // also real (not stubs) - all 3 open the same real connect screen
-// (@justjs/pm-connect) for Linear/Asana/Trello/Jira
+// (@justweb/pm-connect) for Linear/Asana/Trello/Jira
 // (renderPmProviders() below), the same one-real-capability-shared-
 // across-multiple-entries shape Design's Architecture/Wireframes
 // already established, just spanning two different stages instead of

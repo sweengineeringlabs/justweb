@@ -19,7 +19,7 @@ See `docs/adr/ADR-0001-ui-domain-layer.md` and the full decision in `sweengineer
 - **Data** — platform-agnostic state (FeatureStore, signals, UIEventBus)
 
 ### Aspects (cross-cutting, woven via SPI)
-Security, Observability, i18n, Feature Flags, Analytics, Theming, and custom `JustJSAspect` plugins.
+Security, Observability, i18n, Feature Flags, Analytics, Theming, and custom `JustWebAspect` plugins.
 
 ### SPI pattern
 `JustJS.boot()` declares aspects by **strategy name** — never by importing an implementation. Providers self-register. Swap strategy name → nothing else changes.
@@ -31,11 +31,11 @@ Every route and component tag in `.on([])` / `.except([])` is validated against 
 
 ```
 packages/
-  core/     — @justjs/core    — domain contracts (interfaces only, zero deps)
-  browser/  — @justjs/browser — browser runtime (all four layers + aspects)
-  native/   — @justjs/native  — iOS/Android adapter (stub, blocked on justweb#43)
-  mobile/   — @justjs/mobile  — mobile adapter (stub, blocked on justweb#43)
-  desktop/  — @justjs/desktop — desktop adapter (stub, blocked on justweb#43)
+  core/     — @justweb/core    — domain contracts (interfaces only, zero deps)
+  browser/  — @justweb/browser — browser runtime (all four layers + aspects)
+  native/   — @justweb/native  — iOS/Android adapter (stub, blocked on justweb#43)
+  mobile/   — @justweb/mobile  — mobile adapter (stub, blocked on justweb#43)
+  desktop/  — @justweb/desktop — desktop adapter (stub, blocked on justweb#43)
 docs/adr/   — architecture decisions
 ```
 
@@ -58,7 +58,7 @@ bun run check:docs   # doc links and pinned versions (mweb, Rust, Bun, CLI ref)
 ```
 
 ## Key invariants
-- `@justjs/core` has zero runtime dependencies — interfaces only
-- Consumers import from `@justjs/core` or `@justjs/browser` SAF surface only — never from `core/` or `api/` directly
+- `@justweb/core` has zero runtime dependencies — interfaces only
+- Consumers import from `@justweb/core` or `@justweb/browser` SAF surface only — never from `core/` or `api/` directly
 - `JustJS.boot()` never imports an aspect implementation — SPI only
 - Boot-time validation runs before any layer initialises — app never starts in invalid state

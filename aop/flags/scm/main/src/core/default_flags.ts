@@ -1,8 +1,8 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
 import type { FlagsProviderConfig } from "../api/api_provider.js"
 import { NoopFlagsContext } from "../api/api_provider.js"
 
-class DefaultFlagsAspect implements JustJSAspect {
+class DefaultFlagsAspect implements JustWebAspect {
   readonly concern = "flags" as const
   readonly strategy = "noop" as const
 

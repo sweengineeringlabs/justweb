@@ -45,7 +45,7 @@ function bytesToBase64(bytes: Uint8Array): string {
 
 // Mirrors transport-proxy.rs's ProxyRequest.bodyEncoding contract: a
 // string body travels as utf8; Uint8Array/ArrayBuffer (the real, tested
-// binary case -- e.g. @justjs/cloud-connect's Heroku tarball PUT) is
+// binary case -- e.g. @justweb/cloud-connect's Heroku tarball PUT) is
 // base64-encoded so it survives the JSON envelope unchanged. FormData/Blob
 // are not yet supported by transport-proxy -- a real, disclosed gap.
 function encodeBody(body: FetchRequest["body"]): Pick<ProxyRequestBody, "body" | "bodyEncoding"> {

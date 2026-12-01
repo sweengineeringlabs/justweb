@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CloudConnectProvider, CloudResource, BearerTokenConfig } from "../api/provider.js";
 import { CloudConnectProviderError } from "../api/provider.js";
 
@@ -56,7 +56,7 @@ export class DefaultCloudConnectProvider implements CloudConnectProvider {
       });
     } catch (error) {
       // TransportError path (network-level failure, no HTTP response at
-      // all) - mirrors @justjs/ai-assist's own postToAnthropic() pattern.
+      // all) - mirrors @justweb/ai-assist's own postToAnthropic() pattern.
       throw new CloudConnectProviderError(
         "NETWORK_ERROR",
         `${this.descriptor.name}: network request failed - check your connection (no backend proxy, this calls ${new URL(url).host} directly).`

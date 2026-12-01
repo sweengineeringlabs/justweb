@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CommsConnectProvider, CommsResource, CommsMessage, BearerTokenConfig } from "../api/provider.js";
 import { CommsConnectProviderError } from "../api/provider.js";
 
@@ -31,7 +31,7 @@ interface SlackChatPostMessageResponse {
 // (DefaultCommsConnectProvider's approach) would treat this as success.
 // connect() always inspects the real `ok` field instead. Mirrors AWS's/
 // Bitbucket's/GetCallerIdentity's own asymmetry precedent in
-// @justjs/cloud-connect / @justjs/scm-connect - a real provider quirk,
+// @justweb/cloud-connect / @justweb/scm-connect - a real provider quirk,
 // not a design inconsistency.
 export class SlackCommsConnectProvider implements CommsConnectProvider {
   readonly concern = "commsConnect" as const;

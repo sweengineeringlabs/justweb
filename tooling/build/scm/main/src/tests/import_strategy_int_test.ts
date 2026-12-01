@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test"
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import { createImportScanner, extractImportsFromCode, generateBundleResult } from "../saf/index.js"
 
 test("import scanning uses the selected strategy through bundle validation", () => {
-  justjs.providers.register({ concern: "importScanner", strategy: "fixture", factory: () => ({ scan: () => ["fixture-package"] }) })
+  justweb.providers.register({ concern: "importScanner", strategy: "fixture", factory: () => ({ scan: () => ["fixture-package"] }) })
   expect(extractImportsFromCode("opaque input", "fixture")).toEqual(["fixture-package"])
   expect(generateBundleResult("opaque input", { imports: { "fixture-package": "/fixture.js" } }, "fixture").importsUsed).toEqual(["fixture-package"])
   expect(() => createImportScanner("missing")).toThrow('Unknown import scanner strategy "missing"')

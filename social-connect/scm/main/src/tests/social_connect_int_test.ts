@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { DefaultSocialConnectProvider } from "../core/default_social_connect_provider.js";
 import { BlueskySocialConnectProvider } from "../core/bluesky_provider.js";
 import { RedditSocialConnectProvider } from "../core/reddit_provider.js";
@@ -13,8 +13,8 @@ import { DashboardAnalyticsProviderError } from "../api/analytics.js";
 const ALL_STRATEGIES = ["mastodon", "bluesky", "reddit", "testsocial"];
 const ALL_DASHBOARD_ANALYTICS_STRATEGIES = ["testsocial"];
 
-// Constructor-injected fake ApiAdapter, matching @justjs/ai-assist's/
-// @justjs/cloud-connect's/@justjs/scm-connect's/@justjs/comms-connect's
+// Constructor-injected fake ApiAdapter, matching @justweb/ai-assist's/
+// @justweb/cloud-connect's/@justweb/scm-connect's/@justweb/comms-connect's
 // own test harnesses - zero real network calls in this suite. Unlike
 // those, this one also queues real post() calls (Bluesky's
 // createSession, Reddit's token exchange both need it), tracking method
@@ -313,7 +313,7 @@ describe("social-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("socialConnect", strategy);
+      const resolved = justweb.providers.resolve("socialConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("socialConnect");
       expect(resolved!.strategy).toBe(strategy);
@@ -323,7 +323,7 @@ describe("social-connect SPI self-registration", () => {
   it("test_every_dashboard_analytics_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_DASHBOARD_ANALYTICS_STRATEGIES) {
-      const resolved = justjs.providers.resolve("dashboardAnalytics", strategy);
+      const resolved = justweb.providers.resolve("dashboardAnalytics", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("dashboardAnalytics");
       expect(resolved!.strategy).toBe(strategy);

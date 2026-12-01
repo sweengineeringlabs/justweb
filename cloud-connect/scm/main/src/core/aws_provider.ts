@@ -1,7 +1,7 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CloudConnectProvider, CloudResource, AwsCredentialsConfig } from "../api/provider.js";
 import { CloudConnectProviderError } from "../api/provider.js";
-import { signAwsRequest } from "@justjs/aws-sigv4";
+import { signAwsRequest } from "@justweb/aws-sigv4";
 
 const REGION = "us-east-1";
 
@@ -95,7 +95,7 @@ export class AwsCloudConnectProvider implements CloudConnectProvider {
   // EC2's classic Query API does not honor Accept: application/json
   // (confirmed live: always returns XML regardless of the Accept header
   // sent), so this parses the real XML response via DOMParser rather
-  // than assuming JSON - @justjs/transport's ApiAdapter already returns
+  // than assuming JSON - @justweb/transport's ApiAdapter already returns
   // the raw body string as `data` for any non-JSON content-type.
   async listInstances(): Promise<CloudResource[]> {
     const query = "Action=DescribeInstances&Version=2016-11-15";

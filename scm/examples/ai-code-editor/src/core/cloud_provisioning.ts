@@ -1,9 +1,9 @@
-// Thin app-local adapter over @justjs/cloud-connect's new
+// Thin app-local adapter over @justweb/cloud-connect's new
 // "cloudProvisioning" concern (CloudWatch alarms - the pilot service for
 // the connect->configure->deploy->monitor workflow), same role
 // core/cloud_connect.ts plays for "cloudConnect".
-import { createCloudProvisioningProvider } from "@justjs/cloud-connect";
-import type { CloudWatchAlarmConfig, CloudWatchAlarmState, CloudWatchMetricDatapoint } from "@justjs/cloud-connect";
+import { createCloudProvisioningProvider } from "@justweb/cloud-connect";
+import type { CloudWatchAlarmConfig, CloudWatchAlarmState, CloudWatchMetricDatapoint } from "@justweb/cloud-connect";
 
 export type { CloudWatchAlarmConfig, CloudWatchAlarmState, CloudWatchMetricDatapoint };
 

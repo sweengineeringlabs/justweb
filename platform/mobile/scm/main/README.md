@@ -1,4 +1,4 @@
-# @justjs/platform-mobile
+# @justweb/platform-mobile
 
 Mobile platform adapter for JustJS — defaults to `../justscript_runtime`'s
 (repo: `js-runtime`) native Android shell, not Capacitor or React Native
@@ -6,7 +6,7 @@ Mobile platform adapter for JustJS — defaults to `../justscript_runtime`'s
 
 ## Why this default
 
-Plain `@justjs/browser` component output is shell-agnostic by design — it
+Plain `@justweb/browser` component output is shell-agnostic by design — it
 runs inside any WebView, including a native app's own embedded one. `js-runtime`
 already has a real, hardware-verified Android shell (`scm/android-shell/` in
 that repo) that loads a `justc`-compiled JS bundle into a system WebView,
@@ -59,10 +59,10 @@ will match) — not a separate, "get to it eventually" follow-up.
 ## Usage
 
 ```typescript
-import { createJsRuntimeShellAdapter, createMobileBridge } from "@justjs/platform-mobile"
-import { justjs } from "@justjs/application"
+import { createJsRuntimeShellAdapter, createMobileBridge } from "@justweb/platform-mobile"
+import { justweb } from "@justweb/application"
 
-await justjs.boot({
+await justweb.boot({
   runtimeAdapter: createJsRuntimeShellAdapter(),
   // ...
 })
@@ -81,7 +81,7 @@ Verified end-to-end on a real Samsung SM-A055F over wireless `adb`: a real
 justweb-generated component — `button_component.gen.ts` from justweb's own
 `webschema` test fixtures, copied verbatim, not hand-written — compiles via
 `justc build --target js --bundle --format iife`, mounts through
-`@justjs/application`'s actual `boot()` → `adaptCustomElementRegistry` →
+`@justweb/application`'s actual `boot()` → `adaptCustomElementRegistry` →
 `DefaultRouter.navigate()` → `DefaultLifecycle` pipeline (not bypassed the
 way `android-shell`'s original hand-written `homeComponent` had to be), and
 renders correctly inside `android-shell`'s live WebView with
@@ -107,9 +107,9 @@ the body's reference to that parameter intact — a silent
 argument. Three call sites in this package's dependency chain hit it and
 were rewritten to resolve the default inside the function body instead of
 in the parameter list (functionally identical, just compiler-portable):
-`MountStep`'s `runtimeAdapter` (`@justjs/application`),
+`MountStep`'s `runtimeAdapter` (`@justweb/application`),
 `JsRuntimeShellBridge`'s `dispatch()`/`echo()` `args`/`positional`/`flags`
-(this package), and `DefaultCacheAdapter.set()`'s `ttl` (`@justjs/transport`).
+(this package), and `DefaultCacheAdapter.set()`'s `ttl` (`@justweb/transport`).
 The `justc` bug itself is unfixed upstream — worth filing against
 `justscript_compiler` with the minimal repro if it hasn't been already.
 
@@ -185,7 +185,7 @@ Found before any test code was written: `adaptCustomElementRegistry`'s
 ADR-0004's re-render mechanism depends entirely on a component reading
 fresh state off `ctx.store` itself — so no `customElements`-registered
 component (the only kind justweb codegen produces) ever had a real path to
-receive a `FeatureStore` change, even though `@justjs/application`'s own
+receive a `FeatureStore` change, even though `@justweb/application`'s own
 unit tests already proved the mechanism works for hand-written
 plain-object `Component`s. Fixed in `component_registry_adapter.ts`:
 `render()` now forwards `dataContext` as a plain `dataContext` property —
@@ -200,7 +200,7 @@ made well after initial mount produces an observable DOM change on a real
 `customElements`-registered element in `android-shell`'s live WebView,
 through the real `DefaultRouter` subscription → `rerender()` path — a
 minimal hand-written probe element (deliberately not a justweb codegen
-artifact, since this route tests `@justjs/application`'s own plumbing, not
+artifact, since this route tests `@justweb/application`'s own plumbing, not
 codegen fidelity — the same distinction its unit tests already draw)
 showed `count: 0` → `count: 1` → `count: 2` → `count: 3` across
 successive dispatches, confirmed via `chromiumctl-cli eval`.
@@ -217,7 +217,7 @@ Getting this onto real hardware surfaced four more distinct, reproducible
 - **justscript_compiler#15** — an aliased import from an external
   (`node_modules`) package (`import { x as y }`) loses the alias binding
   during bundling; the inlined declaration keeps its original name while
-  call sites still reference the never-bound alias. `@justjs/data`'s
+  call sites still reference the never-bound alias. `@justweb/data`'s
   `signal.ts` no longer aliases `@preact/signals-core`'s `signal` export.
 - **justscript_compiler#16** — more fundamental than #15: an external
   package imported *through* a local/workspace package (rather than
@@ -226,7 +226,7 @@ Getting this onto real hardware surfaced four more distinct, reproducible
   it to the name the intermediate package's code calls. This is why
   `js-runtime/main/features/mobile-bridge/tests/fixtures/app/src/app.ts`
   uses a small hand-written object satisfying the `FeatureStore` interface
-  instead of `@justjs/data`'s real
+  instead of `@justweb/data`'s real
   `createFeatureStore()` — it only imports the *type*, never the runtime
   path.
 - **Unnamed, not yet minimally isolated** — the `dataContext`-forwarding
@@ -264,10 +264,10 @@ hardware with the reverted code and `justc` 0.3.5:
   directly to `registry.register()` again, and an inline
   `element.dataContext = dataContext` assignment again — no named-function
   extraction needed
-- `@justjs/data`'s `signal.ts` aliases `@preact/signals-core`'s `signal`
+- `@justweb/data`'s `signal.ts` aliases `@preact/signals-core`'s `signal`
   export again (`signal as preactSignal`)
 - `js-runtime/main/features/mobile-bridge/tests/fixtures/app/src/app.ts`
-  uses `@justjs/data`'s real `createFeatureStore()` again (not the
+  uses `@justweb/data`'s real `createFeatureStore()` again (not the
   hand-written stand-in), and
   `StoreProbeElement`'s `dataContext` setter uses a real chained
   `ctx?.store?.state.value.count` again (not the ternary workaround)
@@ -275,7 +275,7 @@ hardware with the reverted code and `justc` 0.3.5:
 Full re-verification with all of the above reverted: real component mount,
 CSS (`background-color: rgb(0, 123, 255)`, `padding-top: 8px`), state
 setters (`disabled`/`aria-busy` attributes), a real synthesized click
-producing a real `NotificationRecord`, and the real `@justjs/data`
+producing a real `NotificationRecord`, and the real `@justweb/data`
 `FeatureStore` driving `count: 0` → `count: 1` through a genuine
 `@preact/signals-core`-backed re-render — all still correct.
 
@@ -315,7 +315,7 @@ Both commands wired as on-demand globals (`window.__triggerBiometricAuth`,
   `Exif\0\0`) — a genuine, valid JPEG with EXIF metadata, not just a
   non-empty string.
 
-Both of `@justjs/platform-mobile`'s six real bridge commands
+Both of `@justweb/platform-mobile`'s six real bridge commands
 (`echo`/`notify`/`biometricAuth`/`contacts`/`camera`/`health`) now have at
 least one real-hardware-verified representative from each class of
 behavior this package can drive: no-UI (`notify`), native system dialog

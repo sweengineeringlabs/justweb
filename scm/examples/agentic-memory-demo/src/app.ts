@@ -1,29 +1,29 @@
 // One composition root, compiled unmodified for two targets: `vite build`
 // (a real browser) and `justc build --bundle --format iife` (js-runtime's
 // Android generator) - same pattern scm/examples/cross-target-demo
-// already proved. Demonstrates @justjs/memory's pluggable "dummy"
+// already proved. Demonstrates @justweb/memory's pluggable "dummy"
 // provider across three real views sharing one FeatureStore and one
 // MemoryProvider instance (src/core/memory.ts): a chat surface that
 // recalls prior memories, a dashboard for humans to inspect/edit/delete
 // them, and an agent-curation view that consolidates/forgets on demand
 // with its reasoning visible.
 
-import { justjs, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justjs/application";
+import { justweb, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justweb/application";
 import { JUSTWEB_MANIFEST } from "./justweb-manifest.gen.js";
 import domAddressMapJson from "../public/dom-address-map.json";
 import routesGenJson from "../public/routes.gen.json";
 import { stampMounts } from "./mounts.gen.js";
-import { createFeatureStore } from "@justjs/data";
+import { createFeatureStore } from "@justweb/data";
 // justjs#91 (fixed): every aop-* package's saf/index.ts now imports its
 // own spi/index.js for the self-registration side effect, same pattern
-// @justjs/memory already used - a bare import is genuinely enough.
-import "@justjs/aop-security";
-import "@justjs/aop-observability";
-import "@justjs/aop-flags";
-import "@justjs/aop-analytics";
-import "@justjs/aop-theming";
-import "@justjs/aop-i18n";
-import "@justjs/memory";
+// @justweb/memory already used - a bare import is genuinely enough.
+import "@justweb/aop-security";
+import "@justweb/aop-observability";
+import "@justweb/aop-flags";
+import "@justweb/aop-analytics";
+import "@justweb/aop-theming";
+import "@justweb/aop-i18n";
+import "@justweb/memory";
 import "./components/chat.js";
 import "./components/dashboard.js";
 import "./components/curation.js";
@@ -252,7 +252,7 @@ function setupSettingsPanel(): void {
 async function main(): Promise<void> {
   try {
     stampMounts();
-    await justjs.boot({
+    await justweb.boot({
       justwebContract: {
         generatorVersion: SUPPORTED_JUSTWEB_GENERATOR_VERSION,
         generatorRevision: SUPPORTED_JUSTWEB_GENERATOR_REVISION,
@@ -284,7 +284,7 @@ async function main(): Promise<void> {
     });
 
     for (const route of ROUTES) {
-      await justjs.router!.navigate(route);
+      await justweb.router!.navigate(route);
     }
     showRoute("/chat");
 

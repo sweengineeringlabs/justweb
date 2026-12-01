@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "bun:test"
 import { GlobalRegistrator }      from "@happy-dom/global-registrator"
-import { justjs }                 from "@justjs/application"
+import { justweb }                 from "@justweb/application"
 import { TokensThemingProvider }  from "../core/tokens_theming.js"
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 10))
@@ -176,7 +176,7 @@ describe("TokensThemingContext tokensUrl loading", () => {
 describe("theming SPI self-registration of the tokens strategy", () => {
   it("test_tokens_provider_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js")
-    const resolved = justjs.providers.resolve("theming", "tokens")
+    const resolved = justweb.providers.resolve("theming", "tokens")
     expect(resolved).not.toBeNull()
     expect(resolved!.concern).toBe("theming")
     expect(resolved!.strategy).toBe("tokens")

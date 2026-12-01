@@ -173,7 +173,7 @@ sequenceDiagram
     Boot->>SPI: resolve(concern, strategy)
     SPI-->>Boot: AspectProvider
     Boot->>SPI: provider.create(config)
-    SPI-->>Boot: JustJSAspect
+    SPI-->>Boot: JustWebAspect
     Boot->>Boot: aspect.weave(target)
   end
 
@@ -338,12 +338,12 @@ project does not use whatever versions happen to be installed: it **pins** them,
 sequenceDiagram
     actor Dev as Developer
     participant CLI as justjs CLI
-    participant Cfg as justjs.config.toml
+    participant Cfg as justweb.config.toml
     participant GH as GitHub release of the tool
-    participant Cache as ~/.justjs/toolchains
+    participant Cache as ~/.jweb/toolchains
     participant Justw as mweb (cached)
 
-    Dev->>CLI: justjs toolchain install
+    Dev->>CLI: jweb toolchain install
     CLI->>Cfg: read [justweb] generator_version + generator_revision
     CLI->>Cache: valid binary and receipt already cached?
     alt not cached, or digest differs
@@ -353,7 +353,7 @@ sequenceDiagram
         CLI->>CLI: SHA-256 must equal the manifest's
         CLI->>Cache: store binary + receipt atomically
     end
-    Dev->>CLI: justjs generate
+    Dev->>CLI: jweb generate
     CLI->>Cache: path of the verified mweb (never one from PATH)
     CLI->>Justw: mweb generate app (once per workspace member)
 ```
@@ -362,9 +362,9 @@ What is pinned, and where:
 
 | Pin | Value | Declared in | Enforced by |
 |---|---|---|---|
-| `mweb` version and source commit | `0.10.2` @ `58142a595393f3975a54f096f85a0812ca8ebb42` | `[justweb] generator_version` / `generator_revision` in each example's `justjs.config.toml` | `bun run check:docs`: all examples agree, CI builds the generator from that very commit, docs state the same |
-| `csslense`, `browsectl` | optional `[csslense]` / `[browsectl]` sections, same `version` + `revision` form | `justjs.config.toml` | the CLI; not used by the examples here |
-| `justjs` CLI | built from source in CI at `sweengineeringlabs/justweb-dev` commit `ae31e7638a735039c3aa2a184fe06198b5ad94ea` | `.github/workflows/ci.yml` (`ref:`) | `bun run check:docs`: docs that name a `justweb-dev` commit match it |
+| `mweb` version and source commit | `0.10.2` @ `58142a595393f3975a54f096f85a0812ca8ebb42` | `[justweb] generator_version` / `generator_revision` in each example's `justweb.config.toml` | `bun run check:docs`: all examples agree, CI builds the generator from that very commit, docs state the same |
+| `csslense`, `browsectl` | optional `[csslense]` / `[browsectl]` sections, same `version` + `revision` form | `justweb.config.toml` | the CLI; not used by the examples here |
+| `justjs` CLI | built from source in CI at `sweengineeringlabs/justweb-dev` commit `e007f4b0b8d9e52b6845bab8a20c1a55597e18d5` | `.github/workflows/ci.yml` (`ref:`) | `bun run check:docs`: docs that name a `justweb-dev` commit match it |
 | Rust (to build the CLI and the generator) | `1.99.1` | `dtolnay/rust-toolchain@1.99.1` in `ci.yml` | `bun run check:docs` |
 | Bun | `1.4.2` | `packageManager` and `bun-version` in `ci.yml` | CI verifies `bun --version`; `bun run check:docs` |
 
@@ -411,7 +411,7 @@ Interfaces are organised by the workspace they belong to. Each workspace's `api/
 | `Route`, `RouteMatch`, `Router` | `api/router.ts` |
 | `ComponentRegistry` | `api/router.ts` |
 | `InteractionProxy`, `InteractionEvent` | `api/router.ts` |
-| `JustJSAspect`, `AspectProvider`, `AspectRegistry` | `api/api_aspect.ts` |
+| `JustWebAspect`, `AspectProvider`, `AspectRegistry` | `api/api_aspect.ts` |
 | `AspectTarget`, `AspectConfig`, `AspectDeclaration` | `api/api_aspect.ts` |
 | `BootConfig`, `BootError` | `api/api_boot.ts` |
 | `RoutesManifest`, `RegistryManifest`, `ImportMap` | `api/api_boot.ts` |

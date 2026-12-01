@@ -9,7 +9,7 @@ for (const app of ["hello-justjs", "cross-target-demo", "agentic-memory-demo", "
     ["toolchain", "install"], ["toolchain", "install"], ["toolchain", "list"],
     ["generate"], ["check"], ["typecheck"], ["build"],
   ]) {
-    const child = Bun.spawn(["justjs", ...args], { cwd, stdout: "inherit", stderr: "inherit" });
+    const child = Bun.spawn(["jweb", ...args], { cwd, stdout: "inherit", stderr: "inherit" });
     const label = `${app}: justjs ${args.join(" ")}`;
     if (await child.exited !== 0) {
       failures.push(label);

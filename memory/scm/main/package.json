@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/memory",
+  "name": "@justweb/memory",
   "version": "0.1.0",
   "description": "Pluggable LLM memory storage/retrieval/curation SPI - unified record shape for episodic/structured/semantic memory, dummy in-memory/localStorage provider by default.",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0"
+    "@justweb/application": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0"

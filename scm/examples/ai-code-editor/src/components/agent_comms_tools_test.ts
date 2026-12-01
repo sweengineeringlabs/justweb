@@ -1,7 +1,7 @@
 import { describe, it, expect } from "bun:test";
 // HTMLElement/customElements are shimmed globally via bunfig.toml's
 // [test].preload (test-dom-shim.ts) - core/socials_credentials.ts
-// imports @justjs/provider-connect, whose component-view dependency
+// imports @justweb/provider-connect, whose component-view dependency
 // defines classes with `extends HTMLElement` at module top level, which
 // must exist before that module is even loaded, not just before it's used.
 import { executeAgentCommsTool } from "./agent_comms_tools.js";

@@ -69,7 +69,7 @@ describe("DefaultFetchAdapter (justjs#155 Task 1: routed through edge-bootstrap 
 
   it("test_fetch_encodes_a_binary_uint8array_body_as_base64_in_the_proxy_envelope", async () => {
     // Regression test for a real gap: a binary body (e.g. a gzipped
-    // tarball PUT to a presigned upload URL, @justjs/cloud-connect's
+    // tarball PUT to a presigned upload URL, @justweb/cloud-connect's
     // Heroku deploy) must survive the proxy's JSON envelope intact.
     // Routing through transport-proxy means the bytes can no longer
     // travel as a raw fetch() BodyInit -- they must be base64-encoded

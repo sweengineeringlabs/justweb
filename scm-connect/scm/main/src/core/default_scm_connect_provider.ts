@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { ScmConnectProvider, ScmResource, BearerTokenConfig } from "../api/provider.js";
 import { ScmConnectProviderError } from "../api/provider.js";
 
@@ -19,7 +19,7 @@ export interface ScmProviderDescriptor {
 // configured instance of - both are genuinely the same one-call pattern
 // (paste a token, send as `Authorization: Bearer`, parse a known JSON
 // shape). Bitbucket is not - see core/bitbucket_provider.ts. Mirrors
-// @justjs/cloud-connect's DefaultCloudConnectProvider exactly (same
+// @justweb/cloud-connect's DefaultCloudConnectProvider exactly (same
 // concern shape, different concern).
 export class DefaultScmConnectProvider implements ScmConnectProvider {
   readonly concern = "scmConnect" as const;

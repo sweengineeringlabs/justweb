@@ -10,8 +10,8 @@
 // Deps are injectable (DI-fakes convention) so this can be tested
 // against a fake catalog/fetch without needing a live "testpm" catalog
 // entry. Real callers use the default (no args).
-import { createPmDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justjs/pm-connect";
-import type { DashboardAnalyticsSnapshot } from "@justjs/pm-connect";
+import { createPmDashboardAnalyticsProvider, DashboardAnalyticsProviderError } from "@justweb/pm-connect";
+import type { DashboardAnalyticsSnapshot } from "@justweb/pm-connect";
 import { getStoredPmToken } from "./pm_credentials.js";
 import { PM_PROVIDER_CATALOG, isPmProviderConnected } from "./pm_catalog.js";
 import type { PmProvider } from "./pm_catalog.js";

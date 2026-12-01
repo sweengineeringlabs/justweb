@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { CommsConnectProvider, CommsResource, BearerTokenConfig } from "../api/provider.js";
 import { CommsConnectProviderError } from "../api/provider.js";
 
@@ -25,8 +25,8 @@ export interface CommsProviderDescriptor {
 // pattern (send a token in a real Authorization header, parse a known
 // JSON shape, a real HTTP status distinguishes success from failure).
 // Slack is not - see core/slack_provider.ts. Mirrors
-// @justjs/cloud-connect's DefaultCloudConnectProvider /
-// @justjs/scm-connect's DefaultScmConnectProvider exactly (same concern
+// @justweb/cloud-connect's DefaultCloudConnectProvider /
+// @justweb/scm-connect's DefaultScmConnectProvider exactly (same concern
 // shape, different concern).
 export class DefaultCommsConnectProvider implements CommsConnectProvider {
   readonly concern = "commsConnect" as const;

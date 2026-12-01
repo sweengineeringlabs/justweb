@@ -1,4 +1,4 @@
-import type { AspectProvider, JustJSAspect } from "@justjs/application"
+import type { AspectProvider, JustWebAspect } from "@justweb/application"
 
 export interface Principal {
   userId: string
@@ -21,7 +21,7 @@ export interface SecurityProviderConfig {
   tokenStorageKey?: string
 }
 
-export interface SecurityAspect extends JustJSAspect {
+export interface SecurityAspect extends JustWebAspect {
   readonly concern: "security"
   context(): UISecurityContext
 }

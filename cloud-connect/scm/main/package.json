@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/cloud-connect",
+  "name": "@justweb/cloud-connect",
   "version": "0.1.0",
   "description": "Pluggable cloud-provider connection SPI - real direct-from-browser account connections (DigitalOcean, Netlify, Vercel, Heroku, Azure, Google Cloud, AWS via real SigV4 signing).",
   "type": "module",
@@ -19,10 +19,10 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0",
-    "@justjs/aws-sigv4": "^0.1.0",
-    "@justjs/network": "^0.1.0",
-    "@justjs/transport": "^0.1.0"
+    "@justweb/application": "^0.1.0",
+    "@justweb/aws-sigv4": "^0.1.0",
+    "@justweb/network": "^0.1.0",
+    "@justweb/transport": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0",

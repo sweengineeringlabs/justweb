@@ -4,7 +4,7 @@ export interface AspectTarget {
   components?: readonly string[]
 }
 
-export interface JustJSAspect {
+export interface JustWebAspect {
   readonly concern: string
   readonly strategy: string
   weave(target: AspectTarget): void
@@ -14,5 +14,5 @@ export interface JustJSAspect {
 export interface AspectProvider<Config = unknown> {
   readonly concern: string
   readonly strategy: string
-  factory(config?: Config): JustJSAspect
+  factory(config?: Config): JustWebAspect
 }

@@ -15,22 +15,22 @@
 // DOM insertion happens in component_registry_adapter.ts's render(),
 // which is plain DOM API calls with no platform dependency at all.
 
-import { justjs, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justjs/application";
+import { justweb, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justweb/application";
 import { JUSTWEB_MANIFEST } from "./justweb-manifest.gen.js";
 import domAddressMapJson from "../public/dom-address-map.json";
 import routesGenJson from "../public/routes.gen.json";
 import { stampMounts } from "./mounts.gen.js";
-import { createFeatureStore } from "@justjs/data";
-import { configureTransportProxy } from "@justjs/network";
+import { createFeatureStore } from "@justweb/data";
+import { configureTransportProxy } from "@justweb/network";
 // justjs#91 (fixed): every aop-* package's saf/index.ts now imports its
 // own spi/index.js for the self-registration side effect - a bare
 // import is genuinely enough, no manual register() workaround needed.
-import "@justjs/aop-security";
-import "@justjs/aop-observability";
-import "@justjs/aop-flags";
-import "@justjs/aop-analytics";
-import "@justjs/aop-theming";
-import "@justjs/aop-i18n";
+import "@justweb/aop-security";
+import "@justweb/aop-observability";
+import "@justweb/aop-flags";
+import "@justweb/aop-analytics";
+import "@justweb/aop-theming";
+import "@justweb/aop-i18n";
 import "./components/counter.js";
 import "./components/fetch-demo.js";
 import "./components/login.js";
@@ -67,7 +67,7 @@ async function main(): Promise<void> {
     // absolute endpoint through the same meta tag.
     const proxyUrl = document.querySelector<HTMLMetaElement>('meta[name="transport-proxy"]')?.content;
     configureTransportProxy(proxyUrl || "/api/demo-user");
-    await justjs.boot({
+    await justweb.boot({
       justwebContract: {
         generatorVersion: SUPPORTED_JUSTWEB_GENERATOR_VERSION,
         generatorRevision: SUPPORTED_JUSTWEB_GENERATOR_REVISION,
@@ -101,7 +101,7 @@ async function main(): Promise<void> {
     // triggers MountStep/RenderStep to resolve the data-ddas-id
     // placeholder and insert the component into it.
     for (const route of ROUTES) {
-      await justjs.router!.navigate(route);
+      await justweb.router!.navigate(route);
     }
     showRoute("/counter");
 

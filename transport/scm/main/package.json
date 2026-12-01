@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/transport",
+  "name": "@justweb/transport",
   "version": "0.1.0",
   "description": "JustJS transport layer — API adapters, caching, request handling",
   "type": "module",
@@ -15,7 +15,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/network": "^0.1.0"
+    "@justweb/network": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

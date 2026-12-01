@@ -297,7 +297,7 @@ assert(
 );
 
 // 1b-pm. Requirement/Planning proof - a real project-management
-// connector (@justjs/pm-connect) shared across two stages, same
+// connector (@justweb/pm-connect) shared across two stages, same
 // one-real-capability-many-entries shape Design's Architecture/
 // Wireframes already established within a single stage. No credential
 // is set anywhere in this run, so this proves each real provider's own
@@ -1146,7 +1146,7 @@ const developmentLiveAfterCliSwitch = workspaceFunctionTiles();
 assert(developmentLiveAfterCliSwitch.length === 5, "Development's function list is real again after the keep-alive check");
 
 // Repository: a real, recognizable catalog (GitHub/GitLab/Bitbucket via
-// @justjs/scm-connect) - migrated onto <control-provider-connector>
+// @justweb/scm-connect) - migrated onto <control-provider-connector>
 // (justjs#124), so every lookup below traverses into its own Shadow
 // DOM (and, for the provider grid, the further-nested <view-grid>'s
 // own shadow root - a real 3-level nesting: workspace's light DOM ->
@@ -1253,7 +1253,7 @@ await sleep(20);
 // 1e. Communication proof - the 6th top-level tab (not nested inside
 // Workspace, its own real route/mount/nav button). Same real-connect
 // shape Deployment's Cloud/Development's Repository already proved,
-// via @justjs/comms-connect this time. No token is set anywhere in
+// via @justweb/comms-connect this time. No token is set anywhere in
 // this run, so this proves the real "paste a token first" error path,
 // not a live external network call.
 // control-comms-connector (justjs#120) owns its own Shadow DOM - every
@@ -1477,7 +1477,7 @@ await sleep(20);
 
 // 1f. Socials proof - the 7th top-level tab (not nested inside
 // Workspace, its own real route/mount/nav button), via
-// @justjs/social-connect. 3 real, connectable providers with 3
+// @justweb/social-connect. 3 real, connectable providers with 3
 // genuinely different auth shapes (Mastodon's single token, Bluesky's
 // 2-field identifier+App Password, Reddit's 2-field client
 // ID+secret), plus X/Twitter and LinkedIn shown honestly as not
@@ -1487,7 +1487,7 @@ await sleep(20);
 // not a live external network call.
 //
 // socials.ts is migrated onto <control-provider-connector>
-// (@justjs/provider-connect, justjs#101/justjs#102) - the grid/form/
+// (@justweb/provider-connect, justjs#101/justjs#102) - the grid/form/
 // status/list all live behind a second, nested layer of Shadow DOM
 // now: #mount-socials (light) -> <control-provider-connector>
 // (shadow) -> <view-grid>/<view-form>/<view-status-line>/
@@ -1663,7 +1663,7 @@ await sleep(20);
 
 // 1g. Cartoon Generator proof - the 8th top-level tab (not nested
 // inside Workspace, its own real route/mount/nav button), via
-// @justjs/image-connect. Architecturally different from every other
+// @justweb/image-connect. Architecturally different from every other
 // provider tab: the real action is "generate" (always billed), not
 // "connect and list resources" (always free) - connect() proofs use
 // the real no-credential-yet fast path like every other provider, but

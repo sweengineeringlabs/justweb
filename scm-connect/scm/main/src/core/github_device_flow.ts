@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import { ScmConnectProviderError } from "../api/provider.js";
 
 const DEVICE_CODE_URL = "https://github.com/login/device/code";
@@ -105,7 +105,7 @@ export async function requestGithubDeviceCode(
 // this stops scheduling further polls once aborted, but (a disclosed
 // limitation, matching this codebase's honesty bar elsewhere) cannot
 // cancel a request already in flight when abort fires, since
-// @justjs/transport's ApiAdapter has no cancellation passthrough; that
+// @justweb/transport's ApiAdapter has no cancellation passthrough; that
 // in-flight response is simply never awaited.
 //
 // `sleepFn` is injectable so tests can drive the loop without real

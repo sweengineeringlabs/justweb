@@ -1,6 +1,6 @@
 // Thin barrel - each real provider self-registers in its own file
-// (justjs.providers.register({concern: "commsConnect", strategy, ...})).
-// Mirrors @justjs/cloud-connect's / @justjs/scm-connect's spi/index.ts
+// (justweb.providers.register({concern: "commsConnect", strategy, ...})).
+// Mirrors @justweb/cloud-connect's / @justweb/scm-connect's spi/index.ts
 // exactly.
 import "./slack.js";
 import "./discord.js";

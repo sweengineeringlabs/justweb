@@ -1,4 +1,4 @@
-import type { FeatureStore } from "@justjs/data";
+import type { FeatureStore } from "@justweb/data";
 import type { AppState, AppAction } from "../core/state.js";
 import { getAiAssistProvider } from "../core/ai_assist.js";
 import { highlight } from "../core/highlight.js";
@@ -15,8 +15,8 @@ import {
   renamedPath,
 } from "../core/fs.js";
 import type { TreeNode } from "../core/fs.js";
-import "@justjs/component-view";
-import type { StatusLineView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { StatusLineView } from "@justweb/component-view";
 import { EditorBase } from "../features/editor/editor_component.gen.js";
 
 const LANGUAGES = [
@@ -75,7 +75,7 @@ interface PendingInputState {
 // core/highlight.ts, with a synced line-number gutter) plus a file-
 // explorer sidebar for the virtual multi-file project (core/fs.ts,
 // core/state.ts). Completions are button-triggered ("✨ Suggest"), not
-// live-as-you-type ghost text - @justjs/network's FetchAdapter has no
+// live-as-you-type ghost text - @justweb/network's FetchAdapter has no
 // streaming support anywhere in this codebase, so live-as-you-type would
 // mean a blocking API call on every pause in typing.
 //
@@ -220,7 +220,7 @@ export class EditorElement extends EditorBase {
 
   private syncFromStore(): void {
     // dataContext (ADR-0004) can be set on a freshly-constructed element
-    // before it's ever appended to the DOM (@justjs/application's own
+    // before it's ever appended to the DOM (@justweb/application's own
     // render adapter assigns it ahead of container.replaceChildren() -
     // component_registry_adapter.ts) - meaning this can run before
     // connectedCallback() ever binds this.textarea/etc.
@@ -309,7 +309,7 @@ export class EditorElement extends EditorBase {
     textarea.setSelectionRange(charIndex, charIndex + lineText.length);
     // Named intermediates, not inline parenthesized groups next to an
     // operator - justc (0.3.5, verified on real hardware in
-    // @justjs/memory's own source) has a confirmed bug silently dropping
+    // @justweb/memory's own source) has a confirmed bug silently dropping
     // parens in exactly that shape, corrupting evaluation order.
     const halfViewport = textarea.clientHeight / 2;
     const targetOffset = LINE_HEIGHT_PX * lineIndex;

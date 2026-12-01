@@ -37,7 +37,7 @@ export interface CommsSettings {
   // Slack-only in the UI (see components/communication.ts) - real
   // conversations.mark call when a Slack channel's message thread is
   // opened, moving the *bot's own* read cursor (a real, honest
-  // limitation - see @justjs/comms-connect's SlackCommsConnectProvider.markAsRead
+  // limitation - see @justweb/comms-connect's SlackCommsConnectProvider.markAsRead
   // doc comment).
   readonly autoRead: boolean;
   // Real client-side filter over each provider's own real archived

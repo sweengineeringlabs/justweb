@@ -38,7 +38,7 @@ export const SOCIAL_PROVIDER_CATALOG: readonly SocialProvider[] = [
   { id: "reddit", name: "Reddit", icon: "👽", color: "#FF4500", logo: redditLogo, kind: "clientcreds" },
   { id: "x", name: "X (Twitter)", icon: "✕", color: "#000000", logo: xLogo, kind: "unsupported" },
   { id: "linkedin", name: "LinkedIn", icon: "💼", color: "#0A66C2", kind: "unsupported" },
-  // Real, in-memory-only strategy (@justjs/social-connect's
+  // Real, in-memory-only strategy (@justweb/social-connect's
   // core/test_social_provider.ts) - never contacts a real backend. Exists
   // to make the Dashboard (justjs#137) testable without needing a real
   // Mastodon/Bluesky/Reddit account: any pasted token "connects" with

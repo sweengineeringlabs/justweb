@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.37.0 — 2026-12-01
+
+- **Breaking:** renamed all `@justjs/*` workspace packages to `@justweb/*` and renamed
+  the root workspace package to `justweb` (#176).
+- **Breaking:** renamed the public runtime entrypoint and types in `@justweb/application`
+  from `justjs` / `JustJS*` to `justweb` / `JustWeb*` (`justweb.boot(...)`,
+  `justweb.router`, `justweb.lifecycle`, `justweb.providers`, `JustWebBoot`,
+  `JustWebInstance`, `JustWebProviderRegistry`, `JustWebAspect`).
+- Migrated all example workspaces, `@justweb/vite` config codegen, `scm/vendor-external.sh`,
+  CI workflows, and documentation from `justjs` + `justjs.config.toml` to `jweb` `0.2.0`
+  (`e007f4b0b8d9e52b6845bab8a20c1a55597e18d5`) and `justweb.config.toml`.
+
 ## v0.36.0 — 2026-12-01
 
 - Updated framework generator contracts (`SUPPORTED_JUSTWEB_GENERATOR_VERSION` and

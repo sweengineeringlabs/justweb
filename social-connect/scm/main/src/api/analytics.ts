@@ -1,4 +1,4 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // A single labeled count (justjs#137's Dashboard Analytics ask - "3 DMs
 // for X", "1 like for Reddit", "1 inbox for LinkedIn", "3 posts from

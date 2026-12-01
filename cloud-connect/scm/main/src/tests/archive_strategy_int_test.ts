@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 import { createArchiveWriter } from "../saf/archive-writer.js";
 
 test("core archive produces readable gzip tar with nested UTF-8 files", async () => {
@@ -12,7 +12,7 @@ test("core archive produces readable gzip tar with nested UTF-8 files", async ()
 });
 
 test("archive implementation switches by strategy name", async () => {
-  justjs.providers.register({ concern: "archiveWriter", strategy: "fixture", factory: () => ({ write: async () => new Uint8Array([42]) }) });
+  justweb.providers.register({ concern: "archiveWriter", strategy: "fixture", factory: () => ({ write: async () => new Uint8Array([42]) }) });
   expect(await createArchiveWriter("fixture").write([])).toEqual(new Uint8Array([42]));
   expect(() => createArchiveWriter("missing")).toThrow('Unknown archive writer strategy "missing"');
 });

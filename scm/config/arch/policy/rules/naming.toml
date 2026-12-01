@@ -142,26 +142,26 @@ key = "package_name_scoped"
 objective = "Bind every workspace to the @justjs namespace so its identity is unambiguous to package managers and consumers."
 principles = ["screaming_architecture", "single_source_of_truth"]
 category = "naming"
-description = "package.json name must use the @justjs scope: @justjs/<workspace>"
+description = "package.json name must use the @justjs scope: @justweb/<workspace>"
 severity = "error"
 type = "json_key_matches"
 path = "package.json"
 json_path = "name"
-pattern = "^@justjs/"
-fix_hint = "Set the package name to `@justjs/<workspace-basename>` in package.json."
+pattern = "^@justweb/"
+fix_hint = "Set the package name to `@justweb/<workspace-basename>` in package.json."
 scope = ["package"]
 subcategory = "identity"
 
 [rules.naming.remediation]
 action = "manual"
-instruction = "Update `name` in package.json to `@justjs/<workspace-basename>`. Use the workspace directory basename as the package name (e.g. the `network` workspace → `@justjs/network`)."
+instruction = "Update `name` in package.json to `@justweb/<workspace-basename>`. Use the workspace directory basename as the package name (e.g. the `network` workspace → `@justweb/network`)."
 is_safe = false
 description = "Add @justjs scope to package name"
 
 llm_prompt = """
 1. Open `package.json` in the workspace.
 2. Check the `name` field.
-3. If it does not start with `@justjs/`, prefix it: `\"name\": \"@justjs/network\"`.
+3. If it does not start with `@justweb/`, prefix it: `\"name\": \"@justweb/network\"`.
 4. Use the workspace directory basename as the package leaf name.
 5. Update any internal cross-workspace imports that reference this package by name.
 """

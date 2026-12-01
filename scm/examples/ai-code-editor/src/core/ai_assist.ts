@@ -1,5 +1,5 @@
-import { createAiAssistProvider } from "@justjs/ai-assist";
-import type { AiAssistProvider } from "@justjs/ai-assist";
+import { createAiAssistProvider } from "@justweb/ai-assist";
+import type { AiAssistProvider } from "@justweb/ai-assist";
 
 const API_KEY_STORAGE_KEY = "justjs:ai-editor:api-key";
 
@@ -23,7 +23,7 @@ export function setStoredApiKey(key: string): void {
     }
   } catch {
     // Best-effort only, same graceful-degradation shape as theme.ts and
-    // @justjs/memory's DefaultMemoryProvider - a failed persist doesn't
+    // @justweb/memory's DefaultMemoryProvider - a failed persist doesn't
     // block using the key for the rest of this session.
   }
   cachedProvider = null;
@@ -36,7 +36,7 @@ export function setStoredApiKey(key: string): void {
 // boot()'s own weave loop, since that loop calls spec.factory() with
 // ZERO arguments and AnthropicAiAssistConfig.apiKey is required - this
 // app also never lists "aiAssist" in boot()'s `aspects` config for the
-// same reason (see app.ts). @justjs/ai-assist also registers a
+// same reason (see app.ts). @justweb/ai-assist also registers a
 // "bedrock" strategy (justjs#145/ADR-0018) - not wired up in this app
 // yet, tracked separately from this file's own scope.
 //

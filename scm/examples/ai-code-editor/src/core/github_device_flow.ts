@@ -1,15 +1,15 @@
-// Thin app-local adapter over @justjs/scm-connect's GitHub Device Flow
+// Thin app-local adapter over @justweb/scm-connect's GitHub Device Flow
 // functions - same role core/pm_connect.ts plays for Jira's OAuth
 // redirect flow, but this flow never navigates the browser at all (no
 // redirect URI exists in device flow, which is the whole reason it's
 // used here - a packaged Android WebView has no HTTP origin for a
 // redirect to land on, see README.md's Jira section for the problem
 // this sidesteps). The poll loop itself lives entirely in
-// @justjs/scm-connect (core/github_device_flow.ts) - this module only
+// @justweb/scm-connect (core/github_device_flow.ts) - this module only
 // supplies the one real, app-specific piece: the OAuth App Client ID.
-import { requestGithubDeviceCode, pollGithubDeviceToken } from "@justjs/scm-connect";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { requestGithubDeviceCode, pollGithubDeviceToken } from "@justweb/scm-connect";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 
 // Register a real GitHub OAuth App at github.com/settings/developers,
 // enable "Device Flow" in that app's settings, and paste its real

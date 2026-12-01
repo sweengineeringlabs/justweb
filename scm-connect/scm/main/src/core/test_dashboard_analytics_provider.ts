@@ -2,7 +2,7 @@ import type { DashboardAnalyticsProvider, DashboardAnalyticsSnapshot, AnalyticsP
 import { DashboardAnalyticsProviderError } from "../api/analytics.js";
 
 // Real, in-memory-only provider - never makes a network call, mirrors
-// @justjs/social-connect's own TestDashboardAnalyticsProvider exactly
+// @justweb/social-connect's own TestDashboardAnalyticsProvider exactly
 // (justjs#139, replicating justjs#137's proven pattern).
 //
 // Strategy is "testscm" - deliberately NOT "github"/"gitlab"/"bitbucket".

@@ -1,5 +1,5 @@
 // Thin barrel - each real provider self-registers in its own file
-// (justjs.providers.register({concern: "pmConnect", strategy, ...})).
+// (justweb.providers.register({concern: "pmConnect", strategy, ...})).
 // Mirrors every sibling *-connect package's spi/index.ts exactly.
 import "./linear.js";
 import "./asana.js";

@@ -1,8 +1,8 @@
-// Thin app-local adapter over @justjs/cloud-connect's "cloudProvisioning"
+// Thin app-local adapter over @justweb/cloud-connect's "cloudProvisioning"
 // concern's ECS method group (justjs#144/ADR-0017's ECS phase) - same
 // role core/ec2_provisioning.ts plays for EC2.
-import { createCloudProvisioningProvider } from "@justjs/cloud-connect";
-import type { EcsClusterState, EcsTaskDefinitionConfig, EcsTaskDefinitionState, EcsTaskState } from "@justjs/cloud-connect";
+import { createCloudProvisioningProvider } from "@justweb/cloud-connect";
+import type { EcsClusterState, EcsTaskDefinitionConfig, EcsTaskDefinitionState, EcsTaskState } from "@justweb/cloud-connect";
 
 export type { EcsClusterState, EcsTaskDefinitionConfig, EcsTaskDefinitionState, EcsTaskState };
 

@@ -25,8 +25,8 @@
 // not exercise. See src/tests/sigv4_test.ts for the permanent
 // regression tests.
 //
-// Extracted from @justjs/cloud-connect (justjs#145/ADR-0018) once a
-// second, unrelated domain package (@justjs/ai-assist, for AWS Bedrock)
+// Extracted from @justweb/cloud-connect (justjs#145/ADR-0018) once a
+// second, unrelated domain package (@justweb/ai-assist, for AWS Bedrock)
 // needed the exact same signing logic - a generic AWS request-signing
 // utility never belonged inside a package about connecting to cloud
 // resource providers specifically.

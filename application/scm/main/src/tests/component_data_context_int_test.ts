@@ -1,9 +1,9 @@
 import { describe, it, expect } from "bun:test"
-import { createFeatureStore, createUIEventBus } from "@justjs/data"
+import { createFeatureStore, createUIEventBus } from "@justweb/data"
 import type { Component, ComponentDataContext } from "../api/api_component.js"
 
 // ADR-0003 D6: proves ComponentDataContext is genuinely usable with real
-// @justjs/data types, not just structurally compiling against `unknown`.
+// @justweb/data types, not just structurally compiling against `unknown`.
 
 describe("ComponentDataContext (ADR-0003 D6)", () => {
   it("test_component_reads_a_real_feature_store_via_the_third_render_argument", () => {

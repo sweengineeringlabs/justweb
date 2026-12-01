@@ -1,8 +1,8 @@
-import type { ImageAttachment } from "@justjs/ai-assist";
+import type { ImageAttachment } from "@justweb/ai-assist";
 
 // Browser-side image mechanics for this app's real vision-AI attach
 // flow (Chat, Review, Scaffold -> New Project) - the `ImageAttachment`
-// *type* itself lives in @justjs/ai-assist (the API contract), imported
+// *type* itself lives in @justweb/ai-assist (the API contract), imported
 // here rather than redefined, same precedent core/state.ts already
 // established for ReviewFinding.
 export type { ImageAttachment };

@@ -1,5 +1,5 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport"
 import type { Principal, SecurityProviderConfig, UISecurityContext } from "../api/api_provider.js"
 
 const DEFAULT_TOKEN_STORAGE_KEY = "justjs:bearer-token"
@@ -79,7 +79,7 @@ class BearerSecurityContext implements UISecurityContext {
   }
 }
 
-class BearerSecurityAspect implements JustJSAspect {
+class BearerSecurityAspect implements JustWebAspect {
   readonly concern = "security" as const
   readonly strategy = "bearer" as const
   private readonly ctx: BearerSecurityContext
@@ -101,7 +101,7 @@ export class BearerSecurityProvider {
 }
 
 // The real hook point for attaching an Authorization header - NOT
-// JustJSAspect.weave()/context(), which only ever receive an AspectTarget
+// JustWebAspect.weave()/context(), which only ever receive an AspectTarget
 // ({concern, routes, components}) with no adapter reference (see
 // application/scm/main/src/core/boot.ts's weave loop). ApiAdapter is a
 // single fixed instance built once in boot()'s buildRuntime() from

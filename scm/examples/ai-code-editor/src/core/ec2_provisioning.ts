@@ -1,8 +1,8 @@
-// Thin app-local adapter over @justjs/cloud-connect's "cloudProvisioning"
+// Thin app-local adapter over @justweb/cloud-connect's "cloudProvisioning"
 // concern's EC2 method group (justjs#144/ADR-0017) - same role
 // core/cloud_provisioning.ts plays for CloudWatch alarms.
-import { createCloudProvisioningProvider } from "@justjs/cloud-connect";
-import type { CloudWatchMetricDatapoint, Ec2CommandResult, Ec2CommandStatus, Ec2InstanceConfig, Ec2InstanceState } from "@justjs/cloud-connect";
+import { createCloudProvisioningProvider } from "@justweb/cloud-connect";
+import type { CloudWatchMetricDatapoint, Ec2CommandResult, Ec2CommandStatus, Ec2InstanceConfig, Ec2InstanceState } from "@justweb/cloud-connect";
 
 export type { CloudWatchMetricDatapoint, Ec2CommandResult, Ec2CommandStatus, Ec2InstanceConfig, Ec2InstanceState };
 

@@ -1,8 +1,8 @@
-import { createCredentialStore } from "@justjs/provider-connect";
+import { createCredentialStore } from "@justweb/provider-connect";
 
 // Mastodon is the only single bearer-token provider among Socials' 3
 // real providers - its storage now goes through createCredentialStore()
-// (@justjs/provider-connect), same as cartoon_credentials.ts. Its real
+// (@justweb/provider-connect), same as cartoon_credentials.ts. Its real
 // key shape (justjs:ai-editor:social-token:<providerId>) is unchanged -
 // createCredentialStore("social") produces the exact same prefix the
 // old hand-rolled tokenStorageKey() did, so already-stored tokens stay

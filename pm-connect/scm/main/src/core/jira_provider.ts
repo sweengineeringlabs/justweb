@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { PmConnectProvider, PmResource, JiraSessionConfig } from "../api/provider.js";
 import { PmConnectProviderError } from "../api/provider.js";
 

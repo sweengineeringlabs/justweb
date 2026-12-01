@@ -8,7 +8,7 @@ export interface PmProvider {
   readonly logo: string;
   // "bearer" - Linear/Asana's single pasted token (Linear's own header
   // convention omits the "Bearer" prefix entirely - real, handled inside
-  // @justjs/pm-connect, not a UI concern). "keytoken" - Trello's real
+  // @justweb/pm-connect, not a UI concern). "keytoken" - Trello's real
   // 2-field API key + token (sent as query params, not a header - also
   // handled inside the package). "oauth" - Jira's real OAuth 2.0
   // redirect flow.

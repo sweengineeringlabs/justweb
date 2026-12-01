@@ -1,4 +1,4 @@
-# @justjs/build
+# @justweb/build
 
 Production build pipeline for JustJS applications.
 
@@ -7,12 +7,12 @@ Bundles application code and inlines importmap for production delivery.
 ## Usage
 
 ```typescript
-import { buildApp, inlineImportmap } from "@justjs/build"
+import { buildApp, inlineImportmap } from "@justweb/build"
 
 const importmap = {
   imports: {
-    "@justjs/core": "/vendor/core-abc123.js",
-    "@justjs/aop-security-oauth": "/vendor/security-oauth-def456.js",
+    "@justweb/core": "/vendor/core-abc123.js",
+    "@justweb/aop-security-oauth": "/vendor/security-oauth-def456.js",
   }
 }
 

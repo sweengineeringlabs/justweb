@@ -1,4 +1,4 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 import type {
   ConsolidationResult,
   MemoryProvider,

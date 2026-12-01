@@ -13,10 +13,10 @@ import type { SocialProvider } from "../core/socials_catalog.js";
 import { fetchConsolidatedDashboardAnalytics } from "../core/socials_analytics.js";
 import type { ConsolidatedDashboardAnalytics } from "../core/socials_analytics.js";
 import { isDashboardProviderEnabled, setEnabledDashboardProviderIds } from "../core/dashboard_settings.js";
-import "@justjs/component-view";
-import type { NavHeaderView, GridView } from "@justjs/component-view";
-import "@justjs/provider-connect";
-import type { ProviderConnectorControl, ProviderCatalogItem } from "@justjs/provider-connect";
+import "@justweb/component-view";
+import type { NavHeaderView, GridView } from "@justweb/component-view";
+import "@justweb/provider-connect";
+import type { ProviderConnectorControl, ProviderCatalogItem } from "@justweb/provider-connect";
 import { SocialsBase } from "../features/socials/socials_component.gen.js";
 
 const RESOURCE_LIST_LABELS: Record<string, string> = {
@@ -35,7 +35,7 @@ const BEARER_CONNECTORS: Record<string, (token: string) => Promise<SocialResourc
   testsocial: connectTestSocial,
 };
 
-// <control-provider-connector> (@justjs/provider-connect) owns the
+// <control-provider-connector> (@justweb/provider-connect) owns the
 // grid/detail/connect/list orchestration from here on - this only maps
 // each real provider to its property surface, computed once at mount.
 function toCatalogItem(p: SocialProvider): ProviderCatalogItem {
@@ -254,7 +254,7 @@ export class SocialsElement extends SocialsBase {
     this.dashboardTabContentEl = this.querySelector<HTMLElement>("#socials-dashboard-tab-content")!;
     this.dashboardActivityEl = this.querySelector<HTMLElement>("#socials-dashboard-activity")!;
 
-    // Real <view-grid> (@justjs/component-view) - the same tile component
+    // Real <view-grid> (@justweb/component-view) - the same tile component
     // Connect's own top-level Comms/Socials/Cartoon/Agent grid uses, not a
     // small subnav button - Dashboard reads as a widget alongside this
     // screen's own provider tiles, one layer down from Connect's overview

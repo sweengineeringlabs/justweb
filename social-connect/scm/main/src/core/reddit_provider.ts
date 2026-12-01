@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { SocialConnectProvider, SocialResource, ClientCredentialsConfig } from "../api/provider.js";
 import { SocialConnectProviderError } from "../api/provider.js";
 
@@ -26,7 +26,7 @@ interface PopularListingResponse {
 // account" - real user-scoped access needs the full OAuth
 // authorization-code consent flow, out of scope here, same as
 // Bitbucket's "first workspace only" disclosed-limitation precedent in
-// @justjs/scm-connect. Also real: Reddit's CORS
+// @justweb/scm-connect. Also real: Reddit's CORS
 // Access-Control-Allow-Headers does not include User-Agent, and
 // browsers block scripts from overriding it regardless (a Fetch-spec
 // forbidden header) - no custom User-Agent is sent here; the browser's

@@ -1,4 +1,4 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // A real issue/task/board returned by a provider's own real list API -
 // `status` is provider-specific vocabulary as-is (Linear's workflow

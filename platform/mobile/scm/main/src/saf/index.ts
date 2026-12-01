@@ -13,7 +13,7 @@ export type {
 } from "../api/bridge.js"
 export { MobileBridgeError, JS_RUNTIME_SHELL_CAPABILITIES } from "../api/bridge.js"
 
-import type { RuntimeAdapter } from "@justjs/application"
+import type { RuntimeAdapter } from "@justweb/application"
 import type { MobileBridge } from "../api/bridge.js"
 import { JsRuntimeShellAdapter } from "../core/js_runtime_shell_adapter.js"
 import { JsRuntimeShellBridge } from "../core/js_runtime_shell_bridge.js"

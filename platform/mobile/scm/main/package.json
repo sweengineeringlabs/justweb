@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/platform-mobile",
+  "name": "@justweb/platform-mobile",
   "version": "0.1.0",
   "description": "JustJS mobile platform adapter — defaults to justscript_runtime's native Android shell bridge",
   "type": "module",
@@ -15,7 +15,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0"
+    "@justweb/application": "^0.1.0"
   },
   "devDependencies": {
     "typescript": "^5.5.0",

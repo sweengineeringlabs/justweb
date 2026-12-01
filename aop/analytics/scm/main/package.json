@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/aop-analytics",
+  "name": "@justweb/aop-analytics",
   "version": "0.1.0",
   "description": "JustJS AOP aspect — analytics",
   "type": "module",
@@ -19,7 +19,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@justjs/application": "*"
+    "@justweb/application": "*"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",

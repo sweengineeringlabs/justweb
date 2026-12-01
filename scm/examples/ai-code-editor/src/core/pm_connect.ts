@@ -1,10 +1,10 @@
-// Thin app-local adapter over the real @justjs/pm-connect package -
+// Thin app-local adapter over the real @justweb/pm-connect package -
 // same role core/socials_connect.ts/core/comms_connect.ts play for
 // their own packages.
-import { createPmConnectProvider, buildJiraAuthorizationUrl, exchangeJiraAuthorizationCode } from "@justjs/pm-connect";
-import type { PmResource } from "@justjs/pm-connect";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { createPmConnectProvider, buildJiraAuthorizationUrl, exchangeJiraAuthorizationCode } from "@justweb/pm-connect";
+import type { PmResource } from "@justweb/pm-connect";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 import {
   setStoredJiraAppCredentials,
   setPendingJiraOAuthState,
@@ -35,7 +35,7 @@ export function connectJira(session: JiraSession): Promise<PmResource[]> {
 // Real, the one DOM-navigation side effect in this whole feature -
 // persists the user's own Atlassian OAuth app credentials (never
 // hardcoded/shipped in this app - the user registers their own app,
-// same bring-your-own-app-credentials posture @justjs/social-connect's
+// same bring-your-own-app-credentials posture @justweb/social-connect's
 // Reddit integration already established) plus a fresh CSRF state
 // nonce, then redirects the real browser to Atlassian's real consent
 // screen. Nothing here resolves in place - the page navigates away.

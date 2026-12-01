@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { OpenAiImageConnectProvider } from "../core/openai_provider.js";
 import { StabilityImageConnectProvider } from "../core/stability_provider.js";
 import { GeminiImageConnectProvider } from "../core/gemini_provider.js";
@@ -186,7 +186,7 @@ describe("image-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("imageConnect", strategy);
+      const resolved = justweb.providers.resolve("imageConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("imageConnect");
       expect(resolved!.strategy).toBe(strategy);

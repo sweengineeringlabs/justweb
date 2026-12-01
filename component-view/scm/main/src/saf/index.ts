@@ -32,7 +32,7 @@ export type { ListView } from "../core/list_view.js";
 // "view-prompt-field"/"view-toggle"/"view-grid"/"view-form"/
 // "view-list", ...) are real module-load side effects inside core/*.ts
 // - importing them here is what self-registers each tag when a host
-// does `import "@justjs/component-view"`. Not re-exported as concrete
+// does `import "@justweb/component-view"`. Not re-exported as concrete
 // class names (core_not_exported_directly, ADR-0001's own rule) - a
 // caller reaches them only via the tag name / DOM API, never a class
 // import.

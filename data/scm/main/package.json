@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/data",
+  "name": "@justweb/data",
   "version": "0.1.0",
   "description": "JustJS data layer — signals store, feature state, event bus",
   "type": "module",

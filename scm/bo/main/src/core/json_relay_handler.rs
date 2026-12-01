@@ -65,7 +65,7 @@ impl Handler for JsonRelayHandler {
         let status = response.status().as_u16();
         // Real bug found via live testing: IngressHttpResponse::new() alone
         // leaves `headers` empty, which drops GitHub's real Content-Type.
-        // Without it, @justjs/transport's ApiAdapter never recognizes the
+        // Without it, @justweb/transport's ApiAdapter never recognizes the
         // body as JSON and returns it as an unparsed string - `expires_in`/
         // `interval` silently become `undefined`, which turned the poll
         // loop's deadline into `NaN` and made it exit before ever polling

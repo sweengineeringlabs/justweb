@@ -1,6 +1,6 @@
 import type { ApiAdapter, ApiRequest, ApiResponse } from "../api/api_adapter.js"
 import { TransportError } from "../api/api_adapter.js"
-import type { FetchAdapter, FetchRequest, FetchResponse } from "@justjs/network"
+import type { FetchAdapter, FetchRequest, FetchResponse } from "@justweb/network"
 
 export class DefaultApiAdapter implements ApiAdapter {
   constructor(private readonly fetchAdapter: FetchAdapter) {}

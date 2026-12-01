@@ -1,13 +1,13 @@
 import "../spi/bun-transpiler/index.js"
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import type { ImportScanner } from "../api/import-scanner.js"
 import { DefaultImportScanner } from "../core/import-scanner.js"
 export type { ImportScanner } from "../api/import-scanner.js"
 
-justjs.providers.register({ concern: "importScanner", strategy: "core", factory: () => new DefaultImportScanner() })
+justweb.providers.register({ concern: "importScanner", strategy: "core", factory: () => new DefaultImportScanner() })
 
 export function createImportScanner(strategy: string): ImportScanner {
-  const spec = justjs.providers.resolve("importScanner", strategy)
+  const spec = justweb.providers.resolve("importScanner", strategy)
   if (!spec) throw new Error(`Unknown import scanner strategy "${strategy}".`)
   return spec.factory() as ImportScanner
 }

@@ -3,17 +3,17 @@
 ## Pinned generator and CLI
 
 This example uses MachineWeb (`mweb`) 0.10.2 at
-`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justjs.config.toml`.
+`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justweb.config.toml`.
 Use `justjs` v0.1.5 from `sweengineeringlabs/justweb-dev` to install and run it:
 
 ```sh
-justjs toolchain install
-justjs toolchain list
-justjs generate
-justjs check
-justjs typecheck
-justjs build
-justjs dev
+jweb toolchain install
+jweb toolchain list
+jweb generate
+jweb check
+jweb typecheck
+jweb build
+jweb dev
 ```
 
 Run these commands from this example or its `src/` directory, after building the
@@ -28,7 +28,7 @@ a real browser (`vite build`) and Android (`justc build --bundle --format
 iife`, via `js-runtime`'s generator) — same pattern
 `scm/examples/agentic-memory-demo`/`cross-target-demo` already proved. A
 lightweight code editor with real, working AI assistance backed by
-Anthropic's Claude via `@justjs/ai-assist` — this ecosystem's first
+Anthropic's Claude via `@justweb/ai-assist` — this ecosystem's first
 example built against a real third-party LLM API, not a dummy/heuristic
 stand-in.
 
@@ -116,9 +116,9 @@ Requirement's Specs/User Stories and Planning's Project Boards all open
 the same real connect screen — one real capability shared across two
 different stages, the same precedent Design's Architecture/Wireframes
 already established within a single stage. Backed by a fourth real
-framework package, `@justjs/pm-connect`, same `api`/`core`/`saf`/`spi`
-shape as `@justjs/cloud-connect`/`@justjs/scm-connect`/
-`@justjs/comms-connect`/`@justjs/social-connect`. Notably: this package
+framework package, `@justweb/pm-connect`, same `api`/`core`/`saf`/`spi`
+shape as `@justweb/cloud-connect`/`@justweb/scm-connect`/
+`@justweb/comms-connect`/`@justweb/social-connect`. Notably: this package
 ships with **no shared generic bearer-GET engine** — all 4 chosen
 providers turned out to have genuinely distinct real logic, so a shared
 engine would have had zero real users, a deliberate simplification
@@ -133,7 +133,7 @@ rather than an oversight.
   then list the current user's real tasks within it (Asana's API has no
   single "my tasks everywhere" endpoint — confirmed via Asana's own
   docs, same real-limitation shape Bitbucket's own provider already
-  established in `@justjs/scm-connect`). A real, easy-to-miss gotcha
+  established in `@justweb/scm-connect`). A real, easy-to-miss gotcha
   baked in: Asana's default task fields omit `completed` entirely unless
   explicitly requested via `opt_fields`.
 - **Trello** — real auth via **query parameters**, not a header:
@@ -149,7 +149,7 @@ rather than an oversight.
   `api.atlassian.com` supports real browser CORS, and Atlassian's token
   exchange requires a real `client_secret` with **no PKCE alternative**
   for public clients. The resolved design: the same
-  bring-your-own-OAuth-app pattern `@justjs/social-connect`'s Reddit
+  bring-your-own-OAuth-app pattern `@justweb/social-connect`'s Reddit
   integration already established (the user registers their own
   Atlassian OAuth app and pastes its Client ID + Secret — never
   hardcoded or shipped in this app's bundle), plus the one genuinely new
@@ -157,7 +157,7 @@ rather than an oversight.
   real browser to Atlassian's real consent screen
   (`core/pm_connect.ts`'s `beginJiraConnect()`), and `app.ts`'s `main()`
   detects the real `code`/`state` return params before normal boot,
-  completes the token exchange (`@justjs/pm-connect`'s
+  completes the token exchange (`@justweb/pm-connect`'s
   `exchangeJiraAuthorizationCode()` — a real 2-call sequence: exchange
   the code, then discover the real Jira Cloud site id via the
   `accessible-resources` endpoint), persists the resulting session, and
@@ -168,7 +168,7 @@ rather than an oversight.
   round-trip in the same tab). Token refresh is out of scope — Jira
   sessions are short-lived and this app doesn't refresh them, the same
   "reconnect when needed" posture Azure's/GCP's own CLI-issued tokens
-  already have in `@justjs/cloud-connect`, stated plainly rather than
+  already have in `@justweb/cloud-connect`, stated plainly rather than
   silently gapped. Jira's own real, non-deprecated search endpoint
   (`/rest/api/3/search/jql` — the older `/search` is deprecated/removed)
   is deliberately not paginated beyond the first page: real 2026
@@ -208,7 +208,7 @@ somewhere real.
 exact at `11.16.0`) in any example app in this repo** — a deliberate,
 acknowledged reversal of the line this app's own "Why a hand-rolled
 editor" section draws (every dependency across all four example apps
-before this was `@justjs/*` plus dev-only tooling). Mermaid's real SVG
+before this was `@justweb/*` plus dev-only tooling). Mermaid's real SVG
 diagram rendering has no reasonable hand-rolled equivalent, unlike
 `core/highlight.ts`'s regex syntax highlighter.
 
@@ -274,7 +274,7 @@ same posture as the Anthropic key. Every endpoint was confirmed live
   Identity Services) is real and buildable but a materially bigger v2,
   not attempted here.
 - **AWS** — a real access key ID + secret access key pair and real
-  client-side SigV4 request signing (`@justjs/cloud-connect`'s
+  client-side SigV4 request signing (`@justweb/cloud-connect`'s
   `core/aws_sigv4.ts`, Web Crypto only, no AWS SDK dependency —
   cross-checked against an independent Node-crypto implementation of
   the same spec before trusting it, not assumed correct). CORS being
@@ -293,17 +293,17 @@ when checked directly from a browser — connecting isn't confirmed
 possible without a backend proxy, so its screen says so honestly rather
 than offering a connect form that might silently fail.
 
-**This is a real `@justjs/*` framework package (`@justjs/cloud-connect`),
+**This is a real `@justweb/*` framework package (`@justweb/cloud-connect`),
 not app-local code.** The first attempt hand-rolled these 7 providers'
 fetch calls directly inside this app — exactly the kind of hand-rolling
-`@justjs/ai-assist` already exists to prevent for third-party API
-integrations. Corrected into a real package mirroring `@justjs/ai-assist`'s
+`@justweb/ai-assist` already exists to prevent for third-party API
+integrations. Corrected into a real package mirroring `@justweb/ai-assist`'s
 own `api`/`core`/`saf`/`spi` structure: `core/` holds the shared
 `DefaultCloudConnectProvider` generic engine plus AWS/Netlify/Vercel/
 Heroku's own distinct classes (signing, or real deploy logic — see
 below); `spi/<provider>.ts` (one file per provider) holds each
 provider's real URL/config and self-registers itself with
-`justjs.providers.register({concern: "cloudConnect", strategy, ...})`.
+`justweb.providers.register({concern: "cloudConnect", strategy, ...})`.
 Git, previously listed here, moved to Development's real "Repository"
 entry (see below) — a repository is a development-stage concern, not a
 deployment one.
@@ -331,7 +331,7 @@ headers checked directly) before being wired up:
   URL pair (`POST /apps/{app}/sources`), a gzipped tarball PUT to it,
   then a real build referencing that URL, polled until Heroku's own
   build `status` settles. Building the tarball needed a hand-rolled
-  minimal USTAR writer (`@justjs/cloud-connect`'s `core/tar_writer.ts` —
+  minimal USTAR writer (`@justweb/cloud-connect`'s `core/tar_writer.ts` —
   fixed 512-byte header blocks, octal-encoded size/checksum fields,
   piped through the real `CompressionStream("gzip")` Web API) since no
   third-party archive library exists anywhere in this codebase and no
@@ -352,8 +352,8 @@ a successful deploy returns is persisted in `localStorage`
 matching how the Netlify/Vercel/Heroku CLIs themselves behave.
 
 **A real, necessary framework extension**: Heroku's tarball PUT needed
-a genuine binary request body, which `@justjs/network`'s `FetchAdapter`/
-`@justjs/transport`'s `ApiAdapter` didn't support before this round
+a genuine binary request body, which `@justweb/network`'s `FetchAdapter`/
+`@justweb/transport`'s `ApiAdapter` didn't support before this round
 (`FetchRequest.body` was typed `string | FormData` only, and
 `DefaultApiAdapter` would have silently JSON-stringified a `Uint8Array`
 into an array of numbers instead of sending real bytes). Both packages
@@ -377,14 +377,14 @@ token, deploy," out of scope here.
 
 Development's Repository entry is real too, the source-control
 equivalent of Deployment's Cloud above, via a second, separate real
-framework package: `@justjs/scm-connect`, same `api`/`core`/`saf`/`spi`
-shape as `@justjs/cloud-connect`. 3 real providers, all a single pasted
+framework package: `@justweb/scm-connect`, same `api`/`core`/`saf`/`spi`
+shape as `@justweb/cloud-connect`. 3 real providers, all a single pasted
 bearer token (a real Personal Access Token) — no AWS-style signing
 needed for any of them:
 
 - **GitHub** (`GET /user/repos`) and **GitLab** (`GET /api/v4/projects?membership=true`)
   are the same one-call pattern — both are `DefaultScmConnectProvider`
-  instances (`@justjs/scm-connect`'s own generic engine), just
+  instances (`@justweb/scm-connect`'s own generic engine), just
   configured with a different URL and response parser.
 - **Bitbucket** is not — its API has no single cross-workspace
   repo-list endpoint (confirmed via search, not assumed), unlike
@@ -395,14 +395,14 @@ needed for any of them:
 
 Every endpoint was confirmed live (CORS headers checked directly, and a
 real invalid-token 401 confirmed the exact request shape) before being
-wired up — same verification standard `@justjs/cloud-connect` was held
+wired up — same verification standard `@justweb/cloud-connect` was held
 to.
 
 ## Communication — real, 6th top-level tab
 
 Communication (`/communication`) is a real, third framework package,
-`@justjs/comms-connect`, same `api`/`core`/`saf`/`spi` shape as
-`@justjs/cloud-connect`/`@justjs/scm-connect` — but it's a top-level
+`@justweb/comms-connect`, same `api`/`core`/`saf`/`spi` shape as
+`@justweb/cloud-connect`/`@justweb/scm-connect` — but it's a top-level
 tab in its own right, not nested inside Workspace like Cloud/Repository
 are. A real 6th route: its own mount container, nav button, and
 `justweb.toml`/`routes.yaml` entries, generated the same way the
@@ -499,8 +499,8 @@ preferences (`core/comms_credentials.ts`, one JSON blob, same pattern
 ## Socials — real, 7th top-level tab
 
 Socials (`/socials`) is a real, fourth framework package,
-`@justjs/social-connect`, same `api`/`core`/`saf`/`spi` shape as
-`@justjs/cloud-connect`/`@justjs/scm-connect`/`@justjs/comms-connect` —
+`@justweb/social-connect`, same `api`/`core`/`saf`/`spi` shape as
+`@justweb/cloud-connect`/`@justweb/scm-connect`/`@justweb/comms-connect` —
 another standalone top-level tab, not nested inside Workspace, same
 real 7th-route wiring mechanics Communication's 6th route already
 proved (`app.ts` needed exactly one new line again).
@@ -595,7 +595,7 @@ path, not a silent failure.
 ## Cartoon Generator — real, 8th top-level tab
 
 Cartoon Generator (`/cartoon`) is a real, fifth framework package,
-`@justjs/image-connect`, same `api`/`core`/`saf`/`spi` shape as every
+`@justweb/image-connect`, same `api`/`core`/`saf`/`spi` shape as every
 other `*-connect` package — but architecturally different from all of
 them: the real capability is *generate*, not *connect and list
 resources*, and every generation is genuinely billed (not free), so
@@ -657,7 +657,7 @@ other real action in this app, it costs real money.
 ## Presentation — AI-generated slide deck
 
 Presentation's Slides entry is real, not a stub: a new
-`generateSlides()` capability on `@justjs/ai-assist` (own dedicated
+`generateSlides()` capability on `@justweb/ai-assist` (own dedicated
 prompt, not `generateDesignDoc()` reused — a deck needs terse per-slide
 bullets rather than document prose, and a diagram is optional per slide
 rather than mandatory once overall) producing a Markdown deck with
@@ -802,7 +802,7 @@ Screenshots are genuinely new territory for this ecosystem, not a port:
 real vision input — split into `{mediaType, base64Data}`
 (`core/images.ts`'s `parseDataUrl()`) and sent as an Anthropic image
 content block via a new `ImageAttachment` type and `toAnthropicContent()`
-helper in `@justjs/ai-assist`. Client-side validation (unsupported type,
+helper in `@justweb/ai-assist`. Client-side validation (unsupported type,
 or over `core/images.ts`'s 4MB cap — comfortably under Anthropic's real
 ~5MB-after-base64-encoding limit) rejects a bad file at the file-picker
 `change` event, before `FileReader` ever runs, with a real inline error
@@ -886,7 +886,7 @@ discloses this in-product, not just here.
 
 ## No streaming — a real UX consequence, not a silent limitation
 
-`@justjs/network`'s `FetchAdapter` has no streaming support anywhere in
+`@justweb/network`'s `FetchAdapter` has no streaming support anywhere in
 this codebase (`DefaultFetchAdapter.fetch()` fully buffers via `await
 res.text()`, no `ReadableStream` path). Every AI response — completion,
 chat reply, review, scaffold — arrives as one blocking wait with no
@@ -906,7 +906,7 @@ like CSS are silently dropped with no warning (`justscript_compiler#5`).
 The regex-based syntax highlighting this app uses instead
 (`core/highlight.ts`) is the same tokenizing technique
 (`text.match(/pattern/g)`) already proven to compile correctly through
-`justc` for Android in `@justjs/memory`'s own `fake_embedding.ts` — it
+`justc` for Android in `@justweb/memory`'s own `fake_embedding.ts` — it
 carries none of that risk.
 
 ## Why `aiAssist` is never listed in `boot()`'s `aspects` config
@@ -921,17 +921,17 @@ because the API key is loaded from `localStorage` *after* boot, not known
 at boot time — `boot()`'s `aspects` config has no path for a value that
 only exists once the app is already running. Same "throwaway weave-only
 instance vs. the real singleton the app actually uses" pattern
-`agentic-memory-demo/src/core/memory.ts` established for `@justjs/memory`,
+`agentic-memory-demo/src/core/memory.ts` established for `@justweb/memory`,
 just for a different reason now.
 
 ## Real navigation, not just a boot-time proof
 
-Every route in `ROUTES` gets a real `justjs.router.navigate()` call once
+Every route in `ROUTES` gets a real `justweb.router.navigate()` call once
 at boot (proving the real Mount/Render/Update pipeline runs against every
 route, not a narrated stand-in — the same pattern
 `agentic-memory-demo`/`cross-target-demo` established). Every navigation
 *after* boot — a nav-bar tap, or a component's own `navigateTo()` call —
-also goes through a real `justjs.router.navigate()` call now (`app.ts`'s
+also goes through a real `justweb.router.navigate()` call now (`app.ts`'s
 `goToRoute()`), not just the boot-time loop. This used to rely purely on
 a hand-rolled CSS `.active` toggle for every post-boot navigation, which
 left `Router.currentPath()` permanently stuck on whichever route was last
@@ -948,7 +948,7 @@ inactive routes at all.
 
 ## Verification status — honest, not inflated
 
-**Verified:** `@justjs/ai-assist`'s `bun test` passes 24/24 (includes
+**Verified:** `@justweb/ai-assist`'s `bun test` passes 24/24 (includes
 `scaffoldProject()`'s structured-output parsing, truncation handling via
 `stop_reason`, duplicate/malformed-file rejection, the three
 image-content-block tests for `chat()`/`review()`/`scaffoldProject()`,

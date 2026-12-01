@@ -12,16 +12,16 @@
     "typecheck": "bun run codegen && tsc --noEmit"
   },
   "dependencies": {
-    "@justjs/application": "^0.1.0",
-    "@justjs/aop-security": "^0.1.0",
-    "@justjs/aop-observability": "^0.1.0",
-    "@justjs/aop-i18n": "^0.1.0",
-    "@justjs/aop-flags": "^0.1.0",
-    "@justjs/aop-analytics": "^0.1.0",
-    "@justjs/aop-theming": "^0.1.0"
+    "@justweb/application": "^0.1.0",
+    "@justweb/aop-security": "^0.1.0",
+    "@justweb/aop-observability": "^0.1.0",
+    "@justweb/aop-i18n": "^0.1.0",
+    "@justweb/aop-flags": "^0.1.0",
+    "@justweb/aop-analytics": "^0.1.0",
+    "@justweb/aop-theming": "^0.1.0"
   },
   "devDependencies": {
-    "@justjs/vite": "^0.1.0",
+    "@justweb/vite": "^0.1.0",
     "happy-dom": "^20.14.5",
     "typescript": "^7.0.2",
     "vite": "^5.0.0"

@@ -15,7 +15,7 @@ export { computeFakeEmbedding, cosineSimilarity } from "../core/fake_embedding.j
 
 // justjs#91 fix, applied here rather than repeated: importing this
 // module's own spi/index.js for its side effect means the common case
-// (`import { createMemoryProvider } from "@justjs/memory"`) genuinely
+// (`import { createMemoryProvider } from "@justweb/memory"`) genuinely
 // self-registers the "dummy" strategy - unlike the six aop-* packages,
 // where a bare import of the main entry point never reaches their
 // spi/index.ts at all (that module isn't in their exports map, and

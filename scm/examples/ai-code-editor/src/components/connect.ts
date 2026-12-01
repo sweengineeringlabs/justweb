@@ -1,5 +1,5 @@
-import "@justjs/component-view";
-import type { GridView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { GridView } from "@justweb/component-view";
 import { ConnectBase } from "../features/connect/connect_component.gen.js";
 import "./communication.js";
 import "./socials.js";

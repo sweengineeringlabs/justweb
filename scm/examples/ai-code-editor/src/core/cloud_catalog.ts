@@ -32,7 +32,7 @@ export interface CloudProvider {
   // the connect form, along with the token's real expiry.
   readonly tokenHint?: { readonly command: string; readonly expiry: string };
   // Netlify/Vercel/Heroku only: a real, direct-from-browser "Deploy this
-  // project" action is available (@justjs/cloud-connect's own optional
+  // project" action is available (@justweb/cloud-connect's own optional
   // deploy() capability) - orthogonal to `kind` (all 3 stay "bearer"),
   // same reasoning AWS's listInstances-only capability already
   // established: an extra opt-in action, not a new provider `kind`.

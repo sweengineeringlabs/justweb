@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "bun:test"
-import { justjs }                            from "@justjs/application"
+import { justweb }                            from "@justweb/application"
 import { DefaultFlagsProvider }              from "../core/default_flags.js"
 import { NoopFlagsContext }                  from "../api/api_provider.js"
 
@@ -46,7 +46,7 @@ describe("NoopFlagsContext", () => {
 describe("flags SPI self-registration", () => {
   it("test_provider_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js")
-    const resolved = justjs.providers.resolve("flags", "noop")
+    const resolved = justweb.providers.resolve("flags", "noop")
     expect(resolved).not.toBeNull()
     expect(resolved!.concern).toBe("flags")
     expect(resolved!.strategy).toBe("noop")

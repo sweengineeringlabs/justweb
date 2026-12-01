@@ -1,8 +1,8 @@
-import { createMemoryProvider } from "@justjs/memory";
+import { createMemoryProvider } from "@justweb/memory";
 
 // One shared instance for the whole app - imported directly by app.ts
 // and each component (same module-level-singleton pattern
-// @justjs/application's own `justjs` export uses), not threaded through
+// @justweb/application's own `justjs` export uses), not threaded through
 // dataContext (whose real shape is fixed to {store?, eventBus?} - see
 // component_registry_adapter.ts's toDataContext()). If each view called
 // createMemoryProvider() itself, each would get its own separate

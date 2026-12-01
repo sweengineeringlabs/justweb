@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test"
-import { createFeatureStore, createUIEventBus } from "@justjs/data"
+import { createFeatureStore, createUIEventBus } from "@justweb/data"
 import { DefaultLifecycle } from "../core/lifecycle/lifecycle_pipeline.js"
 import { DefaultComponentRegistry } from "../core/registry/component_registry.js"
 import type {

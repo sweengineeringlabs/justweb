@@ -1,6 +1,6 @@
-import type { JustJSAspect, AspectTarget } from "@justjs/application"
-import type { WritableSignal } from "@justjs/data"
-import { createSignal } from "@justjs/data"
+import type { JustWebAspect, AspectTarget } from "@justweb/application"
+import type { WritableSignal } from "@justweb/data"
+import { createSignal } from "@justweb/data"
 import type { ThemingProviderConfig, UIThemingContext } from "../api/api_provider.js"
 
 class TokensThemingContext implements UIThemingContext {
@@ -57,7 +57,7 @@ class TokensThemingContext implements UIThemingContext {
   }
 }
 
-class TokensThemingAspect implements JustJSAspect {
+class TokensThemingAspect implements JustWebAspect {
   readonly concern = "theming" as const
   readonly strategy = "tokens" as const
   private readonly ctx: TokensThemingContext

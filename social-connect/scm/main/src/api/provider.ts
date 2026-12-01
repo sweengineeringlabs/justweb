@@ -1,10 +1,10 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // A real followed-account/post/list returned by a provider's own real
 // list API. `status` is provider-specific vocabulary as-is (Mastodon's
 // list replies-policy, Reddit's subreddit, Bluesky's handle) - kept
-// identical in shape to @justjs/cloud-connect's CloudResource /
-// @justjs/scm-connect's ScmResource / @justjs/comms-connect's
+// identical in shape to @justweb/cloud-connect's CloudResource /
+// @justweb/scm-connect's ScmResource / @justweb/comms-connect's
 // CommsResource on purpose, so a consuming app's UI markup/CSS can be
 // shared across all four concerns.
 export interface SocialResource {

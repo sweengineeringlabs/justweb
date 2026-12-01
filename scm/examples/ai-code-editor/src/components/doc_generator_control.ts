@@ -1,5 +1,5 @@
-import "@justjs/component-view";
-import type { NavHeaderView, StatusLineView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { NavHeaderView, StatusLineView } from "@justweb/component-view";
 import { renderMarkdownToHtml } from "../core/markdown.js";
 
 function escapeHtml(text: string): string {

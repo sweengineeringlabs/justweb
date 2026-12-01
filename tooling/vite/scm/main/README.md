@@ -1,8 +1,8 @@
-# @justjs/vite
+# @justweb/vite
 
 Config codegen + HMR for JustJS applications.
 
-Reads `justjs.config.toml` and generates `src/core/app.gen.ts` with strategy imports and `JustJS.boot()` call.
+Reads `justweb.config.toml` and generates `src/core/app.gen.ts` with strategy imports and `JustJS.boot()` call.
 
 ## Usage
 
@@ -10,14 +10,14 @@ The project must pin `mweb` 0.10.2 and provide its clean generated manifest.
 Install and generate the artifacts before Vite code generation:
 
 ```bash
-justjs toolchain install
-justjs generate
-justjs check
+jweb toolchain install
+jweb generate
+jweb check
 bun run codegen
 bun run dev
 ```
 
-Watches for changes to `justjs.config.toml` and regenerates `src/core/app.gen.ts`.
+Watches for changes to `justweb.config.toml` and regenerates `src/core/app.gen.ts`.
 
 ## Config Example
 
@@ -26,7 +26,7 @@ a flat list is ambiguous about whether its entries are route paths or
 component tags, so there's no single `on`/`except` key:
 
 ```toml
-# justjs.config.toml
+# justweb.config.toml
 [justweb]
 generator_version = "0.10.2"
 generator_revision = "58142a595393f3975a54f096f85a0812ca8ebb42"
@@ -45,19 +45,19 @@ all = true
 ```
 
 Generated output nests every concern under a single `aspects` object,
-matching `@justjs/application`'s `BootConfig.aspects: Record<string,
+matching `@justweb/application`'s `BootConfig.aspects: Record<string,
 AspectConfig>` exactly — `BootValidator`/`boot()`'s resolve-and-weave loop
 only ever reads aspect declarations from this nested shape, never from
 top-level `security`/`observability`/etc. keys:
 
 ```typescript
 // src/core/app.gen.ts (generated, do not edit)
-import { justjs } from "@justjs/application"
-import "@justjs/aop-security-oauth"
-import "@justjs/aop-observability-datadog"
+import { justweb } from "@justweb/application"
+import "@justweb/aop-security-oauth"
+import "@justweb/aop-observability-datadog"
 
 // The generated boot helper embeds the verified contract and manifest.
-await justjs.boot({
+await justweb.boot({
   routes, registry, domAddressMap,
   justwebContract: JUSTWEB_CONTRACT,
   justwebManifest: JUSTWEB_MANIFEST,

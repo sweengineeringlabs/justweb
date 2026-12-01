@@ -3,14 +3,14 @@ import { generateCodeWithStrategies } from "../saf/index.js"
 import type { JustJSConfig } from "../api/config"
 
 const mockStrategies = new Map([
-  ["@justjs/aop-security-oauth", "/vendor/security-oauth.js"],
-  ["@justjs/aop-security-saml", "/vendor/security-saml.js"],
-  ["@justjs/aop-observability-datadog", "/vendor/observability-datadog.js"],
-  ["@justjs/aop-observability-prometheus", "/vendor/observability-prometheus.js"],
-  ["@justjs/aop-flags-launchdarkly", "/vendor/flags-launchdarkly.js"],
-  ["@justjs/aop-analytics-segment", "/vendor/analytics-segment.js"],
-  ["@justjs/aop-theming-runtime", "/vendor/theming-runtime.js"],
-  ["@justjs/aop-i18n-intl", "/vendor/i18n-intl.js"],
+  ["@justweb/aop-security-oauth", "/vendor/security-oauth.js"],
+  ["@justweb/aop-security-saml", "/vendor/security-saml.js"],
+  ["@justweb/aop-observability-datadog", "/vendor/observability-datadog.js"],
+  ["@justweb/aop-observability-prometheus", "/vendor/observability-prometheus.js"],
+  ["@justweb/aop-flags-launchdarkly", "/vendor/flags-launchdarkly.js"],
+  ["@justweb/aop-analytics-segment", "/vendor/analytics-segment.js"],
+  ["@justweb/aop-theming-runtime", "/vendor/theming-runtime.js"],
+  ["@justweb/aop-i18n-intl", "/vendor/i18n-intl.js"],
 ])
 
 const justwebManifest = {
@@ -30,12 +30,12 @@ describe("codegen", () => {
   describe("generateCodeWithStrategies", () => {
     it("resolves package aliases without requiring Vite aliases", () => {
       const concerns = ["security", "observability", "flags", "analytics", "theming", "i18n"]
-      const strategies = new Map(concerns.map(name => [`@justjs/aop-${name}-noop`, `@justjs/aop-${name}`]))
+      const strategies = new Map(concerns.map(name => [`@justweb/aop-${name}-noop`, `@justweb/aop-${name}`]))
       const config = { justweb, ...Object.fromEntries(concerns.map(name => [name, { strategy: "noop" }])) }
       const output = generateCodeWithStrategies(config, strategies, justwebManifest)
       for (const name of concerns) {
-        expect(output.imports).toContain(`import "@justjs/aop-${name}"`)
-        expect(output.code).not.toContain(`@justjs/aop-${name}-noop`)
+        expect(output.imports).toContain(`import "@justweb/aop-${name}"`)
+        expect(output.code).not.toContain(`@justweb/aop-${name}-noop`)
       }
     })
 
@@ -43,7 +43,7 @@ describe("codegen", () => {
       const config: JustJSConfig = { justweb }
       const output = generateCodeWithStrategies(config, mockStrategies, justwebManifest)
 
-      expect(output.code).toContain("justjs.boot")
+      expect(output.code).toContain("justweb.boot")
       expect(output.imports).toHaveLength(0)
     })
 
@@ -58,8 +58,8 @@ describe("codegen", () => {
 
       const output = generateCodeWithStrategies(config, mockStrategies, justwebManifest)
 
-      expect(output.code).toContain('import "@justjs/aop-security-oauth"')
-      expect(output.imports).toContain('import "@justjs/aop-security-oauth"')
+      expect(output.code).toContain('import "@justweb/aop-security-oauth"')
+      expect(output.imports).toContain('import "@justweb/aop-security-oauth"')
       expect(output.code).toContain("security")
     })
 
@@ -96,7 +96,7 @@ describe("codegen", () => {
     })
 
     it("test_generate_nests_every_concern_under_a_single_aspects_key_matching_BootConfig_aspects (justjs#60)", () => {
-      // @justjs/application's BootConfig only reads aspect declarations from
+      // @justweb/application's BootConfig only reads aspect declarations from
       // a nested `aspects: Record<string, AspectConfig>` map - a flat
       // top-level `security`/`observability`/etc. key is silently ignored by
       // both BootValidator and boot()'s resolve/weave loop (confirmed:
@@ -148,10 +148,10 @@ describe("codegen", () => {
 
       const output = generateCodeWithStrategies(config, mockStrategies, justwebManifest)
 
-      expect(output.code).toContain('import { justjs } from "@justjs/application"')
-      expect(output.code).toContain('import type { BootConfig } from "@justjs/application"')
+      expect(output.code).toContain('import { justweb } from "@justweb/application"')
+      expect(output.code).toContain('import type { BootConfig } from "@justweb/application"')
       expect(output.code).toContain('export async function boot(config?: Partial<BootConfig>)')
-      expect(output.code).toContain('justjs.boot(')
+      expect(output.code).toContain('justweb.boot(')
     })
 
     it("test_generate_unknown_strategy_throws_error", () => {

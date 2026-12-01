@@ -5,7 +5,7 @@
 // as safe-to-run-immediately or needs-user-confirmation, and executes the
 // safe ones.
 
-import type { AgentStepMessage, AgentToolDefinition } from "@justjs/ai-assist";
+import type { AgentStepMessage, AgentToolDefinition } from "@justweb/ai-assist";
 import type { AppAction } from "./state.js";
 import type { AgentUiMessage } from "./state.js";
 import { findChildren, runCliCommand } from "./cli.js";

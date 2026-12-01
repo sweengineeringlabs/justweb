@@ -1,4 +1,4 @@
-import type { ApiResponse } from "@justjs/transport";
+import type { ApiResponse } from "@justweb/transport";
 
 const DEFAULT_RETRY_DELAY_MS = 2000;
 const MS_PER_SECOND = 1000;
@@ -13,7 +13,7 @@ function sleep(ms: number): Promise<void> {
 // for a missing or unparseable header. `seconds * MS_PER_SECOND` is a
 // single binary op, deliberately not a parenthesized subexpression
 // followed by another operator - justc (0.3.5, verified on real
-// hardware in @justjs/memory's own fake_embedding.ts and
+// hardware in @justweb/memory's own fake_embedding.ts and
 // default_memory_provider.ts) has a confirmed bug silently dropping
 // parens in exactly that shape, corrupting evaluation order.
 function retryDelayMs(headers: Record<string, string>): number {

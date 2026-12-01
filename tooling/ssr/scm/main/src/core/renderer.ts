@@ -22,7 +22,7 @@ import { SSRError } from "../api/component.js"
 // Requires `document`/`HTMLElement`/`customElements` to already exist as
 // globals when called — this module does not register or manage a DOM
 // implementation itself. A real SSR process registers one once at startup
-// (e.g. `@happy-dom/global-registrator`, exactly as @justjs/application's own
+// (e.g. `@happy-dom/global-registrator`, exactly as @justweb/application's own
 // tests do); registering/unregistering per render call here would make two
 // concurrent renderComponent() calls in the same process corrupt each
 // other's global state, which is worse than requiring the caller to own a

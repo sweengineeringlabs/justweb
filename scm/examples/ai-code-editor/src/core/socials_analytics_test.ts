@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from "bun:test";
 // HTMLElement/customElements are shimmed globally via bunfig.toml's
 // [test].preload (test-dom-shim.ts) - core/socials_credentials.ts
-// imports @justjs/provider-connect, whose component-view dependency
+// imports @justweb/provider-connect, whose component-view dependency
 // defines classes with `extends HTMLElement` at module top level.
 import { fetchConsolidatedDashboardAnalytics } from "./socials_analytics.js";
 import { setStoredSocialToken } from "./socials_credentials.js";

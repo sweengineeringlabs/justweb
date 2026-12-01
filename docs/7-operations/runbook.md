@@ -26,13 +26,13 @@ bun install --frozen-lockfile
 
 ## Build
 
-Packages have a strict build order — `@justjs/browser` imports type declarations
-from `@justjs/core/dist`, so core must be built first.
+Packages have a strict build order — `@justweb/browser` imports type declarations
+from `@justweb/core/dist`, so core must be built first.
 
 ```bash
 # Build all packages in dependency order
-bun run --filter '@justjs/core' build
-bun run --filter '@justjs/browser' build
+bun run --filter '@justweb/core' build
+bun run --filter '@justweb/browser' build
 
 # Or build everything (order not guaranteed — use with care)
 bun run build
@@ -49,8 +49,8 @@ Output lands in each package's `dist/` directory.
 bun run typecheck
 
 # Single package
-bun run --filter '@justjs/core' typecheck
-bun run --filter '@justjs/browser' typecheck
+bun run --filter '@justweb/core' typecheck
+bun run --filter '@justweb/browser' typecheck
 ```
 
 Both must exit `0` before any commit that touches `src/`.
@@ -60,7 +60,7 @@ Both must exit `0` before any commit that touches `src/`.
 ## Test
 
 > **Status:** test infrastructure is not yet set up.
-> `@justjs/core` references jest in its test script but jest is not installed.
+> `@justweb/core` references jest in its test script but jest is not installed.
 > Tracked in issue #2 (core implementations) — tests will be added alongside each implementation.
 
 ```bash
@@ -89,7 +89,7 @@ bun add -d <pkg> --cwd packages/core
 bun add <pkg> --cwd packages/browser
 ```
 
-`@justjs/core` must remain at zero runtime dependencies — never add a runtime
+`@justweb/core` must remain at zero runtime dependencies — never add a runtime
 dep there.
 
 ---
@@ -100,7 +100,7 @@ After any structural change (new package, changed exports):
 
 ```bash
 bun install --frozen-lockfile          # re-resolve workspace links
-bun run --filter '@justjs/core' build
+bun run --filter '@justweb/core' build
 bun run typecheck    # both packages must pass
 ```
 
@@ -109,27 +109,27 @@ bun run typecheck    # both packages must pass
 ## Pinned toolchain failures
 
 The `justjs` CLI installs and runs the exact `mweb` (and optionally `csslense` and `browsectl`)
-a project pins in `justjs.config.toml`; see "Pinned toolchain" in the
+a project pins in `justweb.config.toml`; see "Pinned toolchain" in the
 [architecture](../3-design/architecture.md#pinned-toolchain). Each entry gives the symptom,
 the cause, the fix and how to check it. The messages are those the published `justjs` 0.1.5
 prints, except where an entry says it was not reproduced.
 
-### `could not find justjs.config.toml`
+### `could not find justweb.config.toml`
 
-**Symptom.** `error: could not find justjs.config.toml in this directory or its parents: … run
-this command from inside a JustJS project, or run `justjs new <name>` to create one`.
+**Symptom.** `error: could not find justweb.config.toml in this directory or its parents: … run
+this command from inside a JustJS project, or run `jweb new <name>` to create one`.
 
 **Cause.** The command ran outside a project. `justjs` looks in the current directory and every
 parent.
 
 **Fix.** `cd` into the project (for example `scm/examples/hello-justjs`), or create one with
-`justjs new <name>`.
+`jweb new <name>`.
 
-**Check.** `justjs toolchain list` prints the pinned tools.
+**Check.** `jweb toolchain list` prints the pinned tools.
 
 ### `must be pinned: use an exact semver version and full 40-character hex commit revision`
 
-**Symptom.** `error: invalid justjs.config.toml: [justweb] generator_version must be pinned: use
+**Symptom.** `error: invalid justweb.config.toml: [justweb] generator_version must be pinned: use
 an exact semver version and full 40-character hex commit revision`.
 
 **Cause.** `generator_version` is not an exact version (`0.1`, `^0.10.2`, `latest`) or
@@ -140,27 +140,27 @@ an exact semver version and full 40-character hex commit revision`.
 
 ```sh
 gh release download v0.10.2 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O -
-justjs toolchain pin mweb 0.10.2 58142a595393f3975a54f096f85a0812ca8ebb42
+jweb toolchain pin mweb 0.10.2 58142a595393f3975a54f096f85a0812ca8ebb42
 ```
 
 (`pin` rewrites the whole file and drops its comments; in a commented config, edit the two
 lines by hand instead.)
 
-**Check.** `justjs toolchain list` no longer reports a config error.
+**Check.** `jweb toolchain list` no longer reports a config error.
 
 ### `mweb 0.10.2 is not installed`
 
-**Symptom.** `justjs generate` or `check` fails with `error: pinned mweb unavailable or
-invalid; run `justjs toolchain install`: mweb 0.10.2 is not installed …`. `justjs toolchain list`
+**Symptom.** `jweb generate` or `check` fails with `error: pinned mweb unavailable or
+invalid; run `jweb toolchain install`: mweb 0.10.2 is not installed …`. `jweb toolchain list`
 shows `mweb 0.10.2 (58142a59)  missing or invalid`.
 
-**Cause.** The pinned binary is not in the cache (`~/.justjs/toolchains/mweb/0.10.2/`, or
-`$JUSTJS_TOOLCHAIN_HOME`), or it failed verification.
+**Cause.** The pinned binary is not in the cache (`~/.jweb/toolchains/mweb/0.10.2/`, or
+`$JWEB_TOOLCHAIN_HOME`), or it failed verification.
 
-**Fix.** `justjs toolchain install`. It is idempotent: a valid cached tool is left alone and
+**Fix.** `jweb toolchain install`. It is idempotent: a valid cached tool is left alone and
 needs no network.
 
-**Check.** `justjs toolchain list` shows `installed`, and `justjs generate` runs.
+**Check.** `jweb toolchain list` shows `installed`, and `jweb generate` runs.
 
 ### `manifest identity does not match the pinned tool, version and revision`
 
@@ -177,7 +177,7 @@ rebuilt.
 gh release download v0.10.2 -R sweengineeringlabs/machineweb -p toolchain-manifest.json -O - | grep revision
 ```
 
-**Check.** `justjs toolchain install` prints `toolchain install: ok`.
+**Check.** `jweb toolchain install` prints `toolchain install: ok`.
 
 ### Download fails with 404
 
@@ -195,34 +195,34 @@ sure a token with read access is available:
 
 ```sh
 gh auth status
-justjs toolchain install
+jweb toolchain install
 ```
 
 `JUSTJS_GITHUB_AUTH` and `JUSTJS_VERSION` are read only by the CLI's `install.sh`, not by the
 `justjs` binary.
 
-**Check.** `justjs toolchain install` prints `toolchain install: ok`.
+**Check.** `jweb toolchain install` prints `toolchain install: ok`.
 
 ### `digest mismatch`
 
 **Symptom.** `error: pinned mweb unavailable or invalid; …: digest mismatch for mweb 0.10.2:
-expected <sha256>, got <sha256> — re-run `justjs toolchain install` to re-download`, and
+expected <sha256>, got <sha256> — re-run `jweb toolchain install` to re-download`, and
 `toolchain list` shows `missing or invalid`.
 
 **Cause.** The cached binary is not the one the release manifest describes: an interrupted
 copy, a disk fault, or a hand edit. (The original reproduction appended a byte to the cached legacy `justw`; `mweb` uses the same digest verification.)
 
-**Fix.** Re-run `justjs toolchain install`; it detects the invalid binary and downloads it
+**Fix.** Re-run `jweb toolchain install`; it detects the invalid binary and downloads it
 again. If the mismatch returns straight after a fresh download, the release itself is wrong:
 do not work around it, and report it to the tool's maintainers.
 
-**Check.** `justjs toolchain list` shows `installed`.
+**Check.** `jweb toolchain list` shows `installed`.
 
 ### CI cannot check out or build the CLI at the pinned `justweb-dev` commit
 
 **Symptom.** In `.github/workflows/ci.yml`, the step that checks out
 `sweengineeringlabs/justweb-dev` (or `justweb`) fails, or `cargo install --path
-tools/justweb-dev/scm/main/justjs --locked` fails after it. (Not reproduced.)
+tools/justweb-dev/scm/main/jweb --locked` fails after it. (Not reproduced.)
 
 **Cause.** A `ref:` must be a commit that still exists in the other repository. A commit that
 was only ever on a feature branch disappears when that branch is deleted. The token is also
@@ -242,14 +242,14 @@ then update `ref:` (and the docs, which `bun run check:docs` will name) in one c
 
 ### `TS2688: Cannot find type definition file for 'node'` from `mweb check`
 
-**Symptom.** `justjs check` fails with `error TS2688: Cannot find type definition file for 'node'`.
+**Symptom.** `jweb check` fails with `error TS2688: Cannot find type definition file for 'node'`.
 
 **Cause.** The project's `tsconfig.json` sets `"types": ["node"]` but `@types/node` is not
 installed. `mweb check` type-checks the generated `.gen.ts` files with the project's config.
 
 **Fix.** Install the dependencies first: `bun install --frozen-lockfile`.
 
-**Check.** `justjs check` exits 0.
+**Check.** `jweb check` exits 0.
 
 ### `bun run check:docs` fails
 
@@ -257,7 +257,7 @@ installed. `mweb check` type-checks the generated `.gen.ts` files with the proje
 `Rust`, `Bun`, a `generator_revision` or a `justweb-dev` commit), a broken relative link, or `examples disagree
 on the generator pin`.
 
-**Cause.** A document, an example's `justjs.config.toml` or `ci.yml` was changed without the
+**Cause.** A document, an example's `justweb.config.toml` or `ci.yml` was changed without the
 others. The check compares what the docs state with the pins declared in the examples and in
 CI.
 
@@ -270,12 +270,12 @@ say what was true on a date.
 
 ## Common errors
 
-### `Cannot find module '@justjs/core'`
+### `Cannot find module '@justweb/core'`
 
-`@justjs/browser` can't find core's type declarations. Build core first:
+`@justweb/browser` can't find core's type declarations. Build core first:
 
 ```bash
-bun run --filter '@justjs/core' build
+bun run --filter '@justweb/core' build
 ```
 
 ### `BootError: UNKNOWN_ROUTE`
@@ -296,7 +296,7 @@ is called.
 
 ---
 
-## Verify `@justjs/platform-mobile` on a real Android device
+## Verify `@justweb/platform-mobile` on a real Android device
 
 Day-to-day commands for confirming a built `app-signed.apk` (see the
 [deployment playbook](../6-deployment/playbook.md)) actually runs correctly

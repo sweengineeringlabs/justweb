@@ -4,7 +4,7 @@
 // templating: the generated strings feed straight into
 // Ec2InstanceConfig.userData (launch) or runCommandOnEc2Instance's
 // commands array (redeploy) exactly as a hand-typed script/command list
-// already did - @justjs/cloud-connect's contract is untouched by this
+// already did - @justweb/cloud-connect's contract is untouched by this
 // file entirely.
 //
 // No shell-escaping of the structured field values - matches this app's

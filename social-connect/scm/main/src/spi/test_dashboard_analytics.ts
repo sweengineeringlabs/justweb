@@ -1,4 +1,4 @@
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 import { TestDashboardAnalyticsProvider } from "../core/test_dashboard_analytics_provider.js";
 import type { AnalyticsProviderConfig } from "../api/analytics.js";
 
@@ -7,7 +7,7 @@ import type { AnalyticsProviderConfig } from "../api/analytics.js";
 // lives alongside real strategies rather than behind a build flag, and
 // only activates if some catalog/UI explicitly requests strategy
 // "test".
-justjs.providers.register({
+justweb.providers.register({
   concern: "dashboardAnalytics",
   strategy: "testsocial",
   factory: (config?: AnalyticsProviderConfig) => new TestDashboardAnalyticsProvider(config ?? {}),

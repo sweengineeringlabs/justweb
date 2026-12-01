@@ -3,17 +3,17 @@
 ## Pinned generator and CLI
 
 This example uses MachineWeb (`mweb`) 0.10.2 at
-`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justjs.config.toml`.
+`58142a595393f3975a54f096f85a0812ca8ebb42`, pinned in `justweb.config.toml`.
 Use `justjs` v0.1.5 from `sweengineeringlabs/justweb-dev` to install and run it:
 
 ```sh
-justjs toolchain install
-justjs toolchain list
-justjs generate
-justjs check
-justjs typecheck
-justjs build
-justjs dev
+jweb toolchain install
+jweb toolchain list
+jweb generate
+jweb check
+jweb typecheck
+jweb build
+jweb dev
 ```
 
 Run these commands from this example or its `src/` directory, after building the

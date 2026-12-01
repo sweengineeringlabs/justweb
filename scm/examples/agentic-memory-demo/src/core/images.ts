@@ -1,5 +1,5 @@
 // Local-only image attachments for memory records - deliberately kept
-// out of @justjs/memory's own MemoryRecord shape. "An optional image
+// out of @justweb/memory's own MemoryRecord shape. "An optional image
 // per record" is this app's own feature, not something every consumer
 // of the shared package needs, so it lives in a separate localStorage
 // entry keyed by record id instead of a schema change to the package.

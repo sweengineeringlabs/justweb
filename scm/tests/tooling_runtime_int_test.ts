@@ -50,9 +50,9 @@ test("Node can select an alternate provider without invoking Bun", () => {
   const app = new URL("../../application/scm/main/dist/saf/index.js", import.meta.url).href
   const html = new URL("../../tooling/html/scm/main/dist/saf/index.js", import.meta.url).href
   const result = spawnSync("node", ["--input-type=module", "-e", `
-    const { justjs } = await import(${JSON.stringify(app)});
+    const { justweb } = await import(${JSON.stringify(app)});
     const { escapeHtml } = await import(${JSON.stringify(html)});
-    justjs.providers.register({ concern: "htmlEscaper", strategy: "node-fixture", factory: () => ({ escape: () => "alternate" }) });
+    justweb.providers.register({ concern: "htmlEscaper", strategy: "node-fixture", factory: () => ({ escape: () => "alternate" }) });
     if (escapeHtml("input", "node-fixture") !== "alternate") process.exitCode = 1;
   `], { encoding: "utf8" })
   expect(result.error).toBeUndefined()

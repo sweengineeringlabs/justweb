@@ -13,12 +13,12 @@ import type {
   JustWebConfig,
   GeneratedOutput,
 } from "../api/config.js"
-import type { JustWebArtifactManifest } from "@justjs/application"
-import { SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justjs/application"
+import type { JustWebArtifactManifest } from "@justweb/application"
+import { SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justweb/application"
 import { CodegenError } from "../api/config.js"
 import { parseToml } from "./toml-parser.js"
 
-// Generated shape @justjs/application's BootConfig.aspects actually reads
+// Generated shape @justweb/application's BootConfig.aspects actually reads
 // (AspectConfig in application/api/boot.ts) - split routes/components, each
 // an optional {on?, except?}. Only present when the TOML config declared at
 // least one of the corresponding on_*/except_* keys, so a concern with no
@@ -45,14 +45,14 @@ function toAspectConfig(config: { strategy: string } & AspectTargetConfig): Reco
 }
 
 const APP_ROOT = process.cwd()
-const CONFIG_PATH = resolve(APP_ROOT, "justjs.config.toml")
+const CONFIG_PATH = resolve(APP_ROOT, "justweb.config.toml")
 const OUTPUT_PATH = resolve(APP_ROOT, "src/core/app.gen.ts")
 const IMPORTMAP_PATH = resolve(APP_ROOT, "importmap.gen.json")
 const JUSTWEB_MANIFEST_PATH = resolve(APP_ROOT, "public/justweb-artifacts.gen.json")
 
 function validateJustWebConfig(value: unknown): JustWebConfig {
   if (!value || typeof value !== "object") {
-    throw new CodegenError("justjs.config.toml requires [justweb] with generator_version, generator_revision, artifact_schema, and artifact_manifest.")
+    throw new CodegenError("justweb.config.toml requires [justweb] with generator_version, generator_revision, artifact_schema, and artifact_manifest.")
   }
   const config = value as Partial<JustWebConfig>
   if (config.generator_version !== SUPPORTED_JUSTWEB_GENERATOR_VERSION ||
@@ -147,7 +147,7 @@ export function readAvailableStrategies(): Map<string, string> {
   const strategies = new Map<string, string>()
 
   for (const [key, value] of Object.entries(importmap.imports)) {
-    if (typeof key === "string" && key.startsWith("@justjs/aop-")) {
+    if (typeof key === "string" && key.startsWith("@justweb/aop-")) {
       strategies.set(key, value as string)
     }
   }
@@ -174,11 +174,11 @@ export function generateCodeWithStrategies(
   // URL mappings retain their public specifier for browser import-map resolution.
   const strategyImport = (key: string): string => {
     const target = strategies.get(key)
-    return target?.startsWith("@justjs/") ? target : key
+    return target?.startsWith("@justweb/") ? target : key
   }
 
   if (config.security) {
-    const strategyKey = `@justjs/aop-security-${config.security.strategy}`
+    const strategyKey = `@justweb/aop-security-${config.security.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(
         `Unknown security strategy: ${config.security.strategy}`
@@ -189,7 +189,7 @@ export function generateCodeWithStrategies(
   }
 
   if (config.observability) {
-    const strategyKey = `@justjs/aop-observability-${config.observability.strategy}`
+    const strategyKey = `@justweb/aop-observability-${config.observability.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(
         `Unknown observability strategy: ${config.observability.strategy}`
@@ -200,7 +200,7 @@ export function generateCodeWithStrategies(
   }
 
   if (config.flags) {
-    const strategyKey = `@justjs/aop-flags-${config.flags.strategy}`
+    const strategyKey = `@justweb/aop-flags-${config.flags.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(
         `Unknown flags strategy: ${config.flags.strategy}`
@@ -211,7 +211,7 @@ export function generateCodeWithStrategies(
   }
 
   if (config.analytics) {
-    const strategyKey = `@justjs/aop-analytics-${config.analytics.strategy}`
+    const strategyKey = `@justweb/aop-analytics-${config.analytics.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(
         `Unknown analytics strategy: ${config.analytics.strategy}`
@@ -222,7 +222,7 @@ export function generateCodeWithStrategies(
   }
 
   if (config.theming) {
-    const strategyKey = `@justjs/aop-theming-${config.theming.strategy}`
+    const strategyKey = `@justweb/aop-theming-${config.theming.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(
         `Unknown theming strategy: ${config.theming.strategy}`
@@ -233,7 +233,7 @@ export function generateCodeWithStrategies(
   }
 
   if (config.i18n) {
-    const strategyKey = `@justjs/aop-i18n-${config.i18n.strategy}`
+    const strategyKey = `@justweb/aop-i18n-${config.i18n.strategy}`
     if (!strategies.has(strategyKey)) {
       throw new CodegenError(`Unknown i18n strategy: ${config.i18n.strategy}`)
     }
@@ -249,7 +249,7 @@ export function generateCodeWithStrategies(
     ? imports.map((imp) => `${imp}\n`).join("")
     : ""
 
-const code = `// Auto-generated by @justjs/vite — do not edit
+const code = `// Auto-generated by @justweb/vite — do not edit
 
 const JUSTWEB_MANIFEST = ${JSON.stringify(justwebManifest, null, 2)} as const
 const JUSTWEB_CONTRACT = {
@@ -259,14 +259,14 @@ const JUSTWEB_CONTRACT = {
 } as const
 
 ${importsStr}
-import { justjs } from "@justjs/application"
-import type { BootConfig } from "@justjs/application"
+import { justweb } from "@justweb/application"
+import type { BootConfig } from "@justweb/application"
 // import { COMPONENT_REGISTRY } from "./registry.gen"
 // import { ROUTES } from "./routes.gen"
 // import { DOM_ADDRESS_MAP } from "./dom-address-map.gen"
 
 export async function boot(config?: Partial<BootConfig>) {
-  await justjs.boot({
+  await justweb.boot({
     // routes: ROUTES,
     // registry: COMPONENT_REGISTRY,
     // domAddressMap: DOM_ADDRESS_MAP,

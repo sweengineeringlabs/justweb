@@ -1,6 +1,6 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
-// Same shape as @justjs/social-connect's/@justjs/scm-connect's own
+// Same shape as @justweb/social-connect's/@justweb/scm-connect's own
 // api/analytics.ts (justjs#137/#139) - a free-form label + count rather
 // than a fixed set of named fields, since a real PM provider's own
 // engagement vocabulary (assigned issues, sprint items, overdue tasks,

@@ -1,5 +1,5 @@
 {
-  "name": "@justjs/network",
+  "name": "@justweb/network",
   "version": "0.1.0",
   "description": "JustJS network layer — fetch, WebSocket, Service Worker, Custom Elements",
   "type": "module",

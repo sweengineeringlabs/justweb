@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test";
-import { DashboardAnalyticsProviderError } from "@justjs/cloud-connect";
+import { DashboardAnalyticsProviderError } from "@justweb/cloud-connect";
 import { fetchConsolidatedCloudDashboardAnalytics } from "./cloud_dashboard_analytics.js";
 import type { CloudDashboardAnalyticsDeps } from "./cloud_dashboard_analytics.js";
 import type { CloudProvider } from "./cloud_catalog.js";

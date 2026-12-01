@@ -7,7 +7,7 @@
 // (today: just "testsocial") contribute real data; every other
 // connected provider (Mastodon/Bluesky/Reddit) is reported honestly as
 // unavailable rather than fabricating numbers.
-import { DashboardAnalyticsProviderError } from "@justjs/social-connect";
+import { DashboardAnalyticsProviderError } from "@justweb/social-connect";
 import { fetchDashboardAnalytics } from "./dashboard_analytics_connect.js";
 import { getStoredSocialToken } from "./socials_credentials.js";
 import { SOCIAL_PROVIDER_CATALOG, isSocialProviderConnected } from "./socials_catalog.js";

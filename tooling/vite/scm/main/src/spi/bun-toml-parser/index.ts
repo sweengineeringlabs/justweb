@@ -1,4 +1,4 @@
-import { justjs } from "@justjs/application"
+import { justweb } from "@justweb/application"
 import type { ParsedToml, TomlParser } from "../../api/toml-parser.js"
 
 export class BunTomlParser implements TomlParser {
@@ -13,4 +13,4 @@ export class BunTomlParser implements TomlParser {
   }
 }
 
-justjs.providers.register({ concern: "tomlParser", strategy: "bun", factory: () => new BunTomlParser() })
+justweb.providers.register({ concern: "tomlParser", strategy: "bun", factory: () => new BunTomlParser() })

@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import { PmConnectProviderError } from "../api/provider.js";
 
 const DEFAULT_SCOPES = ["read:jira-work"];
@@ -56,7 +56,7 @@ interface JiraAccessibleResource {
 // real access token (Atlassian's own docs: this requires a real
 // client_secret - there is no PKCE alternative for public clients,
 // confirmed via research - so this is only as safe as the user's own
-// OAuth app credentials, exactly the same posture @justjs/social-connect's
+// OAuth app credentials, exactly the same posture @justweb/social-connect's
 // Reddit integration already established), then discover the real Jira
 // Cloud site (`cloudId`) that session can actually reach. Uses the
 // *first* accessible resource - a real, disclosed limitation (same

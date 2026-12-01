@@ -1,8 +1,8 @@
-import type { AspectTarget } from "@justjs/application";
+import type { AspectTarget } from "@justweb/application";
 
 // A real repository returned by a provider's own real list API. `status`
 // is the repo's real visibility ("private"/"public") - kept identical in
-// shape to @justjs/cloud-connect's CloudResource on purpose, so a
+// shape to @justweb/cloud-connect's CloudResource on purpose, so a
 // consuming app's UI markup/CSS can be shared across both concerns
 // rather than coincidentally similar.
 export interface ScmResource {

@@ -1,10 +1,10 @@
-import type { LazyCustomElementRegistry } from "@justjs/application"
+import type { LazyCustomElementRegistry } from "@justweb/application"
 
 export interface ComponentProps {
   readonly [key: string]: unknown
 }
 
-// A single entry of justweb's LazyCustomElementRegistry (@justjs/application) -
+// A single entry of justweb's LazyCustomElementRegistry (@justweb/application) -
 // the same lazy-loader shape adaptCustomElementRegistry consumes client-side,
 // so SSR and client hydration always construct the identical class (ADR-0005).
 export type LazyCustomElementLoader = LazyCustomElementRegistry[string]

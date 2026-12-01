@@ -1,6 +1,6 @@
 import { describe, it, expect } from "bun:test";
-import { justjs } from "@justjs/application";
-import type { ApiAdapter, ApiRequest, ApiResponse } from "@justjs/transport";
+import { justweb } from "@justweb/application";
+import type { ApiAdapter, ApiRequest, ApiResponse } from "@justweb/transport";
 import { DefaultScmConnectProvider } from "../core/default_scm_connect_provider.js";
 import { BitbucketScmConnectProvider } from "../core/bitbucket_provider.js";
 import { GITHUB_PROVIDER } from "../spi/github.js";
@@ -12,8 +12,8 @@ import { DashboardAnalyticsProviderError } from "../api/analytics.js";
 const ALL_STRATEGIES = ["github", "gitlab", "bitbucket"];
 const ALL_DASHBOARD_ANALYTICS_STRATEGIES = ["testscm"];
 
-// Constructor-injected fake ApiAdapter, matching @justjs/ai-assist's and
-// @justjs/cloud-connect's own test harnesses exactly - zero real network
+// Constructor-injected fake ApiAdapter, matching @justweb/ai-assist's and
+// @justweb/cloud-connect's own test harnesses exactly - zero real network
 // calls in this suite. Queues responses in call order (Bitbucket's
 // provider makes two sequential calls per connect()).
 class FakeApiAdapter implements ApiAdapter {
@@ -167,7 +167,7 @@ describe("scm-connect SPI self-registration", () => {
   it("test_every_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_STRATEGIES) {
-      const resolved = justjs.providers.resolve("scmConnect", strategy);
+      const resolved = justweb.providers.resolve("scmConnect", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("scmConnect");
       expect(resolved!.strategy).toBe(strategy);
@@ -177,7 +177,7 @@ describe("scm-connect SPI self-registration", () => {
   it("test_every_dashboard_analytics_strategy_registers_with_justjs_on_import", async () => {
     await import("../spi/index.js");
     for (const strategy of ALL_DASHBOARD_ANALYTICS_STRATEGIES) {
-      const resolved = justjs.providers.resolve("dashboardAnalytics", strategy);
+      const resolved = justweb.providers.resolve("dashboardAnalytics", strategy);
       expect(resolved).not.toBeNull();
       expect(resolved!.concern).toBe("dashboardAnalytics");
       expect(resolved!.strategy).toBe(strategy);

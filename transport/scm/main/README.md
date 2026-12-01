@@ -1,8 +1,8 @@
-# @justjs/transport
+# @justweb/transport
 
 OSI Transport Layer — API adapters, caching, request handling.
 
-Depends on @justjs/network. Provides ApiAdapter and CacheAdapter for higher-level data transport.
+Depends on @justweb/network. Provides ApiAdapter and CacheAdapter for higher-level data transport.
 
 ## Adapters
 
@@ -12,8 +12,8 @@ Depends on @justjs/network. Provides ApiAdapter and CacheAdapter for higher-leve
 ## Usage
 
 ```typescript
-import { createApiAdapter, createCacheAdapter } from "@justjs/transport"
-import { createFetchAdapter } from "@justjs/network"
+import { createApiAdapter, createCacheAdapter } from "@justweb/transport"
+import { createFetchAdapter } from "@justweb/network"
 
 const api = createApiAdapter(createFetchAdapter())
 const cache = createCacheAdapter()

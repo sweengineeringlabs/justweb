@@ -1,11 +1,11 @@
-// Thin app-local adapter over the real @justjs/cloud-connect package -
-// same role core/ai_assist.ts plays for @justjs/ai-assist. The actual
+// Thin app-local adapter over the real @justweb/cloud-connect package -
+// same role core/ai_assist.ts plays for @justweb/ai-assist. The actual
 // HTTP requests, SigV4 signing, and response parsing all live in the
 // real package now, not here; this file just adapts its
 // createCloudConnectProvider(strategy, config) facade to the specific
 // function names workspace.ts already calls.
-import { createCloudConnectProvider } from "@justjs/cloud-connect";
-import type { CloudResource, CloudDeployFile, CloudDeployResult } from "@justjs/cloud-connect";
+import { createCloudConnectProvider } from "@justweb/cloud-connect";
+import type { CloudResource, CloudDeployFile, CloudDeployResult } from "@justweb/cloud-connect";
 
 export type { CloudResource, CloudDeployFile, CloudDeployResult };
 

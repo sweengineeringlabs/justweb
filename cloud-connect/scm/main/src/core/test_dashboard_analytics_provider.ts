@@ -2,7 +2,7 @@ import type { DashboardAnalyticsProvider, DashboardAnalyticsSnapshot, AnalyticsP
 import { DashboardAnalyticsProviderError } from "../api/analytics.js";
 
 // Real, in-memory-only provider - never makes a network call, mirrors
-// @justjs/scm-connect's/@justjs/pm-connect's own
+// @justweb/scm-connect's/@justweb/pm-connect's own
 // TestScmDashboardAnalyticsProvider/TestPmDashboardAnalyticsProvider
 // exactly (justjs#139, replicating the proven SCM pattern).
 //

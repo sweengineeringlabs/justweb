@@ -1,6 +1,6 @@
-import type { FeatureStore } from "@justjs/data";
-import { computeFakeEmbedding } from "@justjs/memory";
-import type { MemoryKind, MemoryQuery } from "@justjs/memory";
+import type { FeatureStore } from "@justweb/data";
+import { computeFakeEmbedding } from "@justweb/memory";
+import type { MemoryKind, MemoryQuery } from "@justweb/memory";
 import type { AppState, AppAction } from "../core/state.js";
 import { memoryProvider } from "../core/memory.js";
 import { deleteImageForRecord, getImageForRecord, readImageFileAsDataUrl, setImageForRecord } from "../core/images.js";

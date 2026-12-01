@@ -78,7 +78,7 @@
    override the system prefers-color-scheme signal above via these same
    :root[data-theme="..."] variable blocks (higher specificity than the
    plain :root inside the media query). That's now handled for real by
-   @justjs/aop-theming's "tokens" strategy instead - theme.ts's
+   @justweb/aop-theming's "tokens" strategy instead - theme.ts's
    applyStoredTheme()/toggleTheme() call the real TokensThemingContext's
    setTheme(), which applies each CSS variable as an inline style on
    document.documentElement - inline always wins over these attribute-
@@ -1253,7 +1253,7 @@ textarea:focus {
 
 /* Scaffold */
 /* .scaffold-mode-toggle/.scaffold-mode-btn moved into <view-toggle>'s
-   own Shadow DOM (@justjs/component-view) - no longer a global class
+   own Shadow DOM (@justweb/component-view) - no longer a global class
    here. */
 
 .scaffold-form {
@@ -1392,7 +1392,7 @@ textarea:focus {
 /* SDLC hub (sdlc_hub.ts, <control-sdlc-hub> - inline on Home, no longer
    a standalone Workspace tab/route). .widget-grid/.widget/.widget-action/
    .widget-icon/.widget-label moved into <view-grid>'s own Shadow DOM
-   (@justjs/component-view, ADR-0014) - no longer global classes here.
+   (@justweb/component-view, ADR-0014) - no longer global classes here.
    Each stage's hue now travels as real per-item accentColor data
    instead (see sdlc_hub.ts's STAGE_COLORS), since a light-DOM
    [data-stage="..."] selector can't reach inside that Shadow DOM. */
@@ -1787,7 +1787,7 @@ textarea:focus {
 
 /* Badge rendering (real brand logo or emoji fallback, centered on a
    circular badge in the provider's own brand color) moved into
-   <view-badge>'s own Shadow DOM (@justjs/component-view) - no longer a
+   <view-badge>'s own Shadow DOM (@justweb/component-view) - no longer a
    global class here. */
 
 .provider-name {

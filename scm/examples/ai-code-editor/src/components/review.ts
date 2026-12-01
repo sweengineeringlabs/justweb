@@ -1,11 +1,11 @@
-import type { FeatureStore } from "@justjs/data";
-import type { ImageAttachment } from "@justjs/ai-assist";
+import type { FeatureStore } from "@justweb/data";
+import type { ImageAttachment } from "@justweb/ai-assist";
 import type { AppState, AppAction } from "../core/state.js";
 import { getAiAssistProvider } from "../core/ai_assist.js";
 import { navigateTo, jumpToLine } from "../core/navigation.js";
 import { isSupportedImageType, MAX_IMAGE_BYTES, MAX_IMAGE_MB, parseDataUrl, readImageFileAsDataUrl } from "../core/images.js";
-import "@justjs/component-view";
-import type { ImageAttachView, ImagePickerView } from "@justjs/component-view";
+import "@justweb/component-view";
+import type { ImageAttachView, ImagePickerView } from "@justweb/component-view";
 import { ReviewBase } from "../features/review/review_component.gen.js";
 
 function escapeHtml(text: string): string {

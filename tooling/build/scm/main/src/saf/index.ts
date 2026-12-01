@@ -7,8 +7,8 @@ export type {
   HtmlOutput,
 } from "../api/bundle.js"
 export { BuildError } from "../api/bundle.js"
-export { escapeHtml, createHtmlEscaper } from "@justjs/html"
-export type { HtmlEscaper } from "@justjs/html"
+export { escapeHtml, createHtmlEscaper } from "@justweb/html"
+export type { HtmlEscaper } from "@justweb/html"
 export { validateImportMap, inlineImportmap } from "../core/bundler.js"
 import type { ImportMap, BundleResult } from "../api/bundle.js"
 import { createImportScanner } from "./import-scanner.js"

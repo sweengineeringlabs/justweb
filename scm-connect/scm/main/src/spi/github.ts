@@ -1,6 +1,6 @@
-import { justjs } from "@justjs/application";
-import { createApiAdapter } from "@justjs/transport";
-import { createFetchAdapter } from "@justjs/network";
+import { justweb } from "@justweb/application";
+import { createApiAdapter } from "@justweb/transport";
+import { createFetchAdapter } from "@justweb/network";
 import { DefaultScmConnectProvider } from "../core/default_scm_connect_provider.js";
 import type { ScmProviderDescriptor } from "../core/default_scm_connect_provider.js";
 import type { BearerTokenConfig } from "../api/provider.js";
@@ -18,7 +18,7 @@ export const GITHUB_PROVIDER: ScmProviderDescriptor = {
     })),
 };
 
-justjs.providers.register({
+justweb.providers.register({
   concern: "scmConnect",
   strategy: "github",
   factory: (config?: BearerTokenConfig) =>

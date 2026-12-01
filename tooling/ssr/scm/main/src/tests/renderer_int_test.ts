@@ -9,7 +9,7 @@ import { SSRError } from "../api/component.js"
 
 // renderComponent() constructs a real CustomElementConstructor against
 // whatever DOM global is already registered (ADR-0005) — one register per
-// test file, matching @justjs/application's own tests, not per render call.
+// test file, matching @justweb/application's own tests, not per render call.
 beforeAll(() => {
   GlobalRegistrator.register()
 })
@@ -137,8 +137,8 @@ describe("ssr", () => {
     })
 
     it("test_render_propagates_a_component_construction_error", async () => {
-      // No ErrorBoundary concept exists in @justjs/ssr (ADR-0005 is scoped to
-      // string output, not the @justjs/application Lifecycle) - a component
+      // No ErrorBoundary concept exists in @justweb/ssr (ADR-0005 is scoped to
+      // string output, not the @justweb/application Lifecycle) - a component
       // that throws during connectedCallback fails the render outright.
       await expect(renderComponent("x-throwing", loadThrowingComponent, {})).rejects.toThrow(
         "boom"

@@ -6,7 +6,7 @@ import { dirname, relative, resolve } from "node:path"
  *
  * 1. Every relative link in README.md, CLAUDE.md and docs/ resolves to a file. External URLs,
  *    `#anchors` and fenced code blocks are skipped; a fragment is checked for the file only.
- * 2. The pins are consistent where they are declared: all example `justjs.config.toml` files
+ * 2. The pins are consistent where they are declared: all example `justweb.config.toml` files
  *    agree on the generator version and revision, CI pins one exact Rust and one exact Bun, and
  *    CI builds the generator from the very revision the examples pin.
  * 3. Versions stated in prose equal those pins: `mweb X.Y.Z` (or legacy `justw X.Y.Z`) the generator version, `Rust X.Y.Z`
@@ -52,7 +52,7 @@ function withoutFences(text: string): string {
 export function readPins(root: string, errors: string[]): Pins | undefined {
   const versions: string[] = []
   const revisions: string[] = []
-  for (const f of new Bun.Glob("scm/examples/*/justjs.config.toml").scanSync({ cwd: root, onlyFiles: true })) {
+  for (const f of new Bun.Glob("scm/examples/*/justweb.config.toml").scanSync({ cwd: root, onlyFiles: true })) {
     const text = read(resolve(root, f))
     // Examples that do not use the JustWeb generator declare no pin at all; that is fine.
     if (!/^generator_(version|revision)\s*=/m.test(text)) continue
@@ -62,7 +62,7 @@ export function readPins(root: string, errors: string[]): Pins | undefined {
     versions.push(version)
     revisions.push(revision)
   }
-  if (!versions.length) { errors.push("no scm/examples/*/justjs.config.toml with a generator pin found"); return undefined }
+  if (!versions.length) { errors.push("no scm/examples/*/justweb.config.toml with a generator pin found"); return undefined }
   if (distinct(versions).length > 1 || distinct(revisions).length > 1) {
     errors.push(`examples disagree on the generator pin: versions ${distinct(versions).join(", ")}, revisions ${distinct(revisions).join(", ")}`)
     return undefined

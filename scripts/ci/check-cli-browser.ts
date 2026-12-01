@@ -1,4 +1,4 @@
-// Run after justjs build for every example. Uses real Chrome and no browser SDK.
+// Run after jweb build for every example. Uses real Chrome and no browser SDK.
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -82,7 +82,7 @@ try {
     // Refuse to accidentally validate another process already on the configured port.
     const occupied = await fetch(origin, { signal: AbortSignal.timeout(1000) }).then(() => true, () => false);
     assert.equal(occupied, false, `Port ${port} already in use`);
-    server = Bun.spawn(["justjs", "dev"], { cwd: join(root, "src"), stdout: "pipe", stderr: "pipe" });
+    server = Bun.spawn(["jweb", "dev"], { cwd: join(root, "src"), stdout: "pipe", stderr: "pipe" });
     const stdout = new Response(server.stdout).text();
     const stderr = new Response(server.stderr).text();
     try {

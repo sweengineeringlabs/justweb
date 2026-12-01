@@ -1,7 +1,7 @@
 // One composition root, compiled unmodified for two targets: `vite build`
 // (a real browser) and `justc build --bundle --format iife` (js-runtime's
 // Android generator) - same pattern scm/examples/agentic-memory-demo and
-// cross-target-demo already proved. Demonstrates @justjs/ai-assist's real
+// cross-target-demo already proved. Demonstrates @justweb/ai-assist's real
 // Anthropic-backed provider across five views sharing one FeatureStore: a
 // code editor (with a nested-folder file explorer sidebar, button-
 // triggered completion, and structured review), an AI chat surface, a
@@ -9,21 +9,21 @@
 // scaffolder, and an SDLC workspace hub linking each stage to whichever
 // of those tabs actually serves it.
 
-import { justjs, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justjs/application";
+import { justweb, BootError, SUPPORTED_JUSTWEB_ARTIFACT_SCHEMA, SUPPORTED_JUSTWEB_GENERATOR_REVISION, SUPPORTED_JUSTWEB_GENERATOR_VERSION } from "@justweb/application";
 import { JUSTWEB_MANIFEST } from "./justweb-manifest.gen.js";
-import type { DomAddressMap } from "@justjs/application";
-import { createFeatureStore } from "@justjs/data";
+import type { DomAddressMap } from "@justweb/application";
+import { createFeatureStore } from "@justweb/data";
 import { stampMounts } from "./mounts.gen.js";
 // justjs#91 (fixed): each aop-* package's saf/index.ts now imports its
 // own spi/index.js for the self-registration side effect, so a bare
 // import is genuinely enough - no manual createXProvider()/register()
 // workaround needed anymore.
-import "@justjs/aop-security";
-import "@justjs/aop-observability";
-import "@justjs/aop-flags";
-import "@justjs/aop-analytics";
-import "@justjs/aop-theming";
-import "@justjs/aop-i18n";
+import "@justweb/aop-security";
+import "@justweb/aop-observability";
+import "@justweb/aop-flags";
+import "@justweb/aop-analytics";
+import "@justweb/aop-theming";
+import "@justweb/aop-i18n";
 import "./components/home.js";
 import "./components/editor.js";
 import "./components/chat.js";
@@ -135,7 +135,7 @@ function showRoute(path: string): void {
 }
 
 // Every real navigation (nav-bar tap, or a component's own navigateTo()
-// call) goes through the real justjs.router.navigate() - not just the one
+// call) goes through the real justweb.router.navigate() - not just the one
 // boot-time pass over ROUTES. Previously this app called navigate() once
 // per route at boot only, then relied purely on showRoute()'s CSS toggle
 // for every navigation after that - leaving Router.currentPath() stuck on
@@ -169,7 +169,7 @@ function readStoredLastRoute(): string | null {
 }
 
 function goToRoute(path: string): void {
-  justjs.router!.navigate(path)
+  justweb.router!.navigate(path)
     .then(() => {
       showRoute(path);
       try {
@@ -352,7 +352,7 @@ async function main(): Promise<void> {
     // stampMounts()-before-boot usage (cli_e2e_mounts_test.rs).
     stampMounts();
 
-    await justjs.boot({
+    await justweb.boot({
       routes: [...ROUTES],
       // keepAlive: true (justjs#94, shipped on dev/test - RouteRegistryEntry.keepAlive)
       // replaces the incidental keep-alive this app relied on before: a
@@ -405,7 +405,7 @@ async function main(): Promise<void> {
     });
 
     for (const route of ROUTES) {
-      await justjs.router!.navigate(route);
+      await justweb.router!.navigate(route);
     }
     goToRoute(landingRoute);
 

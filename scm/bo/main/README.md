@@ -1,7 +1,7 @@
 # scm-bo
 
 A minimal Rust relay that unblocks justjs#135 (GitHub OAuth Device Flow
-login for `@justjs/scm-connect`).
+login for `@justweb/scm-connect`).
 
 ## Why this exists
 

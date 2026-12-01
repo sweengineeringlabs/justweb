@@ -1,4 +1,4 @@
-import { justjs } from "@justjs/application";
+import { justweb } from "@justweb/application";
 import { TestSocialConnectProvider } from "../core/test_social_provider.js";
 import type { BearerTokenConfig } from "../api/provider.js";
 
@@ -8,7 +8,7 @@ import type { BearerTokenConfig } from "../api/provider.js";
 // branching precedent, and the strategy only activates if some catalog/
 // UI explicitly requests strategy "testsocial", same posture as any
 // other registered-but-unused strategy already sitting in this registry.
-justjs.providers.register({
+justweb.providers.register({
   concern: "socialConnect",
   strategy: "testsocial",
   factory: (config?: BearerTokenConfig) => new TestSocialConnectProvider(config ?? { token: "" }),

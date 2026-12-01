@@ -1,4 +1,4 @@
-import type { ApiAdapter } from "@justjs/transport";
+import type { ApiAdapter } from "@justweb/transport";
 import type { ImageConnectProvider, GeneratedImage, BearerTokenConfig } from "../api/provider.js";
 import { ImageConnectProviderError } from "../api/provider.js";
 

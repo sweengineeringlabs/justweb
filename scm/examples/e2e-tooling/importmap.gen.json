@@ -1,8 +1,8 @@
 {
   "imports": {
-    "@justjs/core": "/vendor/core-v0.1.0.js",
-    "@justjs/aop-security-oauth": "/vendor/security-oauth-v1.0.0.js",
-    "@justjs/aop-observability-datadog": "/vendor/observability-datadog-v1.0.0.js",
-    "@justjs/aop-flags-launchdarkly": "/vendor/flags-launchdarkly-v2.0.0.js"
+    "@justweb/core": "/vendor/core-v0.1.0.js",
+    "@justweb/aop-security-oauth": "/vendor/security-oauth-v1.0.0.js",
+    "@justweb/aop-observability-datadog": "/vendor/observability-datadog-v1.0.0.js",
+    "@justweb/aop-flags-launchdarkly": "/vendor/flags-launchdarkly-v2.0.0.js"
   }
 }

@@ -1,5 +1,5 @@
-import type { AspectTarget } from "@justjs/application";
-import type { AwsCredentialsConfig } from "@justjs/aws-sigv4";
+import type { AspectTarget } from "@justweb/application";
+import type { AwsCredentialsConfig } from "@justweb/aws-sigv4";
 
 export interface AnthropicAiAssistConfig {
   readonly apiKey: string;
@@ -12,8 +12,8 @@ export interface AnthropicAiAssistConfig {
 }
 
 // AWS Bedrock strategy (justjs#145/ADR-0018) - real SigV4-signed
-// requests (@justjs/aws-sigv4), same credential shape
-// @justjs/cloud-connect's AWS providers already use. `region` is
+// requests (@justweb/aws-sigv4), same credential shape
+// @justweb/cloud-connect's AWS providers already use. `region` is
 // required (not defaulted) since Bedrock's endpoint host is itself
 // region-scoped (bedrock-runtime.<region>.amazonaws.com) - unlike
 // Anthropic's single global endpoint, there's no single sensible
